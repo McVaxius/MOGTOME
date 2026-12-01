@@ -1,3 +1,7 @@
+2026-12-01 - 4.2.0.35 - Dalamud compatibility
+
+- **Updated Dalamud compatibility.** Rebuilt for Dalamud 15.0.4.2.
+
 2026-11-28 - 4.2.0.34 - Backdrop resource cleanup
 
 - Release background blur and image resources while window fonts load or if glyph validation fails. The configured backdrop returns once fonts are ready.
