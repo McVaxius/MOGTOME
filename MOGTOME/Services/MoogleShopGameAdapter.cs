@@ -21,13 +21,12 @@ internal sealed unsafe class MoogleShopGameAdapter
     private readonly HashSet<string> cancelMenus = [];
     private readonly HashSet<uint> tomestones = [];
     internal IReadOnlyList<MoogleShopOffer> Catalog { get; private set; } = [];
-    internal uint CurrentTomestoneId { get; private set; }
+    internal uint CurrentTomestoneId => Catalog.Count > 0 ? Catalog[0].TomestoneId : 0;
     internal MoogleShopGameAdapter(Plugin plugin) => interactions = new(plugin);
 
     internal void LoadCatalog()
     {
         Catalog = [];
-        CurrentTomestoneId = 0;
         tomestones.Clear(); npcIds.Clear(); exchangeMenus.Clear(); cancelMenus.Clear();
         foreach (var text in Plugin.DataManager.GetExcelSheet<Addon>(ClientLanguage.English))
             if (GameText.Normalize(text.Text.ToString()) == "Cancel")
@@ -64,25 +63,11 @@ internal sealed unsafe class MoogleShopGameAdapter
                         exchangeMenus.Add(clientMenu.GetRow(row.RowId).ReadColumn(1).ToString() ?? string.Empty);
             }
         }
-        var festivals = new List<(uint Id, uint Phase)>();
-        var main = GameMain.Instance();
-        if (main == null) throw new InvalidOperationException("Festival state unavailable");
-        foreach (var festival in main->ActiveFestivals) festivals.Add((festival.Id, festival.Phase));
-        var uiPlayer = FFXIVClientStructs.FFXIV.Client.Game.UI.PlayerState.Instance();
-        if (uiPlayer == null) throw new InvalidOperationException("Player festival state unavailable");
-        for (var index = 0; index < uiPlayer->ActiveFestivalIds.Length; index++)
-            festivals.Add((uiPlayer->ActiveFestivalIds[index], uiPlayer->ActiveFestivalPhases[index]));
         var english = Plugin.DataManager.GetExcelSheet<SpecialShop>(ClientLanguage.English);
-        // These names are the game's current-exchange identities, independent of event item IDs.
-        // A festival-specific current exchange supersedes its off-season version with the same name.
-        var now = DateTimeOffset.UtcNow;
-        var eligible = english.Where(s => s.Name.ToString() is "Newest Irregular Tomestone Exchange" or "Irregular Tomestone Exchange (Seasonal)")
-            .Where(s => s.UseCurrencyType == 2 && MoogleShopMath.FestivalEligible(s.RequiredFestival.RowId, s.RequiredFestivalPhase, festivals, now))
-            .GroupBy(s => s.Name.ToString())
-            .SelectMany(g => g.Any(s => s.RequiredFestival.RowId != 0) ? g.Where(s => s.RequiredFestival.RowId != 0) : g);
+        var exchanges = english.Where(s => s.UseCurrencyType == 2 && s.Name.ToString() is
+            "Newest Irregular Tomestone Exchange" or "Previous Irregular Tomestone Exchange" or "Irregular Tomestone Exchange (Seasonal)");
         var offers = new List<MoogleShopOffer>();
-        var newestTomestones = new HashSet<uint>();
-        foreach (var identity in eligible)
+        foreach (var identity in exchanges)
         {
             var shop = Plugin.DataManager.GetExcelSheet<SpecialShop>().GetRow(identity.RowId);
             foreach (var row in shop.Item)
@@ -91,20 +76,15 @@ internal sealed unsafe class MoogleShopGameAdapter
                     row.ReceiveItems.Select(r => (r.Item.RowId, r.ReceiveCount, r.ReceiveHq)),
                     row.ItemCosts.Select(c => (c.ItemCost.RowId, c.CurrencyCost, (uint)c.CollectabilityCost, c.CostType)), tomestones);
                 if (offer != null)
-                {
-                    offers.Add(offer with { Gate = ShopOfferEligibility.ReadGate(shop, row) });
-                    if (identity.Name.ToString() == "Newest Irregular Tomestone Exchange")
-                        newestTomestones.Add(offer.TomestoneId);
-                }
+                    offers.Add(offer with { Gate = ShopOfferEligibility.ReadGate(shop, row) with { Festival = 0, FestivalPhase = 0 } });
             }
         }
         var pvpItems = ShopMissingSelection.ReadPvpItems();
-        Catalog = offers.Select(o => o with { MissingKind = ShopMissingSelection.ReadKind(o.ItemId, pvpItems) }).ToArray();
-        CurrentTomestoneId = MoogleShopMath.CurrentTomestone(newestTomestones);
-        Plugin.Log.Information("[MOGTOME][Shop] catalog offers={Offers}; shops={Shops}; tomestones={Currencies}; traders={Traders}; cancelLabels={CancelLabels}; exchangeLabels={ExchangeLabels}; festivals={Festivals}",
+        Catalog = MoogleShopMath.NewestExchanges(offers)
+            .Select(o => o with { MissingKind = ShopMissingSelection.ReadKind(o.ItemId, pvpItems) }).ToArray();
+        Plugin.Log.Information("[MOGTOME][Shop] catalog offers={Offers}; shops={Shops}; tomestones={Currencies}; traders={Traders}; cancelLabels={CancelLabels}; exchangeLabels={ExchangeLabels}",
             Catalog.Count, string.Join(',', Catalog.Select(o => o.ShopId).Distinct()),
-            string.Join(',', Catalog.Select(o => o.TomestoneId).Distinct()), npcIds.Count, cancelMenus.Count, string.Join(" | ", exchangeMenus),
-            string.Join(',', festivals.Where(f => f.Id != 0).Select(f => $"{f.Id}:{f.Phase}")));
+            string.Join(',', Catalog.Select(o => o.TomestoneId).Distinct()), npcIds.Count, cancelMenus.Count, string.Join(" | ", exchangeMenus));
     }
 
     internal IGameObject? FindTrader()

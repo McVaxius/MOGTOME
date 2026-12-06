@@ -78,18 +78,17 @@ internal static class MoogleShopMath
         return costs;
     }
 
-    internal static bool FestivalEligible(uint required, uint phase, IEnumerable<(uint Id, uint Phase)> active, DateTimeOffset now)
-        => required == 0 || active.Any(f => f.Id == required && (phase == 0 || f.Phase == phase))
-            // The live Astronomy II event can award tomestones while festival 88 is absent from the client flags.
-            || (required == 88 && phase == 0
-                && now >= new DateTimeOffset(2026, 12, 1, 8, 0, 0, TimeSpan.Zero)
-                && now < new DateTimeOffset(2027, 1, 12, 8, 0, 0, TimeSpan.Zero));
-
-    internal static uint CurrentTomestone(ISet<uint> currencies)
-        // Astronomy II's current exchange retains Astronomy I offers in the same shop.
-        // Recognize that known pair without guessing for other multi-currency catalogs.
-        => currencies.Count == 1 ? currencies.Single()
-            : currencies.SetEquals([51750u, 51751u]) ? 51751u : 0;
+    internal static MoogleShopOffer[] NewestExchanges(IEnumerable<MoogleShopOffer> offers)
+        // A newer exchange can carry forward the prior currency's offers.
+        => offers.GroupBy(offer => offer.ShopId)
+            .OrderByDescending(shop => shop.Max(offer => offer.TomestoneId))
+            .ThenByDescending(shop => shop.Key)
+            .SelectMany(shop => shop)
+            .GroupBy(offer => offer.TomestoneId)
+            .OrderByDescending(currency => currency.Key)
+            .Take(2)
+            .SelectMany(currency => currency.GroupBy(offer => offer.ShopId).First())
+            .ToArray();
 
     internal static MoogleShopOffer? ReadOffer(uint shop, string name,
         IEnumerable<(uint ItemId, uint Count, bool Hq)> rewards,

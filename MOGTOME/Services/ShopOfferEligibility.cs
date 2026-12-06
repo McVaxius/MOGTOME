@@ -67,6 +67,6 @@ internal static unsafe class ShopOfferEligibility
         foreach (var entry in game->ActiveFestivals) active.Add((entry.Id, entry.Phase));
         for (var index = 0; index < player->ActiveFestivalIds.Length; index++)
             active.Add((player->ActiveFestivalIds[index], player->ActiveFestivalPhases[index]));
-        return MoogleShopMath.FestivalEligible(id, phase, active, DateTimeOffset.UtcNow);
+        return active.Any(f => f.Id == id && (phase == 0 || f.Phase == phase));
     }
 }

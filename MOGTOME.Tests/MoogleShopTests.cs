@@ -301,32 +301,29 @@ public sealed class MoogleShopTests
     }
 
     [Fact]
-    public void EventEligibilityDoesNotTreatAnUnrelatedFestivalAsCurrent()
+    public void NewestExchangesPreferTheTableThatContainsBothCurrencies()
     {
-        var beforeEvent = new DateTimeOffset(2026, 12, 1, 7, 59, 59, TimeSpan.Zero);
-        Assert.True(MoogleShopMath.FestivalEligible(0, 0, [], beforeEvent));
-        Assert.False(MoogleShopMath.FestivalEligible(88, 0, [(119, 1)], beforeEvent));
-        Assert.True(MoogleShopMath.FestivalEligible(88, 0, [(88, 2)], beforeEvent));
-        Assert.False(MoogleShopMath.FestivalEligible(88, 1, [(88, 2)], beforeEvent));
-        Assert.True(MoogleShopMath.FestivalEligible(88, 2, [(88, 2)], beforeEvent));
+        var current = new MoogleShopOffer(1769929, "Newest", 50440, 1, 51751, [new(51751, 100), new(51752, 10)]);
+        var previous = current with { TomestoneId = 51750, Costs = [new(51750, 100), new(51752, 10)] };
+        var previousExchange = previous with { ShopId = 1770710 };
+        var seasonal = new MoogleShopOffer(1770340, "Seasonal", 17524, 1, 49122, [new(49122, 7)]);
+
+        Assert.Equal(new[] { current, previous }, MoogleShopMath.NewestExchanges([previousExchange, seasonal, previous, current]));
     }
 
     [Fact]
-    public void AstronomyIIExchangeUsesPublishedEventWindowWhenFestivalFlagIsMissing()
+    public void NewestExchangesIncludeThePreviousCurrencyFromASeparateTable()
     {
-        var start = new DateTimeOffset(2026, 12, 1, 8, 0, 0, TimeSpan.Zero);
-        var end = new DateTimeOffset(2027, 1, 12, 8, 0, 0, TimeSpan.Zero);
-        Assert.False(MoogleShopMath.FestivalEligible(88, 0, [], start.AddTicks(-1)));
-        Assert.True(MoogleShopMath.FestivalEligible(88, 0, [(256, 2)], start));
-        Assert.True(MoogleShopMath.FestivalEligible(88, 0, [], end.AddTicks(-1)));
-        Assert.False(MoogleShopMath.FestivalEligible(88, 0, [], end));
-        Assert.True(MoogleShopMath.FestivalEligible(88, 0, [(88, 0)], end));
-        Assert.False(MoogleShopMath.FestivalEligible(88, 1, [], start));
-        Assert.False(MoogleShopMath.FestivalEligible(119, 0, [], start));
+        var current = new MoogleShopOffer(1770777, "Newest", 50440, 1, 52700, [new(52700, 100)]);
+        var previous = current with { ShopId = 1769929, TomestoneId = 51751, Costs = [new(51751, 100)] };
+
+        Assert.Equal(new[] { current, previous }, MoogleShopMath.NewestExchanges([previous, current]));
+        Assert.Equal(new[] { previous }, MoogleShopMath.NewestExchanges([previous]));
+        Assert.Empty(MoogleShopMath.NewestExchanges([]));
     }
 
     [Fact]
-    public void AstronomyIIExchangeRetainsOldOffersAndUsesNewCurrencyForFarming()
+    public void AstronomyIIExchangeRetainsBothCurrenciesAndAllCosts()
     {
         // SpecialShop 1769929 contains both Astronomy II and Astronomy I rewards.
         var currencies = new HashSet<uint> { 51750, 51751 };
@@ -342,18 +339,7 @@ public sealed class MoogleShopTests
         Assert.Equal(new[] { new MoogleShopCost(51751, 100), new MoogleShopCost(51752, 10) }, newer.Costs);
         Assert.Equal(new[] { new MoogleShopCost(51750, 100), new MoogleShopCost(51752, 10) }, older.Costs);
         Assert.Equal(new[] { new MoogleShopCost(51751, 30) }, token.Costs);
-        Assert.Equal(51751u, MoogleShopMath.CurrentTomestone(new HashSet<uint> { newer.TomestoneId, older.TomestoneId, token.TomestoneId }));
-    }
-
-    [Fact]
-    public void CurrentCurrencyKeepsSingleCurrenciesAndDoesNotGuessOtherAmbiguousCatalogs()
-    {
-        Assert.Equal(51750u, MoogleShopMath.CurrentTomestone(new HashSet<uint> { 51750 }));
-        Assert.Equal(51751u, MoogleShopMath.CurrentTomestone(new HashSet<uint> { 51751 }));
-        Assert.Equal(123u, MoogleShopMath.CurrentTomestone(new HashSet<uint> { 123 }));
-        Assert.Equal(0u, MoogleShopMath.CurrentTomestone(new HashSet<uint>()));
-        Assert.Equal(0u, MoogleShopMath.CurrentTomestone(new HashSet<uint> { 123, 51751 }));
-        Assert.Equal(0u, MoogleShopMath.CurrentTomestone(new HashSet<uint> { 123, 51750, 51751 }));
+        Assert.Equal(new[] { newer, token, older }, MoogleShopMath.NewestExchanges([older, newer, token]));
     }
 
     [Fact]

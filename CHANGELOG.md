@@ -1,3 +1,8 @@
+2026-12-06 - 4.2.0.38 - Tomestone balances and SHOP
+
+- **Fixed SHOP currency selection.** The two newest exchanges are available in SHOP before visiting the Itinerant Moogle.
+- **Updated tomestone title bars.** The title bars show two compact balances, with the newest tomestone you own first.
+
 2026-12-06 - 4.2.0.37 - BossModReborn combat startup
 
 - **Fixed BossModReborn combat startup.** MOGTOME now requires FrenRider on the BossModReborn path and briefly enables it to prepare combat presets before taking over.

@@ -156,25 +156,24 @@ internal sealed class MogtomeAppearance : IDisposable
             var offers = shop.SelectedCatalog.GroupBy(offer => offer.ItemId).Where(group => group.Count() == 1)
                 .ToDictionary(group => group.Key, group => group.Single());
             var costs = MoogleShopMath.TotalCosts(targets, offers, id => counts.GetValueOrDefault(id), out var known);
-            fields.Add(Ui.T("Ui_TitlebarItemsLeft", counts.Values.Any(count => !count.HasValue) ? "—"
-                : targets.Sum(target => Math.Max(0L, (long)target.Value - counts.GetValueOrDefault(target.Key).GetValueOrDefault())).ToString(Ui.Culture)));
+            detail += "\n" + Ui.T("Ui_TitlebarItemsLeft", counts.Values.Any(count => !count.HasValue) ? "—"
+                : targets.Sum(target => Math.Max(0L, (long)target.Value - counts.GetValueOrDefault(target.Key).GetValueOrDefault())).ToString(Ui.Culture));
             foreach (var id in shop.SelectedCatalog.SelectMany(offer => offer.Costs).Select(cost => cost.ItemId)
                 .Concat(shop.TomestoneBalances.Select(balance => balance.ItemId)).Distinct())
             {
                 var owned = shop.TomestoneBalances.FirstOrDefault(balance => balance.ItemId == id);
                 if (owned != null)
                 {
-                    fields.Add(costs.ContainsKey(id)
-                        ? Ui.T("Tomes_TitleBalanceCost", Ui.Item(id), Quantity(owned.Total), Quantity(owned.Carried),
-                            known ? costs[id].ToString(Ui.Culture) : "—")
-                        : Ui.T("Tomes_TitleBalance", Ui.Item(id), Quantity(owned.Total)));
+                    if (costs.TryGetValue(id, out var cost))
+                        detail += "\n" + Ui.T("Tomes_TitleBalanceCost", Ui.Item(id), Quantity(owned.Total), Quantity(owned.Carried),
+                            known ? cost.ToString(Ui.Culture) : "—");
                     detail += "\n" + TomestoneBreakdown(owned);
                 }
                 else
                 {
                     var balanceKnown = BlundervilleGameAdapter.TryBagInventory(id, out var balance, out _);
-                    fields.Add(Ui.T("Shop_Balance", Ui.Item(id), balanceKnown ? balance.ToString(Ui.Culture) : "—",
-                        known ? costs.GetValueOrDefault(id).ToString(Ui.Culture) : "—"));
+                    detail += "\n" + Ui.T("Shop_Balance", Ui.Item(id), balanceKnown ? balance.ToString(Ui.Culture) : "—",
+                        known ? costs.GetValueOrDefault(id).ToString(Ui.Culture) : "—");
                 }
             }
         }
@@ -222,25 +221,38 @@ internal sealed class MogtomeAppearance : IDisposable
             state = engine == null ? Ui.T("Main_StateInitializing") : Ui.EnumLabel(engine.CurrentState);
             detail = engine?.Status.Render() ?? Ui.T("Main_StatusWaitingForAccountAndEngineInitialization");
             foreach (var balance in plugin.MoogleShop.TomestoneBalances)
-            {
-                fields.Add(Ui.T("Tomes_TitleBalance", Ui.Item(balance.ItemId), Quantity(balance.Total)));
                 detail += "\n" + TomestoneBreakdown(balance);
-            }
             if (config.TomestoneTargetEnabled)
-                fields.Add(Ui.T("Config_TomestoneTarget") + ": " + Ui.T("Tomes_Target", Quantity(plugin.MoogleShop.TomestoneBalances
+                detail += "\n" + Ui.T("Config_TomestoneTarget") + ": " + Ui.T("Tomes_Target", Quantity(plugin.MoogleShop.TomestoneBalances
                     .FirstOrDefault(balance => balance.ItemId == plugin.MoogleShop.CurrentTomestoneId)?.Total),
-                    Math.Max(1, config.TomestoneTarget)));
-            fields.Add($"P{plugin.State.DutyCounter.ToString(Ui.Culture)} D{plugin.State.DecumanaCounter.ToString(Ui.Culture)}");
+                    Math.Max(1, config.TomestoneTarget));
             detail = Ui.T("Main_CounterPraeDailyPraetoriumLimit", plugin.State.DutyCounter, config.PraetoriumThreshold, config.MaxRuns)
                 + "\n" + Ui.T("Main_DailyDecuHeading") + ": " + plugin.State.DecumanaCounter.ToString(Ui.Culture) + "\n" + detail;
+        }
+        var color = blocked ? MaterialTheme.Current.Colors.Error
+            : active ? MaterialTheme.Current.Colors.Primary : MaterialTheme.Current.Colors.OnSurfaceVariant;
+        if (owner is not (BlundervilleWindow or KeyboundBrawlerWindow))
+        {
+            var balances = plugin.MoogleShop.TomestoneBalances
+                .OrderByDescending(balance => balance.Total is > 0)
+                .Select(ShortTomestoneBalance)
+                .ToArray();
+            return new(string.Join(" · ", balances), balances.FirstOrDefault() ?? string.Empty, state + "\n" + detail, color);
         }
         var concise = string.Join(" · ", new[] { state }.Concat(fields));
         var tooltip = concise + (string.IsNullOrWhiteSpace(detail) ? string.Empty : "\n" + detail);
         return new(config.UiDetailedTitlebarStatus && !string.IsNullOrWhiteSpace(detail) ? concise + " · " + detail : concise,
-            concise, tooltip, blocked ? MaterialTheme.Current.Colors.Error
-                : active ? MaterialTheme.Current.Colors.Primary : MaterialTheme.Current.Colors.OnSurfaceVariant);
+            concise, tooltip, color);
     }
     private static string Quantity(int? quantity) => quantity?.ToString(Ui.Culture) ?? "—";
+
+    private static string ShortTomestoneBalance(MoogleTomestoneBalance balance)
+    {
+        const string prefix = "Irregular Tomestone of ";
+        var name = Ui.Item(balance.ItemId).Render();
+        if (name.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)) name = "ITO " + name[prefix.Length..];
+        return $"{name} {Quantity(balance.Total)}";
+    }
 
     private static string TomestoneBreakdown(MoogleTomestoneBalance balance)
         => balance.Total.HasValue
