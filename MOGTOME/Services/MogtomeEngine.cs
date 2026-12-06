@@ -371,6 +371,32 @@ public class MogtomeEngine
             if (!IsCurrentStartup(operation))
                 return;
 
+            if (startupHost == "BossModReborn")
+            {
+                var character = await GameHelpers.RunOnFrameworkThreadAsync(() =>
+                {
+                    if (!CanDispatchStartupAction(operation, checkOwnedHost: false, expectedHost: startupHost)
+                        || !Plugin.PluginInterface.InstalledPlugins.Any(plugin => plugin.IsLoaded && plugin.InternalName == "FrenRider"))
+                        return 0UL;
+
+                    var contentId = Plugin.PlayerState.ContentId;
+                    return contentId != 0 && commandManager.ProcessCommand("/fr on") ? contentId : 0UL;
+                }).ConfigureAwait(false);
+
+                // Finish the handoff on the same character even if Start was canceled during the delay.
+                var finished = character != 0 && await GameHelpers.RunOnFrameworkThreadAsync(
+                    () => Plugin.PlayerState.ContentId == character && commandManager.ProcessCommand("/fr off"),
+                    TimeSpan.FromSeconds(2.5)).ConfigureAwait(false);
+                if (!IsCurrentStartup(operation))
+                    return;
+                if (!finished)
+                {
+                    await StopStartupWithCombatFailureAsync(
+                        operation, Ui.M("Plugin_RequiredXaPlugins", "FrenRider"), startupHost).ConfigureAwait(false);
+                    return;
+                }
+            }
+
             var rotationReady = await GameHelpers.RunOnFrameworkThreadAsync(() =>
             {
                 if (!CanDispatchStartupAction(operation, checkOwnedHost: false, expectedHost: startupHost))

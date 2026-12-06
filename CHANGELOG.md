@@ -1,3 +1,7 @@
+2026-12-06 - 4.2.0.37 - BossModReborn combat startup
+
+- **Fixed BossModReborn combat startup.** MOGTOME now requires FrenRider on the BossModReborn path and briefly enables it to prepare combat presets before taking over.
+
 2026-12-05 - 4.2.0.36 - Astronomy II tomestones
 
 - **Fixed Astronomy II tomestones.** The title bar and farming target use Astronomy II during the event, and SHOP shows its rewards alongside Astronomy I offers.
