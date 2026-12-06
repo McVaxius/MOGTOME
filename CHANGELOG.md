@@ -1,3 +1,7 @@
+2026-12-05 - 4.2.0.36 - Astronomy II tomestones
+
+- **Fixed Astronomy II tomestones.** The title bar and farming target use Astronomy II during the event, and SHOP shows its rewards alongside Astronomy I offers.
+
 2026-12-01 - 4.2.0.35 - Dalamud compatibility
 
 - **Updated Dalamud compatibility.** Rebuilt for Dalamud 15.0.4.2.

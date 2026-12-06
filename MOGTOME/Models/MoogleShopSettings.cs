@@ -78,8 +78,12 @@ internal static class MoogleShopMath
         return costs;
     }
 
-    internal static bool FestivalEligible(uint required, uint phase, IEnumerable<(uint Id, uint Phase)> active)
-        => required == 0 || active.Any(f => f.Id == required && (phase == 0 || f.Phase == phase));
+    internal static bool FestivalEligible(uint required, uint phase, IEnumerable<(uint Id, uint Phase)> active, DateTimeOffset now)
+        => required == 0 || active.Any(f => f.Id == required && (phase == 0 || f.Phase == phase))
+            // The live Astronomy II event can award tomestones while festival 88 is absent from the client flags.
+            || (required == 88 && phase == 0
+                && now >= new DateTimeOffset(2026, 12, 1, 8, 0, 0, TimeSpan.Zero)
+                && now < new DateTimeOffset(2027, 1, 12, 8, 0, 0, TimeSpan.Zero));
 
     internal static uint CurrentTomestone(ISet<uint> currencies)
         // Astronomy II's current exchange retains Astronomy I offers in the same shop.

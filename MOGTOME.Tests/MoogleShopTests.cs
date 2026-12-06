@@ -303,11 +303,26 @@ public sealed class MoogleShopTests
     [Fact]
     public void EventEligibilityDoesNotTreatAnUnrelatedFestivalAsCurrent()
     {
-        Assert.True(MoogleShopMath.FestivalEligible(0, 0, []));
-        Assert.False(MoogleShopMath.FestivalEligible(88, 0, [(119, 1)]));
-        Assert.True(MoogleShopMath.FestivalEligible(88, 0, [(88, 2)]));
-        Assert.False(MoogleShopMath.FestivalEligible(88, 1, [(88, 2)]));
-        Assert.True(MoogleShopMath.FestivalEligible(88, 2, [(88, 2)]));
+        var beforeEvent = new DateTimeOffset(2026, 12, 1, 7, 59, 59, TimeSpan.Zero);
+        Assert.True(MoogleShopMath.FestivalEligible(0, 0, [], beforeEvent));
+        Assert.False(MoogleShopMath.FestivalEligible(88, 0, [(119, 1)], beforeEvent));
+        Assert.True(MoogleShopMath.FestivalEligible(88, 0, [(88, 2)], beforeEvent));
+        Assert.False(MoogleShopMath.FestivalEligible(88, 1, [(88, 2)], beforeEvent));
+        Assert.True(MoogleShopMath.FestivalEligible(88, 2, [(88, 2)], beforeEvent));
+    }
+
+    [Fact]
+    public void AstronomyIIExchangeUsesPublishedEventWindowWhenFestivalFlagIsMissing()
+    {
+        var start = new DateTimeOffset(2026, 12, 1, 8, 0, 0, TimeSpan.Zero);
+        var end = new DateTimeOffset(2027, 1, 12, 8, 0, 0, TimeSpan.Zero);
+        Assert.False(MoogleShopMath.FestivalEligible(88, 0, [], start.AddTicks(-1)));
+        Assert.True(MoogleShopMath.FestivalEligible(88, 0, [(256, 2)], start));
+        Assert.True(MoogleShopMath.FestivalEligible(88, 0, [], end.AddTicks(-1)));
+        Assert.False(MoogleShopMath.FestivalEligible(88, 0, [], end));
+        Assert.True(MoogleShopMath.FestivalEligible(88, 0, [(88, 0)], end));
+        Assert.False(MoogleShopMath.FestivalEligible(88, 1, [], start));
+        Assert.False(MoogleShopMath.FestivalEligible(119, 0, [], start));
     }
 
     [Fact]

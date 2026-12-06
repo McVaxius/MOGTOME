@@ -75,8 +75,9 @@ internal sealed unsafe class MoogleShopGameAdapter
         var english = Plugin.DataManager.GetExcelSheet<SpecialShop>(ClientLanguage.English);
         // These names are the game's current-exchange identities, independent of event item IDs.
         // A festival-specific current exchange supersedes its off-season version with the same name.
+        var now = DateTimeOffset.UtcNow;
         var eligible = english.Where(s => s.Name.ToString() is "Newest Irregular Tomestone Exchange" or "Irregular Tomestone Exchange (Seasonal)")
-            .Where(s => s.UseCurrencyType == 2 && MoogleShopMath.FestivalEligible(s.RequiredFestival.RowId, s.RequiredFestivalPhase, festivals))
+            .Where(s => s.UseCurrencyType == 2 && MoogleShopMath.FestivalEligible(s.RequiredFestival.RowId, s.RequiredFestivalPhase, festivals, now))
             .GroupBy(s => s.Name.ToString())
             .SelectMany(g => g.Any(s => s.RequiredFestival.RowId != 0) ? g.Where(s => s.RequiredFestival.RowId != 0) : g);
         var offers = new List<MoogleShopOffer>();
