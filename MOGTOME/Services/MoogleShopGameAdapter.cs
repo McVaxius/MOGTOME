@@ -29,14 +29,15 @@ internal sealed unsafe class MoogleShopGameAdapter
         Catalog = [];
         tomestones.Clear(); npcIds.Clear(); exchangeMenus.Clear(); cancelMenus.Clear();
         foreach (var text in Plugin.DataManager.GetExcelSheet<Addon>(ClientLanguage.English))
-            if (GameText.Normalize(text.Text.ToString()) == "Cancel")
+            if (GameText.Normalize(text.Text.ToString()) is "Cancel" or "取消")
                 cancelMenus.Add(Plugin.DataManager.GetExcelSheet<Addon>().GetRow(text.RowId).Text.ToString());
         foreach (var item in Plugin.DataManager.GetExcelSheet<Item>(ClientLanguage.English))
-            if (item.StackSize == 999 && item.Name.ToString().StartsWith("Irregular Tomestone", StringComparison.OrdinalIgnoreCase))
+            if (item.StackSize == 999 && IsIrregularTomestone(item.Name.ToString()))
                 tomestones.Add(item.RowId);
         foreach (var npc in Plugin.DataManager.GetExcelSheet<ENpcResident>(ClientLanguage.English))
         {
-            if (!npc.Singular.ToString().Equals("itinerant moogle", StringComparison.OrdinalIgnoreCase) ||
+            var npcName = npc.Singular.ToString();
+            if ((!npcName.Equals("itinerant moogle", StringComparison.OrdinalIgnoreCase) && npcName != "旅行莫古力") ||
                 !Plugin.DataManager.GetExcelSheet<ENpcBase>().TryGetRow(npc.RowId, out var data)) continue;
             foreach (var handler in data.ENpcData)
             {
@@ -48,24 +49,16 @@ internal sealed unsafe class MoogleShopGameAdapter
                 var script = talk.Name.ToString();
                 var suffix = script[^5..];
                 var sheetName = $"custom/{suffix[..3]}/{script}";
-                var englishMenu = Plugin.DataManager.GameData.Excel.GetSheet<Lumina.Excel.RawRow>(Lumina.Data.Language.English, sheetName);
-                var language = Plugin.ClientState.ClientLanguage switch
-                {
-                    ClientLanguage.Japanese => Lumina.Data.Language.Japanese,
-                    ClientLanguage.German => Lumina.Data.Language.German,
-                    ClientLanguage.French => Lumina.Data.Language.French,
-                    _ => Lumina.Data.Language.English,
-                };
-                var clientMenu = Plugin.DataManager.GameData.Excel.GetSheet<Lumina.Excel.RawRow>(language, sheetName);
-                // Resolve the current translated script option through its native column metadata.
-                foreach (var row in englishMenu)
-                    if (row.ReadColumn(1).ToString() == "Exchange irregular tomestones.")
+                var referenceMenu = Plugin.DataManager.GetExcelSheet<Lumina.Excel.RawRow>(ClientLanguage.English, sheetName);
+                var clientMenu = Plugin.DataManager.GetExcelSheet<Lumina.Excel.RawRow>(name: sheetName);
+                // CN Dalamud may supply Chinese when its English language pack is absent.
+                foreach (var row in referenceMenu)
+                    if (row.ReadColumn(1).ToString() is "Exchange irregular tomestones." or "交换稀少神典石")
                         exchangeMenus.Add(clientMenu.GetRow(row.RowId).ReadColumn(1).ToString() ?? string.Empty);
             }
         }
-        var english = Plugin.DataManager.GetExcelSheet<SpecialShop>(ClientLanguage.English);
-        var exchanges = english.Where(s => s.UseCurrencyType == 2 && s.Name.ToString() is
-            "Newest Irregular Tomestone Exchange" or "Previous Irregular Tomestone Exchange" or "Irregular Tomestone Exchange (Seasonal)");
+        var referenceShops = Plugin.DataManager.GetExcelSheet<SpecialShop>(ClientLanguage.English);
+        var exchanges = referenceShops.Where(s => s.UseCurrencyType == 2 && IsIrregularExchange(s.Name.ToString()));
         var offers = new List<MoogleShopOffer>();
         foreach (var identity in exchanges)
         {
@@ -86,6 +79,14 @@ internal sealed unsafe class MoogleShopGameAdapter
             Catalog.Count, string.Join(',', Catalog.Select(o => o.ShopId).Distinct()),
             string.Join(',', Catalog.Select(o => o.TomestoneId).Distinct()), npcIds.Count, cancelMenus.Count, string.Join(" | ", exchangeMenus));
     }
+
+    internal static bool IsIrregularTomestone(string name)
+        => name.StartsWith("Irregular Tomestone", StringComparison.OrdinalIgnoreCase)
+            || name.StartsWith("稀少神典石：", StringComparison.Ordinal) || name == "稀少庆典神典石";
+
+    internal static bool IsIrregularExchange(string name)
+        => name is "Newest Irregular Tomestone Exchange" or "Previous Irregular Tomestone Exchange" or "Irregular Tomestone Exchange (Seasonal)"
+            or "最新的稀少神典石" or "上次的稀少神典石" or "稀少庆典神典石";
 
     internal IGameObject? FindTrader()
     {

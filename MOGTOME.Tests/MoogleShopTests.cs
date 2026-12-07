@@ -301,6 +301,17 @@ public sealed class MoogleShopTests
     }
 
     [Fact]
+    public void ChineseCatalogRecognizesCurrentCurrenciesAndExcludesArchivedShops()
+    {
+        Assert.True(MoogleShopGameAdapter.IsIrregularTomestone("稀少神典石：天文2章"));
+        Assert.False(MoogleShopGameAdapter.IsIrregularTomestone("呜噜怪角笛的交换票据"));
+        Assert.True(MoogleShopGameAdapter.IsIrregularExchange("最新的稀少神典石"));
+        Assert.True(MoogleShopGameAdapter.IsIrregularExchange("上次的稀少神典石"));
+        Assert.False(MoogleShopGameAdapter.IsIrregularExchange("从前的稀少神典石"));
+        Assert.Equal(0, MoogleShopGameAdapter.FindExchangeRow(["交换稀少神典石", "取消"], "最新的稀少神典石", ["交换稀少神典石"]));
+    }
+
+    [Fact]
     public void NewestExchangesPreferTheTableThatContainsBothCurrencies()
     {
         var current = new MoogleShopOffer(1769929, "Newest", 50440, 1, 51751, [new(51751, 100), new(51752, 10)]);

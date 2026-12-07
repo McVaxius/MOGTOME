@@ -1,3 +1,7 @@
+2026-12-07 - 4.2.0.39 - CN itinerant moogle shop
+
+- **Fixed SHOP on the CN client.** The current and previous exchanges appear when the client has Chinese game sheets.
+
 2026-12-06 - 4.2.0.38 - Tomestone balances and SHOP
 
 - **Fixed SHOP currency selection.** The two newest exchanges are available in SHOP before visiting the Itinerant Moogle.
