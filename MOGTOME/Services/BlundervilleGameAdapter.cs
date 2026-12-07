@@ -6,7 +6,6 @@ using System.Numerics;
 using System.Text;
 using System.Text.RegularExpressions;
 using AethertekUI.Dalamud;
-using Dalamud.Game;
 using Dalamud.Game.ClientState.Objects.Enums;
 using Dalamud.Game.ClientState.Objects.Types;
 using FFXIVClientStructs.FFXIV.Client.Game;
@@ -54,9 +53,7 @@ internal sealed unsafe class BlundervilleGameAdapter
                 row.ItemCosts.Select(c => (c.ItemCost.RowId, c.CurrencyCost, (uint)c.CollectabilityCost, c.CostType)));
             if (offer != null) offers.Add(offer with { Gate = ShopOfferEligibility.ReadGate(shop, row) });
         }
-        // Resolve identities in English once; object interactions and UI checks use IDs/client language.
-        npcIds = ReadNpcIdentities(Plugin.DataManager.GetExcelSheet<ENpcResident>(ClientLanguage.English)
-            .Select(npc => (npc.RowId, npc.Singular.ToString())));
+        npcIds = ReadNpcIdentities(Plugin.DataManager.GetExcelSheet<ENpcResident>().Select(npc => npc.RowId));
         var linkedShops = new HashSet<uint>();
         if (npcIds.TryGetValue("MGF trader", out var traderIds))
         foreach (var traderId in traderIds)
@@ -104,14 +101,19 @@ internal sealed unsafe class BlundervilleGameAdapter
             registrationStates.Count(s => s == BlundervilleRegistration.Missing), registrationStates.Count(s => s == BlundervilleRegistration.Unknown));
     }
 
-    internal static Dictionary<string, HashSet<uint>> ReadNpcIdentities(IEnumerable<(uint Id, string Name)> residents)
+    internal static Dictionary<string, HashSet<uint>> ReadNpcIdentities(IEnumerable<uint> residents)
     {
         var identities = new Dictionary<string, HashSet<uint>>(StringComparer.OrdinalIgnoreCase);
-        foreach (var (id, name) in residents)
+        foreach (var id in residents)
         {
-            if (id == 0 || !(name.Equals("MGF trader", StringComparison.OrdinalIgnoreCase) ||
-                name.Equals("Blunderville attendant", StringComparison.OrdinalIgnoreCase) ||
-                name.Equals("Blunderville Registrar", StringComparison.OrdinalIgnoreCase))) continue;
+            var name = id switch
+            {
+                >= 1009541 and <= 1009547 => "Blunderville attendant",
+                1046440 => "Blunderville Registrar",
+                1046441 => "MGF trader",
+                _ => null,
+            };
+            if (name is null) continue;
             if (!identities.TryGetValue(name, out var ids)) identities[name] = ids = [];
             ids.Add(id);
         }
@@ -362,7 +364,7 @@ internal sealed unsafe class BlundervilleGameAdapter
         if (Plugin.CommandManager.ProcessCommand(command)) return true;
         var commandToken = command.Split(' ', 2)[0];
         // Do not dispatch a guessed game command when its current sheet has no matching alias.
-        if (!Plugin.DataManager.GetExcelSheet<TextCommand>(ClientLanguage.English).Any(row =>
+        if (!Plugin.DataManager.GetExcelSheet<TextCommand>().Any(row =>
             row.Command.ToString() == commandToken || row.ShortCommand.ToString() == commandToken ||
             row.Alias.ToString() == commandToken || row.ShortAlias.ToString() == commandToken)) return false;
         var module = UIModule.Instance();
@@ -853,17 +855,10 @@ internal sealed unsafe class BlundervilleGameAdapter
 
     public static bool ConfirmPartyLeave()
     {
-        // Resolve exact static party-leave prompt rows from English, then compare the client's own sheet text.
-        var ids = Plugin.DataManager.GetExcelSheet<Addon>(ClientLanguage.English)
-            .Where(row => row.Text.ToString() is "Leave the party?" or "Leave party?").Select(row => row.RowId);
-        foreach (var id in ids)
-        {
-            var expected = Plugin.SeStringEvaluator.EvaluateFromAddon(id, language: Plugin.ClientState.ClientLanguage).ToString();
-            var addon = (AddonSelectYesno*)Plugin.GameGui.GetAddonByName("SelectYesno").Address;
-            if (addon != null && addon->IsVisible && addon->PromptText != null &&
-                GameText.MatchesEvaluated(GameText.ReadVisibleText(addon->PromptText->NodeText.AsSpan()), expected))
-                return ClickSelectYesno(addon, yes: true);
-        }
-        return false;
+        var expected = Plugin.SeStringEvaluator.EvaluateFromAddon(122, language: Plugin.ClientState.ClientLanguage).ToString();
+        var addon = (AddonSelectYesno*)Plugin.GameGui.GetAddonByName("SelectYesno").Address;
+        return addon != null && addon->IsVisible && addon->PromptText != null &&
+            GameText.MatchesEvaluated(GameText.ReadVisibleText(addon->PromptText->NodeText.AsSpan()), expected) &&
+            ClickSelectYesno(addon, yes: true);
     }
 }

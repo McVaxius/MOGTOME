@@ -1,3 +1,8 @@
+2026-12-07 - 4.3.0.0 - CN shop and Blunderville support
+
+- **Updated Blunderville on the CN client.** Find the attendants, registrar and trader by game-data IDs, and recognize the localized leave-party prompt.
+- **Fixed SHOP on the CN client.** The current and previous Itinerant Moogle exchanges appear with Chinese game sheets.
+
 2026-12-07 - 4.2.0.39 - CN itinerant moogle shop
 
 - **Fixed SHOP on the CN client.** The current and previous exchanges appear when the client has Chinese game sheets.

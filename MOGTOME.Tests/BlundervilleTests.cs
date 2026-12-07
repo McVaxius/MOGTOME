@@ -87,19 +87,13 @@ public sealed class BlundervilleTests
     [Fact]
     public void NpcIdentityCatalogRetainsEveryMatchingSpawnInsteadOfOnlyTheLastResident()
     {
-        var identities = BlundervilleGameAdapter.ReadNpcIdentities([
-            (1009541, "Blunderville attendant"), (1009542, "Blunderville attendant"),
-            (1009543, "BLUNDERVILLE ATTENDANT"), (1009541, "Blunderville attendant"),
-            (1046441, "MGF trader"), (1046442, "Blunderville Registrar"), (1, "Unrelated NPC"),
-            (0, "Blunderville attendant")]);
+        var identities = BlundervilleGameAdapter.ReadNpcIdentities(
+            [1009541, 1009542, 1009543, 1009544, 1009545, 1009546, 1009547, 1009541, 1009548, 1046440, 1046441, 1046442, 0]);
         Assert.Equal(3, identities.Count);
         var attendants = identities["blunderville attendant"];
-        Assert.Equal(3, attendants.Count);
-        Assert.Contains(1009541u, attendants);
-        Assert.Contains(1009542u, attendants);
-        Assert.Contains(1009543u, attendants);
-        Assert.DoesNotContain(1046441u, attendants);
-        Assert.Contains(1046441u, identities["MGF trader"]);
+        Assert.Equal(Enumerable.Range(1009541, 7).Select(id => (uint)id), attendants.Order());
+        Assert.Equal(1046440u, Assert.Single(identities["Blunderville Registrar"]));
+        Assert.Equal(1046441u, Assert.Single(identities["MGF trader"]));
     }
 
     [Fact]
