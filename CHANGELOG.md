@@ -1,3 +1,7 @@
+2026-12-12 - 4.3.0.2 - Optional plugin guidance
+
+- **Updated optional plugin guidance.** Dependencies recommends DPS for background no-render and explains CustomResolution, ChillFrames, and Thick Thighs Save Lives. Use `/dps roff` to arm background no-render and `/dps ron` to restore rendering.
+
 2026-12-12 - 4.3.0.1 - Dalamud compatibility
 
 - **Updated Dalamud compatibility.** Rebuilt for Dalamud 15.0.4.3.

@@ -117,29 +117,23 @@
   <data name="Config_RecommendedAppearanceNameplateRandomizer" xml:space="preserve">
     <value>Recomendado. Randomizador de aparência e placas de nome.</value>
   </data>
+  <data name="Config_CustomResolutionGuidance" xml:space="preserve">
+    <value>Opcional. Ajusta a resolução e a escala do jogo.</value>
+  </data>
+  <data name="Config_ChillFramesGuidance" xml:space="preserve">
+    <value>Opcional. Limita a taxa de quadros nas condições escolhidas.</value>
+  </data>
+  <data name="Config_DpsGuidance" xml:space="preserve">
+    <value>Recomendado para desativar a renderização em segundo plano. Use /dps roff para ativar a função e /dps ron para restaurar a renderização.</value>
+  </data>
+  <data name="Config_ThickThighsGuidance" xml:space="preserve">
+    <value>Opcional. Oferece um HUD e controles remotos quando a renderização do jogo está reduzida.</value>
+  </data>
   <data name="Config_CustomResolutionPpByX0ade" xml:space="preserve">
     <value>CustomResolution (1pp por 0x0ade)</value>
   </data>
-  <data name="Config_ExperimentalAndNotRecommendedLowSpecHelper" xml:space="preserve">
-    <value>Experimental e não recomendado. Auxiliar para computadores modestos.</value>
-  </data>
-  <data name="Config_MaybeCrashyWithClients" xml:space="preserve">
-    <value>Pode causar falhas com 2+ clientes</value>
-  </data>
-  <data name="Config_WillCauseSomeIssuesSometimes" xml:space="preserve">
-    <value>Às vezes pode causar problemas.</value>
-  </data>
   <data name="Config_DPSDhogPotatoSystem" xml:space="preserve">
     <value>DPS (Dhog Potato System)</value>
-  </data>
-  <data name="Config_MayHavePathingIssues" xml:space="preserve">
-    <value>Pode ter problemas de navegação.</value>
-  </data>
-  <data name="Config_ExperimentalAndNotRecommendedRemoteHUDControl" xml:space="preserve">
-    <value>Experimental e não recomendado. HUD e controle remotos.</value>
-  </data>
-  <data name="Config_VeryNewPluginUnknownIssues" xml:space="preserve">
-    <value>Plugin muito novo, com problemas desconhecidos.</value>
   </data>
   <data name="Config_ConflictingPlugins" xml:space="preserve">
     <value>Plugins conflitantes</value>

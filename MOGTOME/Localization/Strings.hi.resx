@@ -117,29 +117,23 @@
   <data name="Config_RecommendedAppearanceNameplateRandomizer" xml:space="preserve">
     <value>अनुशंसित। रूप और नेमप्लेट को यादृच्छिक करता है।</value>
   </data>
+  <data name="Config_CustomResolutionGuidance" xml:space="preserve">
+    <value>वैकल्पिक। गेम का रिज़ॉल्यूशन और स्केल बदलता है।</value>
+  </data>
+  <data name="Config_ChillFramesGuidance" xml:space="preserve">
+    <value>वैकल्पिक। चुनी गई स्थितियों में फ़्रेम दर सीमित करता है।</value>
+  </data>
+  <data name="Config_DpsGuidance" xml:space="preserve">
+    <value>बैकग्राउंड में रेंडरिंग बंद करने के लिए सुझाया गया है। इसे चालू करने के लिए /dps roff और रेंडरिंग बहाल करने के लिए /dps ron का उपयोग करें।</value>
+  </data>
+  <data name="Config_ThickThighsGuidance" xml:space="preserve">
+    <value>वैकल्पिक। गेम रेंडरिंग कम होने पर HUD और रिमोट कंट्रोल देता है।</value>
+  </data>
   <data name="Config_CustomResolutionPpByX0ade" xml:space="preserve">
     <value>CustomResolution (0x0ade का 1pp)</value>
   </data>
-  <data name="Config_ExperimentalAndNotRecommendedLowSpecHelper" xml:space="preserve">
-    <value>प्रयोगात्मक और अनुशंसित नहीं। Low Spec Helper।</value>
-  </data>
-  <data name="Config_MaybeCrashyWithClients" xml:space="preserve">
-    <value>2+ क्लाइंट के साथ क्रैश हो सकता है</value>
-  </data>
-  <data name="Config_WillCauseSomeIssuesSometimes" xml:space="preserve">
-    <value>कभी-कभी समस्याएँ हो सकती हैं।</value>
-  </data>
   <data name="Config_DPSDhogPotatoSystem" xml:space="preserve">
     <value>DPS (Dhog Potato System)</value>
-  </data>
-  <data name="Config_MayHavePathingIssues" xml:space="preserve">
-    <value>रास्ता तय करने में समस्याएँ हो सकती हैं।</value>
-  </data>
-  <data name="Config_ExperimentalAndNotRecommendedRemoteHUDControl" xml:space="preserve">
-    <value>प्रयोगात्मक और अनुशंसित नहीं। Remote HUD + Control।</value>
-  </data>
-  <data name="Config_VeryNewPluginUnknownIssues" xml:space="preserve">
-    <value>बहुत नया प्लगइन; समस्याएँ अज्ञात हैं।</value>
   </data>
   <data name="Config_ConflictingPlugins" xml:space="preserve">
     <value>टकराव वाले प्लगइन</value>

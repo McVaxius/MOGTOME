@@ -111,29 +111,23 @@
   <data name="Config_RecommendedAppearanceNameplateRandomizer" xml:space="preserve">
     <value>推奨。外見とネームプレートをランダム化します。</value>
   </data>
+  <data name="Config_CustomResolutionGuidance" xml:space="preserve">
+    <value>任意。ゲームの解像度と描画スケールを調整します。</value>
+  </data>
+  <data name="Config_ChillFramesGuidance" xml:space="preserve">
+    <value>任意。選んだ条件でフレームレートを制限します。</value>
+  </data>
+  <data name="Config_DpsGuidance" xml:space="preserve">
+    <value>バックグラウンド描画の停止におすすめです。/dps roff で有効にし、/dps ron で描画を再開します。</value>
+  </data>
+  <data name="Config_ThickThighsGuidance" xml:space="preserve">
+    <value>任意。ゲームの描画を抑えている間も HUD の表示と遠隔操作ができます。</value>
+  </data>
   <data name="Config_CustomResolutionPpByX0ade" xml:space="preserve">
     <value>CustomResolution（0x0adeによる1pp）</value>
   </data>
-  <data name="Config_ExperimentalAndNotRecommendedLowSpecHelper" xml:space="preserve">
-    <value>実験的・非推奨。低スペック環境向けの補助です。</value>
-  </data>
-  <data name="Config_MaybeCrashyWithClients" xml:space="preserve">
-    <value>2クライアント以上でクラッシュする可能性があります</value>
-  </data>
-  <data name="Config_WillCauseSomeIssuesSometimes" xml:space="preserve">
-    <value>問題が発生することがあります。</value>
-  </data>
   <data name="Config_DPSDhogPotatoSystem" xml:space="preserve">
     <value>DPS (Dhog Potato System)</value>
-  </data>
-  <data name="Config_MayHavePathingIssues" xml:space="preserve">
-    <value>経路探索に問題が発生する可能性があります。</value>
-  </data>
-  <data name="Config_ExperimentalAndNotRecommendedRemoteHUDControl" xml:space="preserve">
-    <value>実験的・非推奨。リモートHUDと操作機能です。</value>
-  </data>
-  <data name="Config_VeryNewPluginUnknownIssues" xml:space="preserve">
-    <value>非常に新しいプラグインで、問題はまだ不明です。</value>
   </data>
   <data name="Config_ConflictingPlugins" xml:space="preserve">
     <value>競合するプラグイン</value>

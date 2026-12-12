@@ -117,29 +117,23 @@
   <data name="Config_RecommendedAppearanceNameplateRandomizer" xml:space="preserve">
     <value>Khuyên dùng. Ngẫu nhiên hóa diện mạo/bảng tên.</value>
   </data>
+  <data name="Config_CustomResolutionGuidance" xml:space="preserve">
+    <value>Tùy chọn. Điều chỉnh độ phân giải và tỷ lệ hiển thị trong trò chơi.</value>
+  </data>
+  <data name="Config_ChillFramesGuidance" xml:space="preserve">
+    <value>Tùy chọn. Giới hạn tốc độ khung hình theo các điều kiện đã chọn.</value>
+  </data>
+  <data name="Config_DpsGuidance" xml:space="preserve">
+    <value>Khuyến nghị để tắt kết xuất khi trò chơi chạy nền. Dùng /dps roff để bật tính năng và /dps ron để khôi phục kết xuất.</value>
+  </data>
+  <data name="Config_ThickThighsGuidance" xml:space="preserve">
+    <value>Tùy chọn. Cung cấp HUD và điều khiển từ xa khi giảm kết xuất trò chơi.</value>
+  </data>
   <data name="Config_CustomResolutionPpByX0ade" xml:space="preserve">
     <value>CustomResolution (1pp của 0x0ade)</value>
   </data>
-  <data name="Config_ExperimentalAndNotRecommendedLowSpecHelper" xml:space="preserve">
-    <value>Thử nghiệm và không khuyên dùng. Trợ giúp máy cấu hình thấp.</value>
-  </data>
-  <data name="Config_MaybeCrashyWithClients" xml:space="preserve">
-    <value>Có thể gây lỗi với từ 2 client</value>
-  </data>
-  <data name="Config_WillCauseSomeIssuesSometimes" xml:space="preserve">
-    <value>Đôi khi sẽ gây ra một số vấn đề.</value>
-  </data>
   <data name="Config_DPSDhogPotatoSystem" xml:space="preserve">
     <value>DPS (Dhog Potato System)</value>
-  </data>
-  <data name="Config_MayHavePathingIssues" xml:space="preserve">
-    <value>Có thể gặp vấn đề tìm đường.</value>
-  </data>
-  <data name="Config_ExperimentalAndNotRecommendedRemoteHUDControl" xml:space="preserve">
-    <value>Thử nghiệm và không khuyên dùng. HUD + điều khiển từ xa.</value>
-  </data>
-  <data name="Config_VeryNewPluginUnknownIssues" xml:space="preserve">
-    <value>Plugin rất mới, chưa rõ các vấn đề.</value>
   </data>
   <data name="Config_ConflictingPlugins" xml:space="preserve">
     <value>Plugin xung đột</value>

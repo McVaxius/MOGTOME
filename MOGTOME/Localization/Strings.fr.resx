@@ -111,29 +111,23 @@
   <data name="Config_RecommendedAppearanceNameplateRandomizer" xml:space="preserve">
     <value>Recommandé. Apparence et plaques de nom aléatoires.</value>
   </data>
+  <data name="Config_CustomResolutionGuidance" xml:space="preserve">
+    <value>Facultatif. Ajuste la résolution et la mise à l&apos;échelle du jeu.</value>
+  </data>
+  <data name="Config_ChillFramesGuidance" xml:space="preserve">
+    <value>Facultatif. Limite la fréquence d&apos;images selon les conditions choisies.</value>
+  </data>
+  <data name="Config_DpsGuidance" xml:space="preserve">
+    <value>Recommandé pour couper le rendu en arrière-plan. Utilisez /dps roff pour activer cette fonction et /dps ron pour rétablir le rendu.</value>
+  </data>
+  <data name="Config_ThickThighsGuidance" xml:space="preserve">
+    <value>Facultatif. Fournit un HUD et des commandes à distance quand le rendu du jeu est réduit.</value>
+  </data>
   <data name="Config_CustomResolutionPpByX0ade" xml:space="preserve">
     <value>CustomResolution (1pp par 0x0ade)</value>
   </data>
-  <data name="Config_ExperimentalAndNotRecommendedLowSpecHelper" xml:space="preserve">
-    <value>Expérimental, non recommandé. Aide pour les configurations modestes.</value>
-  </data>
-  <data name="Config_MaybeCrashyWithClients" xml:space="preserve">
-    <value>Risque de plantage avec 2 clients ou plus</value>
-  </data>
-  <data name="Config_WillCauseSomeIssuesSometimes" xml:space="preserve">
-    <value>Peut parfois causer des problèmes.</value>
-  </data>
   <data name="Config_DPSDhogPotatoSystem" xml:space="preserve">
     <value>DPS (Dhog Potato System)</value>
-  </data>
-  <data name="Config_MayHavePathingIssues" xml:space="preserve">
-    <value>Peut avoir des problèmes de navigation.</value>
-  </data>
-  <data name="Config_ExperimentalAndNotRecommendedRemoteHUDControl" xml:space="preserve">
-    <value>Expérimental, non recommandé. HUD et contrôle à distance.</value>
-  </data>
-  <data name="Config_VeryNewPluginUnknownIssues" xml:space="preserve">
-    <value>Plugin très récent, problèmes encore inconnus.</value>
   </data>
   <data name="Config_ConflictingPlugins" xml:space="preserve">
     <value>Plugins incompatibles</value>

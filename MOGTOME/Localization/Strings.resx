@@ -117,29 +117,23 @@
   <data name="Config_RecommendedAppearanceNameplateRandomizer" xml:space="preserve">
     <value>Recommended. Appearance/nameplate randomizer.</value>
   </data>
+  <data name="Config_CustomResolutionGuidance" xml:space="preserve">
+    <value>Optional. Adjusts game resolution and scaling.</value>
+  </data>
+  <data name="Config_ChillFramesGuidance" xml:space="preserve">
+    <value>Optional. Limits frame rate under selected conditions.</value>
+  </data>
+  <data name="Config_DpsGuidance" xml:space="preserve">
+    <value>Recommended for background no-render. Use /dps roff to arm it and /dps ron to restore rendering.</value>
+  </data>
+  <data name="Config_ThickThighsGuidance" xml:space="preserve">
+    <value>Optional. Provides a HUD and remote controls when game rendering is reduced.</value>
+  </data>
   <data name="Config_CustomResolutionPpByX0ade" xml:space="preserve">
     <value>CustomResolution (1pp by 0x0ade)</value>
   </data>
-  <data name="Config_ExperimentalAndNotRecommendedLowSpecHelper" xml:space="preserve">
-    <value>Experimental and not recommended. Low Spec Helper.</value>
-  </data>
-  <data name="Config_MaybeCrashyWithClients" xml:space="preserve">
-    <value>Maybe Crashy with 2+ clients</value>
-  </data>
-  <data name="Config_WillCauseSomeIssuesSometimes" xml:space="preserve">
-    <value>Will cause some issues sometimes.</value>
-  </data>
   <data name="Config_DPSDhogPotatoSystem" xml:space="preserve">
     <value>DPS (Dhog Potato System)</value>
-  </data>
-  <data name="Config_MayHavePathingIssues" xml:space="preserve">
-    <value>May have pathing issues.</value>
-  </data>
-  <data name="Config_ExperimentalAndNotRecommendedRemoteHUDControl" xml:space="preserve">
-    <value>Experimental and not recommended. Remote HUD + Control.</value>
-  </data>
-  <data name="Config_VeryNewPluginUnknownIssues" xml:space="preserve">
-    <value>Very new plugin unknown issues.</value>
   </data>
   <data name="Config_ConflictingPlugins" xml:space="preserve">
     <value>Conflicting Plugins</value>

@@ -117,29 +117,23 @@
   <data name="Config_RecommendedAppearanceNameplateRandomizer" xml:space="preserve">
     <value>Zalecane. Losowanie wyglądu i tabliczek z nazwami.</value>
   </data>
+  <data name="Config_CustomResolutionGuidance" xml:space="preserve">
+    <value>Opcjonalnie. Dostosowuje rozdzielczość i skalowanie gry.</value>
+  </data>
+  <data name="Config_ChillFramesGuidance" xml:space="preserve">
+    <value>Opcjonalnie. Ogranicza liczbę klatek na sekundę w wybranych warunkach.</value>
+  </data>
+  <data name="Config_DpsGuidance" xml:space="preserve">
+    <value>Zalecane do wyłączania renderowania w tle. Wpisz /dps roff, aby włączyć tę funkcję, lub /dps ron, aby przywrócić renderowanie.</value>
+  </data>
+  <data name="Config_ThickThighsGuidance" xml:space="preserve">
+    <value>Opcjonalnie. Udostępnia HUD i zdalne sterowanie przy ograniczonym renderowaniu gry.</value>
+  </data>
   <data name="Config_CustomResolutionPpByX0ade" xml:space="preserve">
     <value>CustomResolution (1pp autorstwa 0x0ade)</value>
   </data>
-  <data name="Config_ExperimentalAndNotRecommendedLowSpecHelper" xml:space="preserve">
-    <value>Eksperymentalne i niezalecane. Pomoc dla słabszych komputerów.</value>
-  </data>
-  <data name="Config_MaybeCrashyWithClients" xml:space="preserve">
-    <value>Może powodować awarie przy 2 lub więcej klientach</value>
-  </data>
-  <data name="Config_WillCauseSomeIssuesSometimes" xml:space="preserve">
-    <value>Czasami może powodować problemy.</value>
-  </data>
   <data name="Config_DPSDhogPotatoSystem" xml:space="preserve">
     <value>DPS (Dhog Potato System)</value>
-  </data>
-  <data name="Config_MayHavePathingIssues" xml:space="preserve">
-    <value>Możliwe problemy z wyznaczaniem ścieżek.</value>
-  </data>
-  <data name="Config_ExperimentalAndNotRecommendedRemoteHUDControl" xml:space="preserve">
-    <value>Eksperymentalne i niezalecane. Zdalny HUD i sterowanie.</value>
-  </data>
-  <data name="Config_VeryNewPluginUnknownIssues" xml:space="preserve">
-    <value>Bardzo nowa wtyczka, nieznane problemy.</value>
   </data>
   <data name="Config_ConflictingPlugins" xml:space="preserve">
     <value>Kolidujące wtyczki</value>

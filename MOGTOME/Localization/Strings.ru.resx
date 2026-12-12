@@ -117,29 +117,23 @@
   <data name="Config_RecommendedAppearanceNameplateRandomizer" xml:space="preserve">
     <value>Рекомендуется. Случайная смена внешности и отображаемых имён.</value>
   </data>
+  <data name="Config_CustomResolutionGuidance" xml:space="preserve">
+    <value>Необязательно. Настраивает разрешение и масштабирование игры.</value>
+  </data>
+  <data name="Config_ChillFramesGuidance" xml:space="preserve">
+    <value>Необязательно. Ограничивает частоту кадров в выбранных условиях.</value>
+  </data>
+  <data name="Config_DpsGuidance" xml:space="preserve">
+    <value>Рекомендуется для отключения отрисовки в фоновом режиме. Команда /dps roff включает эту функцию, а /dps ron восстанавливает отрисовку.</value>
+  </data>
+  <data name="Config_ThickThighsGuidance" xml:space="preserve">
+    <value>Необязательно. Предоставляет HUD и дистанционное управление при сниженной отрисовке игры.</value>
+  </data>
   <data name="Config_CustomResolutionPpByX0ade" xml:space="preserve">
     <value>CustomResolution (1pp by 0x0ade)</value>
   </data>
-  <data name="Config_ExperimentalAndNotRecommendedLowSpecHelper" xml:space="preserve">
-    <value>Экспериментально и не рекомендуется. Помощник для слабых ПК.</value>
-  </data>
-  <data name="Config_MaybeCrashyWithClients" xml:space="preserve">
-    <value>Возможны сбои с 2 и более клиентами</value>
-  </data>
-  <data name="Config_WillCauseSomeIssuesSometimes" xml:space="preserve">
-    <value>Иногда может вызывать проблемы.</value>
-  </data>
   <data name="Config_DPSDhogPotatoSystem" xml:space="preserve">
     <value>DPS (Dhog Potato System)</value>
-  </data>
-  <data name="Config_MayHavePathingIssues" xml:space="preserve">
-    <value>Возможны проблемы с маршрутами.</value>
-  </data>
-  <data name="Config_ExperimentalAndNotRecommendedRemoteHUDControl" xml:space="preserve">
-    <value>Экспериментально и не рекомендуется. Удалённый HUD и управление.</value>
-  </data>
-  <data name="Config_VeryNewPluginUnknownIssues" xml:space="preserve">
-    <value>Очень новый плагин; проблемы неизвестны.</value>
   </data>
   <data name="Config_ConflictingPlugins" xml:space="preserve">
     <value>Конфликтующие плагины</value>

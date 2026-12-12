@@ -571,16 +571,10 @@ public class ConfigWindow : Window, IDisposable
         DrawDepLineOptional("Lifestream", depLifestream, Ui.T("Config_OptionalNotRequiredByMOGTOME"));
         DrawDepLineOptional("TextAdvance", depTextAdv, Ui.T("Config_OptionalNotRequiredByMOGTOME"));
         DrawDepLineOptional("Krangler", depKrangler, Ui.T("Config_RecommendedAppearanceNameplateRandomizer"));
-        DrawDepLineOptional(Ui.T("Config_CustomResolutionPpByX0ade"), depCustomRes, Ui.T("Config_ExperimentalAndNotRecommendedLowSpecHelper"),
-		Ui.T("Config_MaybeCrashyWithClients"));
-        DrawDepLineOptional("ChillFrames", depChillframes, Ui.T("Config_WillCauseSomeIssuesSometimes"));
-        DrawDepLineOptional(
-            Ui.T("Config_DPSDhogPotatoSystem"),
-            depDps,
-            Ui.T("Config_ExperimentalAndNotRecommendedLowSpecHelper"),
-            Ui.T("Config_MayHavePathingIssues"));
-        DrawDepLineOptional("Thick Thighs Save Lives", depTtsl, Ui.T("Config_ExperimentalAndNotRecommendedRemoteHUDControl"),
-            Ui.T("Config_VeryNewPluginUnknownIssues"));
+        DrawDepLineOptional(Ui.T("Config_CustomResolutionPpByX0ade"), depCustomRes, guidance: Ui.T("Config_CustomResolutionGuidance"));
+        DrawDepLineOptional("ChillFrames", depChillframes, guidance: Ui.T("Config_ChillFramesGuidance"));
+        DrawDepLineOptional(Ui.T("Config_DPSDhogPotatoSystem"), depDps, guidance: Ui.T("Config_DpsGuidance"));
+        DrawDepLineOptional("Thick Thighs Save Lives", depTtsl, guidance: Ui.T("Config_ThickThighsGuidance"));
 
         ImGui.Spacing();
         DrawSectionHeading("Config_ConflictingPlugins");
@@ -653,7 +647,7 @@ public class ConfigWindow : Window, IDisposable
         AethertekUI.MaterialText.TextColored(color, string.Create(Ui.Culture, $"- {detail}"));
     }
 
-    private static void DrawDepLineOptional(string name, bool exists, string? missingDetail = null, string? installedWarning = null)
+    private static void DrawDepLineOptional(string name, bool exists, string? missingDetail = null, string? guidance = null)
     {
         var color = exists ? new Vector4(0, 1, 0, 1) : new Vector4(0.5f, 0.5f, 0.5f, 1);
         var icon = exists ? Ui.T("Config_OK") : "[--]";
@@ -661,11 +655,8 @@ public class ConfigWindow : Window, IDisposable
         ImGui.SameLine();
         UiLayout.TextDisabled(exists ? Ui.T("Config_Installed") : (string.IsNullOrWhiteSpace(missingDetail) ? Ui.T("Config_NotInstalledOptional") : missingDetail));
 
-        if (exists && !string.IsNullOrWhiteSpace(installedWarning))
-        {
-            ImGui.SameLine();
-            AethertekUI.MaterialText.TextColored(new Vector4(1, 0, 0, 1), installedWarning);
-        }
+        if (!string.IsNullOrWhiteSpace(guidance))
+            UiLayout.Wrapped(guidance);
     }
 
     private static void DrawConflictPluginLine(string name, bool installed, bool enabled, System.Action disableAction)

@@ -117,29 +117,23 @@
   <data name="Config_RecommendedAppearanceNameplateRandomizer" xml:space="preserve">
     <value>Disarankan. Pengacak tampilan/papan nama.</value>
   </data>
+  <data name="Config_CustomResolutionGuidance" xml:space="preserve">
+    <value>Opsional. Mengatur resolusi dan skala grafis gim.</value>
+  </data>
+  <data name="Config_ChillFramesGuidance" xml:space="preserve">
+    <value>Opsional. Membatasi laju bingkai dalam kondisi yang dipilih.</value>
+  </data>
+  <data name="Config_DpsGuidance" xml:space="preserve">
+    <value>Disarankan untuk menonaktifkan rendering di latar belakang. Gunakan /dps roff untuk mengaktifkannya dan /dps ron untuk memulihkan rendering.</value>
+  </data>
+  <data name="Config_ThickThighsGuidance" xml:space="preserve">
+    <value>Opsional. Menyediakan HUD dan kendali jarak jauh saat rendering gim dikurangi.</value>
+  </data>
   <data name="Config_CustomResolutionPpByX0ade" xml:space="preserve">
     <value>CustomResolution (1pp oleh 0x0ade)</value>
   </data>
-  <data name="Config_ExperimentalAndNotRecommendedLowSpecHelper" xml:space="preserve">
-    <value>Eksperimental dan tidak disarankan. Pembantu spesifikasi rendah.</value>
-  </data>
-  <data name="Config_MaybeCrashyWithClients" xml:space="preserve">
-    <value>Dapat mengalami crash dengan 2+ klien</value>
-  </data>
-  <data name="Config_WillCauseSomeIssuesSometimes" xml:space="preserve">
-    <value>Kadang akan menimbulkan masalah.</value>
-  </data>
   <data name="Config_DPSDhogPotatoSystem" xml:space="preserve">
     <value>DPS (Dhog Potato System)</value>
-  </data>
-  <data name="Config_MayHavePathingIssues" xml:space="preserve">
-    <value>Dapat mengalami masalah penentuan jalur.</value>
-  </data>
-  <data name="Config_ExperimentalAndNotRecommendedRemoteHUDControl" xml:space="preserve">
-    <value>Eksperimental dan tidak disarankan. HUD + kontrol jarak jauh.</value>
-  </data>
-  <data name="Config_VeryNewPluginUnknownIssues" xml:space="preserve">
-    <value>Plugin sangat baru dengan masalah yang belum diketahui.</value>
   </data>
   <data name="Config_ConflictingPlugins" xml:space="preserve">
     <value>Plugin yang bertentangan</value>

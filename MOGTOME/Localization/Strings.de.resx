@@ -111,29 +111,23 @@
   <data name="Config_RecommendedAppearanceNameplateRandomizer" xml:space="preserve">
     <value>Empfohlen. Zufälliges Aussehen und zufällige Namensschilder.</value>
   </data>
+  <data name="Config_CustomResolutionGuidance" xml:space="preserve">
+    <value>Optional. Passt Spielauflösung und Skalierung an.</value>
+  </data>
+  <data name="Config_ChillFramesGuidance" xml:space="preserve">
+    <value>Optional. Begrenzt die Bildrate unter ausgewählten Bedingungen.</value>
+  </data>
+  <data name="Config_DpsGuidance" xml:space="preserve">
+    <value>Empfohlen zum Abschalten der Darstellung im Hintergrund. /dps roff schaltet die Funktion ein, /dps ron stellt die Darstellung wieder her.</value>
+  </data>
+  <data name="Config_ThickThighsGuidance" xml:space="preserve">
+    <value>Optional. Bietet ein HUD und Fernsteuerung bei reduzierter Spielgrafik.</value>
+  </data>
   <data name="Config_CustomResolutionPpByX0ade" xml:space="preserve">
     <value>CustomResolution (1pp von 0x0ade)</value>
   </data>
-  <data name="Config_ExperimentalAndNotRecommendedLowSpecHelper" xml:space="preserve">
-    <value>Experimentell, nicht empfohlen. Hilfe für schwache Hardware.</value>
-  </data>
-  <data name="Config_MaybeCrashyWithClients" xml:space="preserve">
-    <value>Mögliche Abstürze bei mindestens 2 Clients</value>
-  </data>
-  <data name="Config_WillCauseSomeIssuesSometimes" xml:space="preserve">
-    <value>Kann gelegentlich Probleme verursachen.</value>
-  </data>
   <data name="Config_DPSDhogPotatoSystem" xml:space="preserve">
     <value>DPS (Dhog Potato System)</value>
-  </data>
-  <data name="Config_MayHavePathingIssues" xml:space="preserve">
-    <value>Mögliche Probleme bei der Wegfindung.</value>
-  </data>
-  <data name="Config_ExperimentalAndNotRecommendedRemoteHUDControl" xml:space="preserve">
-    <value>Experimentell, nicht empfohlen. HUD und Fernsteuerung.</value>
-  </data>
-  <data name="Config_VeryNewPluginUnknownIssues" xml:space="preserve">
-    <value>Sehr neues Plugin; mögliche Probleme sind noch unbekannt.</value>
   </data>
   <data name="Config_ConflictingPlugins" xml:space="preserve">
     <value>Unverträgliche Plugins</value>

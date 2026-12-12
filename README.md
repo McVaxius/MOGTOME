@@ -77,9 +77,14 @@ copies remain owned regardless of snapshot age until the data is refreshed.
 
 ## Requirements
 
+**Recommended stack**
+
+Use MOGTOME with ADS, FrenRider, and God Mod Companion (GMC). Pair GMC with either BossModReborn or GodMod for combat.
+
 ### Required Plugins
+
 - **Selected duty backend** - **ADS is the primary backend**, or AutoDuty plus the selected Praetorium path as the alternative
-- **GodMod or God Mod Companion (GMC)** - GodMod works on its own. GMC requires a supported and ready BossModReborn host. MOGTOME uses the available route for automated modes. Saved rotation choices remain available where supported.
+- **Combat provider** - Use GodMod or a supported BossModReborn host with GMC. GodMod can also load GMC's module pack.
 - **vnavmesh** - Navigation and pathfinding
 - **XA Slave** - Provides `/xa skipcutscenes on` startup control
 - **YesAlready** - Auto-confirm dialogs
@@ -88,8 +93,10 @@ copies remain owned regardless of snapshot age until the data is refreshed.
 Automatic native combat uses the current job's group preset or the matching boss plan after the host binds it. The selected duty backend continues to own routing. On stop, MOGTOME restores the settings it changed where it can still confirm ownership.
 
 The frozen BMR host can publish an already pending movement result after AI is switched off. This integration does not guarantee native controller quiescence or establish live healing/movement acceptance.
+
 - **ADS (AI Duty Solver)** - Optional in AutoDuty mode; enables `/mog inn` delegation
 - **Lifestream** and **TextAdvance** - Optional; neither is required for MOGTOME setup
+- **DPS** - Recommended for background no-render. Use `/dps roff` to arm it and `/dps ron` to restore rendering.
 
 ### Game Configuration (MANDATORY)
 - **NOT in controller mode** (causes chat spam)
@@ -319,7 +326,7 @@ R: development bundle: `R:\XIVLauncher\devPlugins\MOGTOME-Blunderville\MOGTOME.d
 
 ### Starting the Bot
 
-MOGTOME uses GodMod when available, or a supported BossModReborn host confirmed ready by GMC. Duty startup resolves native host conflicts and ties combat cleanup to the selected instance. In GodMod, **Use manual BossMod preset** selects an existing named preset. GodMod also supports the saved RSR and Wrath modes. On the GMC route, automatic combat selects the current job's role preset or encounter plan and retains saved combat-provider and manual-preset settings. The per-account Setup Wizard reviews the selected backend, provider, dependencies and party setup.
+MOGTOME uses GodMod when available, or a supported BossModReborn host confirmed ready by GMC. Duty startup resolves native host conflicts and ties combat cleanup to the selected instance. In GodMod, **Use manual BossMod preset** selects an existing named preset. The GodMod combat settings also expose RSR and Wrath options. Use the recommended GMC stack for automated farming. On the GMC route, automatic combat selects the current job's role preset or encounter plan and retains saved combat-provider and manual-preset settings. The per-account Setup Wizard reviews the selected backend, provider, dependencies and party setup.
 
 Both traveling NPC repair modes offer Automatic, Ul'dah, Gridania, Limsa Lominsa, Ishgard, the Crystarium, Old Sharlayan and Tuliyollal. A no-inn trip stops after ADS confirms repair; repair-then-inn also waits for room entry. City-specific no-inn travel requires an ADS version advertising that exact repair mode. ADS validates native unlocks and selects an eligible starting-city fallback when the preferred route is unavailable.
 

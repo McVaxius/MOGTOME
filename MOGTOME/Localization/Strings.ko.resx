@@ -117,29 +117,23 @@
   <data name="Config_RecommendedAppearanceNameplateRandomizer" xml:space="preserve">
     <value>권장합니다. 외형과 이름표를 무작위로 변경합니다.</value>
   </data>
+  <data name="Config_CustomResolutionGuidance" xml:space="preserve">
+    <value>선택 사항. 게임 해상도와 렌더링 배율을 조정합니다.</value>
+  </data>
+  <data name="Config_ChillFramesGuidance" xml:space="preserve">
+    <value>선택 사항. 지정한 조건에서 프레임 속도를 제한합니다.</value>
+  </data>
+  <data name="Config_DpsGuidance" xml:space="preserve">
+    <value>백그라운드 렌더링을 끌 때 권장합니다. /dps roff로 기능을 켜고 /dps ron으로 렌더링을 복원합니다.</value>
+  </data>
+  <data name="Config_ThickThighsGuidance" xml:space="preserve">
+    <value>선택 사항. 게임 렌더링을 줄인 상태에서도 HUD와 원격 제어를 사용할 수 있습니다.</value>
+  </data>
   <data name="Config_CustomResolutionPpByX0ade" xml:space="preserve">
     <value>CustomResolution (1pp by 0x0ade)</value>
   </data>
-  <data name="Config_ExperimentalAndNotRecommendedLowSpecHelper" xml:space="preserve">
-    <value>실험적이며 권장하지 않습니다. 저사양 보조 기능입니다.</value>
-  </data>
-  <data name="Config_MaybeCrashyWithClients" xml:space="preserve">
-    <value>클라이언트 2개 이상에서 충돌할 수 있음</value>
-  </data>
-  <data name="Config_WillCauseSomeIssuesSometimes" xml:space="preserve">
-    <value>때때로 문제가 생길 수 있습니다.</value>
-  </data>
   <data name="Config_DPSDhogPotatoSystem" xml:space="preserve">
     <value>DPS (Dhog Potato System)</value>
-  </data>
-  <data name="Config_MayHavePathingIssues" xml:space="preserve">
-    <value>경로 이동 문제가 생길 수 있습니다.</value>
-  </data>
-  <data name="Config_ExperimentalAndNotRecommendedRemoteHUDControl" xml:space="preserve">
-    <value>실험적이며 권장하지 않습니다. 원격 HUD 및 제어 기능입니다.</value>
-  </data>
-  <data name="Config_VeryNewPluginUnknownIssues" xml:space="preserve">
-    <value>매우 새로운 플러그인으로 문제는 알려지지 않았습니다.</value>
   </data>
   <data name="Config_ConflictingPlugins" xml:space="preserve">
     <value>충돌 플러그인</value>
