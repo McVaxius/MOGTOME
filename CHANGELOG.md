@@ -1,3 +1,7 @@
+2026-12-12 - 4.3.0.1 - Dalamud compatibility
+
+- **Updated Dalamud compatibility.** Rebuilt for Dalamud 15.0.4.3.
+
 2026-12-07 - 4.3.0.0 - CN shop and Blunderville support
 
 - **Updated Blunderville on the CN client.** Find the attendants, registrar and trader by game-data IDs, and recognize the localized leave-party prompt.
