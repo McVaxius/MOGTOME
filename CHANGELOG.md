@@ -1,3 +1,8 @@
+2026-12-13 - 4.3.0.4 - Praetorium combat startup
+
+- **Fixed combat startup on stable BossMod Reborn.** MOGTOME now loads the duty rotation when the saved BossMod AI preset is empty.
+- **Fixed combat startup after a failed death recovery.** The next duty can start combat again with the same BossMod instance and profile.
+
 2026-12-13 - 4.3.0.3 - BossMod Reborn planner compatibility
 
 - **Fixed BossMod Reborn combat startup.** MOGTOME selects GMC role presets and boss plans through the current BossMod Reborn planner and restores the previous selection when the run ends.

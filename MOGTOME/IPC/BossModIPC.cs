@@ -482,6 +482,8 @@ public partial class BossModIPC : IDisposable
             && TryGetInstanceMember(node, selectorMember, out var value)
             && value is null or string;
         var stored = storedReadable ? LiveMember(node, selectorMember) as string : null;
+        // Stable BossMod also represents an unset AI preset as an empty string.
+        if (!planner && stored is "") stored = null;
         var aiEnabled = provider == "BMR" ? ReadBmrAiActive(assembly)
             : node is null ? null : LiveMember(node, "Enabled") as bool?;
         var manualTarget = provider == "BMR" && node is not null

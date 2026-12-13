@@ -323,14 +323,14 @@ public class RotationService : IDisposable
                     deathRearmPending = recoveringDeath;
                     return false;
                 }
-                if (recoveringDeath) DisableRotationForDutyEnd("death recovery ownership or native state changed");
+                if (recoveringDeath) DisableRotationForDutyEnd("death recovery ownership or native state changed", keepSelectedHost: gmcSession);
                 else CleanupFailedInitialCombatActivation();
                 return false;
             }
         }
         catch (Exception ex)
         {
-            if (recoveringDeath) DisableRotationForDutyEnd("death recovery activation failed");
+            if (recoveringDeath) DisableRotationForDutyEnd("death recovery activation failed", keepSelectedHost: gmcSession);
             else CleanupFailedInitialCombatActivation();
             return Fail(Ui.M("Rotation_CombatActivationFailed", ex.Message));
         }

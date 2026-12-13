@@ -746,6 +746,36 @@ public sealed class DutyRecoveryTests
     }
 
     [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void GmcRejectedDeathRecoveryEndsOnlyTheCurrentDuty(bool reloadProvider)
+    {
+        var native = new NativeBossModProvider(CombatProvider.Bmr, "Original");
+        using var run = new Run(native) { GmcLoaded = true, Territory = 1044 };
+        Assert.True(run.Rotation.Initialize());
+        Assert.True(run.Rotation.EnableRotationOncePerDuty("first duty"));
+
+        native.Die();
+        run.Rotation.InvalidateCombatActivation();
+        native.ManualTarget = true;
+        native.Rotation.Player.IsDead = false;
+        Assert.False(run.Rotation.EnableRotationOncePerDuty("changed targeting on return"));
+        Assert.True(native.ManualTarget);
+        Assert.False(run.Rotation.EnableRotationOncePerDuty("still in first duty"));
+        run.Rotation.ObserveSessionDeparture();
+        Assert.True(run.Rotation.DisableRotationForDutyEnd("left duty", keepSelectedHost: true));
+
+        if (reloadProvider) native.Reload();
+        run.Rotation.ResetDutyRotationState("next duty");
+        var writes = native.Writes.ToArray();
+        Assert.Equal(!reloadProvider, run.Rotation.EnableRotationOncePerDuty("next duty"));
+        if (reloadProvider)
+            Assert.Equal(writes, native.Writes);
+        else
+            Assert.Equal("FRENRIDER - TANK", Assert.Single(native.Active));
+    }
+
+    [Theory]
     [InlineData("death-setting")]
     [InlineData("manual-target")]
     [InlineData("actions")]
@@ -1866,9 +1896,9 @@ public sealed class DutyRecoveryTests
     }
 
     [Theory]
-    [InlineData("")]
+    [InlineData(" ")]
     [InlineData("Missing")]
-    public void BossModUnsupportedBmrOriginalSelectorNeverAuthorizesAnOverride(string? original)
+    public void BossModUnsupportedBmrOriginalSelectorNeverAuthorizesAnOverride(string original)
     {
         var native = new NativeBossModProvider(CombatProvider.Bmr, "Original") { Selector = original };
         using var service = native.CreateService();
@@ -1877,6 +1907,22 @@ public sealed class DutyRecoveryTests
         Assert.Equal(original, native.Selector);
         Assert.Equal(new[] { "Original" }, native.Active);
         Assert.Empty(native.Writes);
+    }
+
+    [Fact]
+    public void GmcStableBossModStartsCombatWithAnEmptySavedAiSelector()
+    {
+        var native = new NativeBossModProvider(CombatProvider.Bmr, "") { Selector = "" };
+        using var run = new Run(native) { GmcLoaded = true, Territory = 1044 };
+        run.State.IsPartyLeader = true;
+
+        Assert.True(run.Rotation.Initialize());
+        Assert.True(run.Rotation.EnableRotationOncePerDuty("Praetorium startup"));
+        Assert.Equal("FRENRIDER - TANK", Assert.Single(native.Active));
+        Assert.True(native.AiEnabled);
+        Assert.True(run.Rotation.DisableRotationForDutyEnd("left duty"));
+        Assert.Null(native.Selector);
+        Assert.Empty(native.Active);
     }
 
     [Theory]
