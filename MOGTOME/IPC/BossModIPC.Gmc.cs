@@ -31,7 +31,7 @@ public partial class BossModIPC
             && !cleanupStarted && !cleanupFailed
             && TryGetLiveBossMod("BMR", out var instance, out _, out _)
             && ownedProvider is not null && ownedProvider.TryGetTarget(out var captured)
-            && ReferenceEquals(captured, instance) && LiveMember(instance, "_rotation") is { } manager
+            && ReferenceEquals(captured, instance) && ReadRotationManager(instance) is { } manager
             && LiveMember(manager, "Player") is null;
 
     internal bool IsGmcLoaded => IsPluginLoaded(GmcInternalName);
@@ -78,7 +78,7 @@ public partial class BossModIPC
         if (NativeHost == "GodMod" && manualPreset is null)
         {
             if (!TryGetLiveBossMod("BMR", out var native, out _, out _)
-                || LiveMember(native, "_rotation") is not { } manager) return false;
+                || ReadRotationManager(native) is not { } manager) return false;
             var player = LiveMember(manager, "Player");
             if (LiveMember(player, "Class") is not { } job || Convert.ToUInt32(job) == 0) return false;
             var preset = SelectPresetForJob(Convert.ToUInt32(job), passive: false);
@@ -89,24 +89,23 @@ public partial class BossModIPC
             if (!ownedSettings.CanChangeRuntime(before)
                 || !IsRestorableAiSelector(before.StoredAiSelector, ReadPresetCatalog("BMR"))
                 || !TryGetLiveBossMod("BMR", out var instance, out var assembly, out _)) return false;
-            var type = assembly!.GetType("BossMod.AI.AIManager");
-            var ai = type?.GetProperty("Instance", RsrStaticFlags)?.GetValue(null)
-                ?? type?.GetField("Instance", RsrStaticFlags)?.GetValue(null);
+            var ai = ReadNativeAiManager(assembly!);
+            var planner = IsPlannerHost(assembly);
             var behavior = LiveMember(ai, "Beh");
             if (ai is null || LiveMember(ai, "MasterSlot") is not int slot
                 || before.AiEnabled != (behavior is not null)) return false;
-            var originalPreset = behavior is null ? null : LiveMember(behavior, "AIPreset");
+            var originalPreset = planner ? LiveMember(ai, "Preset") : LiveMember(behavior, "AIPreset");
             if (behavior is not null && !Equals(LiveMember(originalPreset, "Name"), before.StoredAiSelector)) return false;
             gmcAiManager = ai;
             gmcOriginalAiActive = behavior is not null;
             gmcOriginalSlot = gmcOwnedSlot = slot;
             gmcOriginalPreset = originalPreset;
             gmcOwnedBehavior = behavior;
-            gmcAiPreset = LiveMember(ai, "AiPreset");
-            gmcBehaviorPreset = originalPreset;
+            gmcAiPreset = ReadGmcAiPreset();
+            gmcBehaviorPreset = planner ? null : originalPreset;
             gmcOriginalLeader = gmcOwnedLeader = behavior is null ? 0 : ReadGmcLeader(slot);
-            gmcRotationManager = LiveMember(instance, "_rotation");
-            gmcOwnedRotation = LiveMember(gmcRotationManager, "Preset");
+            gmcRotationManager = ReadRotationManager(instance);
+            gmcOwnedRotation = ReadGmcRuntimePreset();
             if (GetGodModPresetOperations(behavior) is not null)
             {
                 gmcOriginalGodModAiCache = gmcAiPreset;
@@ -131,9 +130,9 @@ public partial class BossModIPC
         try
         {
             var ownership = ownedSettings!;
-            var previousRotation = LiveMember(gmcRotationManager, "Preset");
+            var previousRotation = ReadGmcRuntimePreset();
             if (!TryGetLiveBossMod("BMR", out var instance, out _, out _)) return false;
-            var manager = LiveMember(instance!, "_rotation");
+            var manager = ReadRotationManager(instance);
             var player = LiveMember(manager!, "Player");
             var job = player is null ? null : LiveMember(player, "Class");
             if (manager is null) return false;
@@ -167,13 +166,13 @@ public partial class BossModIPC
                 && MatchesGmcRuntime(before)) return true;
 
             var runtime = holdMovementPreset && gmcOwnedBehavior is null ? null : rotation;
-            if (!ReferenceEquals(ownedSettings, ownership) || !ReferenceEquals(LiveMember(manager, "Preset"), previousRotation)
+            if (!ReferenceEquals(ownedSettings, ownership) || !ReferenceEquals(ReadGmcRuntimePreset(), previousRotation)
                 || !SetGmcAiPreset(rotation) || !WriteGmcRotation(runtime, previousRotation, clearThroughIpc: usePlan)) return false;
             gmcOwnedRotation = rotation;
             gmcRotationSelected = true;
             gmcHoldMovementPresetWhileIdle = holdMovementPreset;
             LastStatus = usePlan ? $"GMC boss plan confirmed for {job}."
-                : LiveMember(manager, "Preset") is null
+                : ReadGmcRuntimePreset() is null
                     ? $"GMC rotation policy '{preset}' confirmed. Native AI has not published the preset."
                     : $"GMC {(automatic ? "group" : "manual")} rotation '{preset}' confirmed.";
             return true;
@@ -208,7 +207,7 @@ public partial class BossModIPC
                 var pending = loaded.Cast<object>().Take(2).ToArray();
                 if (pending.Length == 1) module = pending[0];
             }
-            var database = LiveMember(LiveMember(manager!, "Database")!, "Plans");
+            var database = LiveMember(OwnsPlannerHost ? manager : LiveMember(manager, "Database"), "Plans");
             if (module is not null && LiveMember(database!, "Plans") is IDictionary encounters
                 && encounters[module.GetType()] is IDictionary jobs)
                 list = jobs[job];
@@ -289,26 +288,31 @@ public partial class BossModIPC
         return LiveMember(actor, "InstanceID") is ulong id ? id : 0;
     }
 
+    private object? ReadGmcAiPreset() => LiveMember(gmcAiManager, OwnsPlannerHost ? "Preset" : "AiPreset");
+
+    private object? ReadGmcRuntimePreset() => OwnsPlannerHost ? ReadGmcAiPreset() : LiveMember(gmcRotationManager, "Preset");
+
+    private object? ReadGmcPresetDatabase(object? manager)
+        => OwnsPlannerHost ? LiveMember(gmcAiManager, "Presets") : LiveMember(LiveMember(manager, "Database"), "Presets");
+
     private bool HasOwnedGmcAi()
     {
         if (gmcAiManager is null || !TryGetLiveBossMod("BMR", out var instance, out _, out _)
-            || !ReferenceEquals(LiveMember(instance, "_rotation"), gmcRotationManager)
+            || !ReferenceEquals(ReadRotationManager(instance), gmcRotationManager)
             || !ReferenceEquals(LiveMember(gmcAiManager, "Beh"), gmcOwnedBehavior)
             || !Equals(LiveMember(gmcAiManager, "MasterSlot"), gmcOwnedSlot)
-            || !ReferenceEquals(LiveMember(gmcAiManager, "AiPreset"), gmcAiPreset)) return false;
-        var type = gmcAiManager.GetType();
-        var live = type.GetProperty("Instance", RsrStaticFlags)?.GetValue(null)
-            ?? type.GetField("Instance", RsrStaticFlags)?.GetValue(null);
+            || !ReferenceEquals(ReadGmcAiPreset(), gmcAiPreset)) return false;
+        var live = ReadNativeAiManager(gmcAiManager.GetType().Assembly);
         if (!ReferenceEquals(live, gmcAiManager)) return false;
         var leader = gmcOwnedBehavior is null ? 0 : ReadGmcLeader(gmcOwnedSlot);
-        return gmcOwnedBehavior is null || ReferenceEquals(LiveMember(gmcOwnedBehavior, "AIPreset"), gmcBehaviorPreset)
+        return gmcOwnedBehavior is null || (OwnsPlannerHost || ReferenceEquals(LiveMember(gmcOwnedBehavior, "AIPreset"), gmcBehaviorPreset))
             && (leader == 0 || leader == gmcOwnedLeader);
     }
 
     private bool MatchesGmcRuntime(BossModSettingsSnapshot current)
     {
         if (!HasOwnedGmcAi()) return false;
-        var active = LiveMember(gmcRotationManager, "Preset");
+        var active = ReadGmcRuntimePreset();
         if (!gmcRotationSelected)
             return ownedSettings!.CanChangeRuntime(current) && ReferenceEquals(active, gmcOwnedRotation);
         if (current.Runtime is not { ForceDisabled: false } runtime || !ReferenceEquals(gmcAiPreset, gmcOwnedRotation))
@@ -331,12 +335,23 @@ public partial class BossModIPC
         if (!ownership.CanChangeStoredSelector(before)) return false;
         try { gmcAiManager!.GetType().GetMethod("SetAIPreset")!.Invoke(gmcAiManager, new[] { preset }); }
         catch (Exception ex) { log.Debug($"GMC AI preset: {ex.GetBaseException().Message}"); }
-        if (!ReferenceEquals(LiveMember(gmcAiManager, "AiPreset"), preset)
-            || gmcOwnedBehavior is not null && !ReferenceEquals(LiveMember(gmcOwnedBehavior, "AIPreset"), preset)) return false;
-        gmcAiPreset = gmcBehaviorPreset = preset;
+        var planner = OwnsPlannerHost;
+        if (!ReferenceEquals(ReadGmcAiPreset(), preset)
+            || !planner && gmcOwnedBehavior is not null && !ReferenceEquals(LiveMember(gmcOwnedBehavior, "AIPreset"), preset)) return false;
+        gmcAiPreset = preset;
+        gmcBehaviorPreset = planner ? null : preset;
         if (!TryReadOwnedBossModSettings(out var after, allowCleanup: cleanupStarted) || !ReferenceEquals(ownedSettings, ownership)
             || !after.StoredSelectorReadable || !Equals(after.StoredAiSelector, LiveMember(preset, "Name"))) return false;
         ownership.OwnStoredSelector(after.StoredAiSelector);
+        if (planner)
+        {
+            // The planner host has one native selection for the saved name and active policy.
+            var expected = before.Runtime is { ForceDisabled: true } ? before.Runtime : GmcRuntimeSelection(preset);
+            if (after.Runtime is null || !BossModRuntimePresetState.Matches(after.Runtime, expected)) return false;
+            gmcOwnedRotation = preset;
+            ownership.OwnRuntime(after.Runtime);
+            return true;
+        }
         return BossModRuntimePresetState.Matches(before.Runtime, after.Runtime);
     }
 
@@ -350,8 +365,9 @@ public partial class BossModIPC
         {
             try
             {
+                var useAllowActions = name == "ForbidActions" && OwnsPlannerHost;
                 pluginInterface.GetIpcSubscriber<System.Collections.Generic.List<string>, bool, System.Collections.Generic.List<string>>("BossMod.Configuration")
-                    .InvokeFunc(new() { "AIConfig", name, value.ToString() }, true);
+                    .InvokeFunc(new() { "AIConfig", useAllowActions ? "AllowActions" : name, (useAllowActions ? !value : value).ToString() }, true);
             }
             catch (Exception ex) { log.Debug($"GMC {name}: {ex.GetBaseException().Message}"); }
         }
@@ -380,29 +396,38 @@ public partial class BossModIPC
         var ownership = ownedSettings!;
         var expected = GmcRuntimeSelection(rotation);
         var appliedRotation = rotation;
-        var presetProperty = gmcRotationManager!.GetType().GetProperty("Preset")!;
-        if (!ReferenceEquals(presetProperty.GetValue(gmcRotationManager), previousRotation)) return false;
-        if (GetGodModPresetOperations(gmcOwnedBehavior) is { } operations)
+        if (OwnsPlannerHost)
         {
-            // Give the exact temporary policy to native AI. A direct write alone
-            // would leave its ownership attached to the previous preset object.
-            operations.Release.Invoke(gmcOwnedBehavior, null);
-            var remaining = presetProperty.GetValue(gmcRotationManager);
-            if (!HasOwnedGmcAi() || remaining is not null && !ReferenceEquals(remaining, previousRotation)) return false;
-            if (remaining is not null) presetProperty.SetValue(gmcRotationManager, null);
-            if (presetProperty.GetValue(gmcRotationManager) is not null || !HasOwnedGmcAi()) return false;
-            if (rotation is not null) operations.Claim.Invoke(gmcOwnedBehavior, null);
-            appliedRotation = presetProperty.GetValue(gmcRotationManager);
-            if (appliedRotation is not null && !ReferenceEquals(appliedRotation, rotation)) return false;
-            // An ineligible claim leaves room for native AI to publish on a later eligible frame.
-            expected = GmcRuntimeSelection(appliedRotation);
+            if (!ReferenceEquals(ReadGmcRuntimePreset(), rotation) || LiveMember(gmcRotationManager, "PlanSuspended") is not bool suspended)
+                return false;
+            if (suspended) gmcRotationManager!.GetType().GetProperty("PlanSuspended")!.SetValue(gmcRotationManager, false);
         }
-        else if (clearThroughIpc) WriteRuntimePreset("BMR", expected);
-        else presetProperty.SetValue(gmcRotationManager, rotation);
+        else
+        {
+            var presetProperty = gmcRotationManager!.GetType().GetProperty("Preset")!;
+            if (!ReferenceEquals(presetProperty.GetValue(gmcRotationManager), previousRotation)) return false;
+            if (GetGodModPresetOperations(gmcOwnedBehavior) is { } operations)
+            {
+                // Give the exact temporary policy to native AI. A direct write alone
+                // would leave its ownership attached to the previous preset object.
+                operations.Release.Invoke(gmcOwnedBehavior, null);
+                var remaining = presetProperty.GetValue(gmcRotationManager);
+                if (!HasOwnedGmcAi() || remaining is not null && !ReferenceEquals(remaining, previousRotation)) return false;
+                if (remaining is not null) presetProperty.SetValue(gmcRotationManager, null);
+                if (presetProperty.GetValue(gmcRotationManager) is not null || !HasOwnedGmcAi()) return false;
+                if (rotation is not null) operations.Claim.Invoke(gmcOwnedBehavior, null);
+                appliedRotation = presetProperty.GetValue(gmcRotationManager);
+                if (appliedRotation is not null && !ReferenceEquals(appliedRotation, rotation)) return false;
+                // An ineligible claim leaves room for native AI to publish on a later eligible frame.
+                expected = GmcRuntimeSelection(appliedRotation);
+            }
+            else if (clearThroughIpc) WriteRuntimePreset("BMR", expected);
+            else presetProperty.SetValue(gmcRotationManager, rotation);
+        }
 
         if (!TryReadOwnedBossModSettings(out var applied) || !ReferenceEquals(ownedSettings, ownership)
             || !HasOwnedGmcAi() || !BossModRuntimePresetState.Matches(applied.Runtime, expected)
-            || !ReferenceEquals(presetProperty.GetValue(gmcRotationManager), appliedRotation)) return false;
+            || !ReferenceEquals(ReadGmcRuntimePreset(), appliedRotation)) return false;
         ownership.OwnRuntime(expected);
         return true;
     }
@@ -412,7 +437,7 @@ public partial class BossModIPC
         if (!HasOwnedGmcAi() || !TryReadOwnedBossModSettings(out var before, allowCleanup: cleanupStarted)
             || !cleanupStarted && !MatchesGmcRuntime(before)) return false;
         if (active && ReadGmcLeader(slot) == 0) return false;
-        var rotationBefore = LiveMember(gmcRotationManager, "Preset");
+        var rotationBefore = ReadGmcRuntimePreset();
         var previousBehavior = gmcOwnedBehavior;
         var godModOwnedRuntime = GetGodModPresetOperations(previousBehavior) is not null
             && rotationBefore is not null && LiveMember(previousBehavior, "CanManageAutorotation") is true;
@@ -435,10 +460,17 @@ public partial class BossModIPC
         gmcOwnedBehavior = behavior;
         gmcOwnedSlot = actualSlot;
         gmcOwnedLeader = active ? ReadGmcLeader(actualSlot) : 0;
-        gmcAiPreset = LiveMember(gmcAiManager, "AiPreset");
-        gmcBehaviorPreset = LiveMember(behavior, "AIPreset");
+        gmcAiPreset = ReadGmcAiPreset();
+        gmcBehaviorPreset = OwnsPlannerHost ? null : LiveMember(behavior, "AIPreset");
         if (!TryReadOwnedBossModSettings(out var after, allowCleanup: cleanupStarted) || after.AiEnabled != active) return false;
-        var rotationAfter = LiveMember(gmcRotationManager, "Preset");
+        var rotationAfter = ReadGmcRuntimePreset();
+        if (OwnsPlannerHost)
+        {
+            if (!ReferenceEquals(rotationAfter, rotationBefore) || !BossModRuntimePresetState.Matches(before.Runtime, after.Runtime)) return false;
+            ownedSettings!.ObserveAiCommand(before, after, active);
+            if (cleanupStarted) cleanupRuntimeExpected = after.Runtime;
+            return true;
+        }
         if (GetGodModPresetOperations(behavior ?? previousBehavior) is not null)
         {
             var unchanged = ReferenceEquals(rotationBefore, rotationAfter)
@@ -451,7 +483,7 @@ public partial class BossModIPC
         if (cleanupStarted) cleanupRuntimeExpected = after.Runtime;
         if (!SetGmcAiPreset(policy)) return false;
         if (!gmcRotationSelected)
-            gmcOwnedRotation = LiveMember(gmcRotationManager, "Preset");
+            gmcOwnedRotation = ReadGmcRuntimePreset();
         else if (!cleanupStarted)
         {
             // An idle Follow cannot suppress movement modules in the saved preset.
@@ -613,7 +645,7 @@ public partial class BossModIPC
 
     private object GmcPresetRotation(object manager, string name, bool automatic, string? healerModule = null)
     {
-        var presets = LiveMember(LiveMember(manager, "Database"), "Presets");
+        var presets = ReadGmcPresetDatabase(manager);
         var source = ((IEnumerable)LiveMember(presets, "AllPresets")!).Cast<object>()
             .Single(preset => Equals(LiveMember(preset, "Name"), name));
         if (!automatic) return source;
@@ -653,7 +685,7 @@ public partial class BossModIPC
         try
         {
             return TryGetLiveBossMod("BMR", out var instance, out _, out _)
-                && LiveMember(instance, "_rotation") is { } manager
+                && ReadRotationManager(instance) is { } manager
                 && LiveMember(GmcPresetRotation(manager, name, automatic: false), "Modules") is IList modules
                 && !modules.Cast<object>().Any(IsMovementModule);
         }

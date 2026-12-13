@@ -370,7 +370,7 @@ public sealed class DutyRecoveryTests
     public void GmcUsesInjectedBossPlanOnlyAfterNativeBindingAndRestoresSelections(Type boss, uint territory,
         bool editOriginal, bool selectDifferent)
     {
-        var native = new NativeBossModProvider(CombatProvider.Bmr, "Original");
+        var native = new NativeBossModProvider(CombatProvider.Bmr, "Original", plannerHost: true);
         using var run = new Run(native) { GmcLoaded = true, Territory = territory };
         var module = Activator.CreateInstance(boss, nonPublic: true)!;
         native.Rotation.Bossmods.ActiveModule = module;
@@ -510,7 +510,7 @@ public sealed class DutyRecoveryTests
     [InlineData("GodMod", true)]
     public void GmcFightAuthorityLeavesRouteIdleAndRestoresPriorModeAndFlags(string host, bool originallyActive)
     {
-        var native = new NativeBossModProvider(CombatProvider.Bmr, "Original", internalName: host)
+        var native = new NativeBossModProvider(CombatProvider.Bmr, "Original", internalName: host, plannerHost: host == "BossModReborn")
             { AiEnabled = originallyActive, ManualTarget = true, ForbidActions = true, ForbidMovement = true };
         native.AiMasterSlot = originallyActive ? 2 : 0;
         native.Rotation.Player.InCombat = false;
@@ -3946,15 +3946,17 @@ public sealed class DutyRecoveryTests
     }
     private sealed class NativeBossmods { public object? ActiveModule; public List<object> LoadedModules = []; }
     private sealed record NativePlanner(object Module, NativePlan Plan);
-    private sealed class NativeRotationManager(NativeRotationDatabase database, Action<NativePreset?> onPreset)
+    private sealed class NativeRotationManager(NativeRotationDatabase database, Action<NativePreset?> onPreset, Action<bool> onSuspension)
     {
         public NativeRotationDatabase Database = database;
+        public NativePlanDatabase Plans => Database.Plans;
         public NativeWorld WorldState = new();
         public NativeActor Player = new();
         public NativeBossmods Bossmods = new();
         public NativePlanner? Planner;
         public NativeHints Hints = new();
         public NativePreset? Preset { get; set { field = value; onPreset(value); } }
+        public bool PlanSuspended { get; set { field = value; onSuspension(value); } }
     }
     private sealed class D141Colossus { }
     private sealed class D142Nero { }
@@ -3984,6 +3986,12 @@ public sealed class DutyRecoveryTests
         internal bool RejectSelectorWrite;
         internal Action<string>? PresetRead;
         private readonly bool claimingFollow;
+        private readonly bool plannerHost;
+        private string SelectorField => plannerHost ? "PresetName" : "AIAutorotPresetName";
+        private string ManualTargetField => plannerHost ? "ManualTarget2" : "ManualTarget";
+        private string ActionsField => plannerHost ? "AllowActions" : "ForbidActions";
+        private string DeathField => plannerHost ? "SuspendPlanOnDeath" : "ClearPresetOnDeath";
+        private string AiPresetField => plannerHost ? "Preset" : "AiPreset";
         internal bool? LastFollowRequestedClaim;
         internal bool ThrowAfterSelectorWrite;
         internal bool ThrowAfterRuntimeWrite;
@@ -4065,19 +4073,22 @@ public sealed class DutyRecoveryTests
         internal bool Ready { get => ready; set { ready = value; Reload(); } }
         internal bool ClearPresetOnDeath
         {
-            get => (bool)autorotationConfig.GetType().GetField("ClearPresetOnDeath")!.GetValue(autorotationConfig)!;
-            set => autorotationConfig.GetType().GetField("ClearPresetOnDeath")!.SetValue(autorotationConfig, value);
+            get => (bool)autorotationConfig.GetType().GetField(DeathField)!.GetValue(autorotationConfig)!;
+            set => autorotationConfig.GetType().GetField(DeathField)!.SetValue(autorotationConfig, value);
         }
         internal void Die()
         {
             Rotation.Player.IsDead = true;
             if (Rotation.Player.InCombat && ClearPresetOnDeath && !(InternalName == "GodMod" && Rotation.Hints.ScriptedDeath))
-                Rotation.Preset = NativePreset.ForceDisable;
+            {
+                if (plannerHost) Rotation.PlanSuspended = true;
+                else Rotation.Preset = NativePreset.ForceDisable;
+            }
         }
         internal string? Selector
         {
-            get => (string?)node.GetType().GetField("AIAutorotPresetName")!.GetValue(node);
-            set => node.GetType().GetField("AIAutorotPresetName")!.SetValue(node, value);
+            get => (string?)node.GetType().GetField(SelectorField)!.GetValue(node);
+            set => node.GetType().GetField(SelectorField)!.SetValue(node, value);
         }
         internal bool AiEnabled
         {
@@ -4086,7 +4097,7 @@ public sealed class DutyRecoveryTests
             {
                 node.GetType().GetField("Enabled")!.SetValue(node, value);
                 if (aiManager is null) return;
-                var preset = value ? Presets.AllPresets.SingleOrDefault(p => p.Name == Selector) : AiPreset;
+                var preset = value && !plannerHost ? Presets.AllPresets.SingleOrDefault(p => p.Name == Selector) : AiPreset;
                 if (value && !claimingFollow) AiPreset = preset;
                 var behavior = !value ? null : claimingFollow
                     ? new NativeClaimingAiBehavior(this, preset) : new NativeAiBehavior(preset);
@@ -4097,8 +4108,8 @@ public sealed class DutyRecoveryTests
         }
         internal NativePreset? AiPreset
         {
-            get => aiManager?.GetType().GetField("AiPreset")!.GetValue(aiManager) as NativePreset;
-            private set => aiManager?.GetType().GetField("AiPreset")!.SetValue(aiManager, value);
+            get => aiManager?.GetType().GetField(AiPresetField)!.GetValue(aiManager) as NativePreset;
+            private set => aiManager?.GetType().GetField(AiPresetField)!.SetValue(aiManager, value);
         }
         internal int AiMasterSlot
         {
@@ -4107,8 +4118,8 @@ public sealed class DutyRecoveryTests
         }
         internal bool ForbidActions
         {
-            get => (bool)node.GetType().GetField("ForbidActions")!.GetValue(node)!;
-            set => node.GetType().GetField("ForbidActions")!.SetValue(node, value);
+            get => (bool)node.GetType().GetField(ActionsField)!.GetValue(node)! != plannerHost;
+            set => node.GetType().GetField(ActionsField)!.SetValue(node, value != plannerHost);
         }
         internal bool ForbidMovement
         {
@@ -4135,27 +4146,29 @@ public sealed class DutyRecoveryTests
 
         internal bool ManualTarget
         {
-            get => (bool)node.GetType().GetField("ManualTarget")!.GetValue(node)!;
-            set => node.GetType().GetField("ManualTarget")!.SetValue(node, value);
+            get => (bool)node.GetType().GetField(ManualTargetField)!.GetValue(node)!;
+            set => node.GetType().GetField(ManualTargetField)!.SetValue(node, value);
         }
 
         internal NativeBossModProvider(CombatProvider provider, string names, bool disabled = false, string? internalName = null,
-            bool claimingFollow = false)
+            bool claimingFollow = false, bool plannerHost = false)
         {
             this.claimingFollow = claimingFollow;
+            this.plannerHost = plannerHost;
             Provider = provider;
             InternalName = internalName ?? (provider == CombatProvider.Vbm ? "BossMod" : "BossModReborn");
             Active = names.Length == 0 ? [] : names.Split('|').ToList();
             ForceDisabled = disabled;
             var module = AssemblyBuilder.DefineDynamicAssembly(new AssemblyName("MogtomeNativeBossMod" + Guid.NewGuid().ToString("N")),
                 AssemblyBuilderAccess.Run).DefineDynamicModule("NativeProvider");
+            if (plannerHost) module.DefineType("BossMod.Autorotation.PlanManager", TypeAttributes.Public).CreateType();
             var configNodeType = module.DefineType("BossMod.ConfigNode", TypeAttributes.Public | TypeAttributes.Abstract).CreateType()!;
             var nodeBuilder = module.DefineType("BossMod.AI.AIConfig", TypeAttributes.Public, configNodeType);
             nodeBuilder.DefineField("Enabled", typeof(bool), FieldAttributes.Public);
-            nodeBuilder.DefineField("ManualTarget", typeof(bool), FieldAttributes.Public);
-            nodeBuilder.DefineField("ForbidActions", typeof(bool), FieldAttributes.Public);
+            nodeBuilder.DefineField(ManualTargetField, typeof(bool), FieldAttributes.Public);
+            nodeBuilder.DefineField(ActionsField, typeof(bool), FieldAttributes.Public);
             nodeBuilder.DefineField("ForbidMovement", typeof(bool), FieldAttributes.Public);
-            nodeBuilder.DefineField("AIAutorotPresetName", typeof(string), FieldAttributes.Public);
+            nodeBuilder.DefineField(SelectorField, typeof(string), FieldAttributes.Public);
             var presetBuilder = module.DefineType("BossMod.Autorotation.Preset", TypeAttributes.Public, typeof(NativePreset));
             var presetCtor = presetBuilder.DefineConstructor(MethodAttributes.Public, CallingConventions.Standard,
                 [typeof(string), typeof(bool)]).GetILGenerator();
@@ -4187,8 +4200,8 @@ public sealed class DutyRecoveryTests
             serialization.CreateType()!.GetField("OptionsFactory")!.SetValue(null, (Func<JsonSerializerOptions>)BuildNativeOptions);
             var nodeType = nodeBuilder.CreateType()!;
             node = Activator.CreateInstance(nodeType)!;
-            var autorotationBuilder = module.DefineType("BossMod.Autorotation.AutorotationConfig", TypeAttributes.Public, configNodeType);
-            autorotationBuilder.DefineField("ClearPresetOnDeath", typeof(bool), FieldAttributes.Public);
+            var autorotationBuilder = module.DefineType(plannerHost ? "BossMod.Autorotation.PlannerConfig" : "BossMod.Autorotation.AutorotationConfig", TypeAttributes.Public, configNodeType);
+            autorotationBuilder.DefineField(DeathField, typeof(bool), FieldAttributes.Public);
             autorotationConfig = Activator.CreateInstance(autorotationBuilder.CreateType()!)!;
             ClearPresetOnDeath = true;
             Selector = "Original";
@@ -4264,7 +4277,8 @@ public sealed class DutyRecoveryTests
                 var managerBuilder = module.DefineType("BossMod.AI.AIManager", TypeAttributes.Public);
                 managerBuilder.DefineField("Instance", managerBuilder, FieldAttributes.Public | FieldAttributes.Static);
                 managerBuilder.DefineField("Beh", typeof(object), FieldAttributes.Public);
-                managerBuilder.DefineField("AiPreset", typeof(object), FieldAttributes.Public);
+                managerBuilder.DefineField(AiPresetField, typeof(object), FieldAttributes.Public);
+                if (plannerHost) managerBuilder.DefineField("Presets", typeof(object), FieldAttributes.Public);
                 managerBuilder.DefineField("MasterSlot", typeof(int), FieldAttributes.Public);
                 managerBuilder.DefineField("WorldState", typeof(object), FieldAttributes.Public);
                 var transitions = new List<(string Name, Type Callback, Type[] Args)>
@@ -4291,12 +4305,14 @@ public sealed class DutyRecoveryTests
                 aiManager = Activator.CreateInstance(managerType)!;
                 managerType.GetField("Instance")!.SetValue(null, aiManager);
                 managerType.GetField("WorldState")!.SetValue(aiManager, World);
+                if (plannerHost) managerType.GetField("Presets")!.SetValue(aiManager, Presets);
                 managerType.GetField("SetAIPresetCallback")!.SetValue(aiManager, (Action<object?>)(value =>
                 {
                     var preset = (NativePreset?)value;
                     Writes.Add("AI.SetAIPreset " + (preset?.Name ?? "<none>"));
                     AiPreset = preset;
                     Selector = preset?.Name;
+                    if (plannerHost) Rotation.Preset = preset;
                     if (managerType.GetField("Beh")!.GetValue(aiManager) is NativeAiBehavior behavior) behavior.AIPreset = preset;
                 }));
                 managerType.GetField("SwitchToIdleCallback")!.SetValue(aiManager, (Action)(() =>
@@ -4305,7 +4321,7 @@ public sealed class DutyRecoveryTests
                     if (managerType.GetField("Beh")!.GetValue(aiManager) is NativeClaimingAiBehavior claiming)
                         claiming.ReleaseOwnedPreset();
                     AiEnabled = false;
-                    if (!claimingFollow) Rotation.Preset = null;
+                    if (!claimingFollow && !plannerHost) Rotation.Preset = null;
                 }));
                 Action<int, bool> switchToFollow = (slot, claimPreset) =>
                 {
@@ -4313,9 +4329,9 @@ public sealed class DutyRecoveryTests
                     if (managerType.GetField("Beh")!.GetValue(aiManager) is NativeClaimingAiBehavior previous)
                         previous.ReleaseOwnedPreset();
                     AiEnabled = false;
-                    if (!claimingFollow) Rotation.Preset = null;
+                    if (!claimingFollow && !plannerHost) Rotation.Preset = null;
                     var actualSlot = World.Party[slot]?.Name is not null ? slot : 0;
-                    var preset = Presets.AllPresets.SingleOrDefault(p => p.Name == Selector);
+                    var preset = plannerHost ? AiPreset : Presets.AllPresets.SingleOrDefault(p => p.Name == Selector);
                     if (!claimingFollow) AiPreset = preset;
                     node.GetType().GetField("Enabled")!.SetValue(node, true);
                     NativeAiBehavior behavior = claimingFollow
@@ -4340,12 +4356,18 @@ public sealed class DutyRecoveryTests
             database = new NativeRotationDatabase(Presets);
             Rotation = new((NativeRotationDatabase)database, preset =>
             {
-                ForceDisabled = ReferenceEquals(preset, NativePreset.ForceDisable);
-                Active = preset is null || ForceDisabled ? [] : [preset.Name];
-            });
-            if (disabled) Rotation.Preset = NativePreset.ForceDisable;
+                if (!plannerHost) ForceDisabled = ReferenceEquals(preset, NativePreset.ForceDisable);
+                Active = preset is null || ReferenceEquals(preset, NativePreset.ForceDisable) ? [] : [preset.Name];
+            }, suspended => ForceDisabled = suspended);
+            if (disabled && !plannerHost) Rotation.Preset = NativePreset.ForceDisable;
             else if (Active.Count == 1)
                 Rotation.Preset = Presets.AllPresets.FirstOrDefault(p => p.Name == Active[0]) ?? new NativePreset(Active[0]);
+            if (plannerHost)
+            {
+                AiPreset = Rotation.Preset;
+                Selector = AiPreset?.Name;
+                Rotation.PlanSuspended = disabled;
+            }
             if (provider == CombatProvider.Vbm)
             {
                 var tickBuilder = module.DefineType("BossMod.Services.TickService", TypeAttributes.Public);
@@ -4356,8 +4378,8 @@ public sealed class DutyRecoveryTests
                 host = new NativeHost(new NativeTickServices(tick));
             }
             var pluginBuilder = module.DefineType("BossMod.Plugin", TypeAttributes.Public);
-            pluginBuilder.DefineField("_rotationDB", typeof(object), FieldAttributes.Public);
-            pluginBuilder.DefineField("_rotation", typeof(object), FieldAttributes.Public);
+            pluginBuilder.DefineField(plannerHost ? "_presetDB" : "_rotationDB", typeof(object), FieldAttributes.Public);
+            pluginBuilder.DefineField(plannerHost ? "_planner" : "_rotation", typeof(object), FieldAttributes.Public);
             pluginBuilder.DefineField("Host", typeof(object), FieldAttributes.Public);
             pluginType = pluginBuilder.CreateType()!;
             var wrapperBuilder = module.DefineType("Dalamud.Plugin.Internal.Types.LocalPlugin", TypeAttributes.Public,
@@ -4421,8 +4443,8 @@ public sealed class DutyRecoveryTests
         internal void Reload()
         {
             var plugin = Activator.CreateInstance(pluginType)!;
-            pluginType.GetField("_rotationDB")!.SetValue(plugin, ready ? database : null);
-            pluginType.GetField("_rotation")!.SetValue(plugin, ready ? Rotation : null);
+            pluginType.GetField(plannerHost ? "_presetDB" : "_rotationDB")!.SetValue(plugin, ready ? (plannerHost ? Presets : database) : null);
+            pluginType.GetField(plannerHost ? "_planner" : "_rotation")!.SetValue(plugin, ready ? Rotation : null);
             pluginType.GetField("Host")!.SetValue(plugin, host);
             wrapper.GetType().GetField("instance")!.SetValue(wrapper, plugin);
         }
@@ -4451,9 +4473,12 @@ public sealed class DutyRecoveryTests
             else if (!RejectAiEffect && command is "/bmrai on" or "/bmrai off")
             {
                 AiEnabled = command.EndsWith(" on", StringComparison.Ordinal);
-                Rotation.Preset = null;
-                Active.Clear();
-                ForceDisabled = false;
+                if (!plannerHost)
+                {
+                    Rotation.Preset = null;
+                    Active.Clear();
+                    ForceDisabled = false;
+                }
             }
             else if (!RejectAiEffect && command is "/vbmai on" or "/vbmai off")
                 AiEnabled = command.EndsWith(" on", StringComparison.Ordinal);
@@ -4486,7 +4511,7 @@ public sealed class DutyRecoveryTests
             if (channel == "BossMod.Configuration")
             {
                 var arguments = (List<string>)values![0]!;
-                if (arguments[1] is "ForbidActions" or "ForbidMovement")
+                if (arguments[1] == ActionsField || arguments[1] == "ForbidMovement")
                 {
                     var field = node.GetType().GetField(arguments[1])!;
                     if ((bool)values[1]!)
@@ -4496,11 +4521,11 @@ public sealed class DutyRecoveryTests
                     }
                     return new List<string> { field.GetValue(node)!.ToString()! };
                 }
-                if (arguments[1] == "ManualTarget")
+                if (arguments[1] == ManualTargetField)
                 {
                     if ((bool)values[1]!)
                     {
-                        Writes.Add("Configuration ManualTarget " + arguments[2]);
+                        Writes.Add("Configuration " + ManualTargetField + " " + arguments[2]);
                         ManualTarget = bool.Parse(arguments[2]);
                     }
                     return new List<string> { ManualTarget.ToString() };

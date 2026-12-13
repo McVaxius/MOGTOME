@@ -1,3 +1,7 @@
+2026-12-13 - 4.3.0.3 - BossMod Reborn planner compatibility
+
+- **Fixed BossMod Reborn combat startup.** MOGTOME selects GMC role presets and boss plans through the current BossMod Reborn planner and restores the previous selection when the run ends.
+
 2026-12-12 - 4.3.0.2 - Optional plugin guidance
 
 - **Updated optional plugin guidance.** Dependencies recommends DPS for background no-render and explains CustomResolution, ChillFrames, and Thick Thighs Save Lives. Use `/dps roff` to arm background no-render and `/dps ron` to restore rendering.

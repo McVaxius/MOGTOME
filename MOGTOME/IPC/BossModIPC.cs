@@ -109,8 +109,8 @@ public partial class BossModIPC : IDisposable
             if (host == "BossModReborn" && !IsGmcReady) return false;
 
             var instance = LiveMember(hosts[0], "instance") ?? FindDalamudPluginInstance(host, out _);
-            return instance is not null && LiveMember(instance, "_rotationDB") is not null
-                && LiveMember(instance, "_rotation") is not null
+            return instance is not null && ReadPresetDatabase("BMR", instance, instance.GetType().Assembly) is not null
+                && ReadRotationManager(instance) is not null
                 && ReadableBaseline("BMR", ReadBossModSettings("BMR", instance.GetType().Assembly));
         }
         catch
@@ -138,7 +138,7 @@ public partial class BossModIPC : IDisposable
         provider = name == "BossMod" ? CombatProvider.Vbm : CombatProvider.Bmr;
         var kind = provider == CombatProvider.Vbm ? "VBM" : "BMR";
         if (!TryGetLiveBossMod(kind, out var instance, out var assembly, out var detail)
-            || name != "BossMod" && (LiveMember(instance, "_rotationDB") is null || LiveMember(instance, "_rotation") is null)
+            || name != "BossMod" && (ReadPresetDatabase(kind, instance!, assembly!) is null || ReadRotationManager(instance) is null)
             || !ReadableBaseline(kind, ReadBossModSettings(kind, assembly!)))
         {
             LastStatus = string.IsNullOrEmpty(detail) ? $"{name} is still initializing." : detail;
@@ -245,11 +245,16 @@ public partial class BossModIPC : IDisposable
         return false;
     }
 
-    private static bool? ReadBmrAiActive(Assembly assembly)
+    private static object? ReadNativeAiManager(Assembly assembly)
     {
         var managerType = assembly.GetType("BossMod.AI.AIManager");
-        var manager = managerType?.GetProperty("Instance", RsrStaticFlags)?.GetValue(null)
+        return managerType?.GetProperty("Instance", RsrStaticFlags)?.GetValue(null)
             ?? managerType?.GetField("Instance", RsrStaticFlags)?.GetValue(null);
+    }
+
+    private static bool? ReadBmrAiActive(Assembly assembly)
+    {
+        var manager = ReadNativeAiManager(assembly);
         return manager != null && TryGetInstanceMember(manager, "Beh", out var behavior) ? behavior != null : null;
     }
 
@@ -260,8 +265,7 @@ public partial class BossModIPC : IDisposable
             return BossModPresetCatalog.Unavailable(provider, detail);
         try
         {
-            var rotationDatabase = ReadRotationDatabase(provider, instance!, assembly!);
-            var presets = rotationDatabase is null ? null : LiveMember(rotationDatabase, "Presets");
+            var presets = ReadPresetDatabase(provider, instance!, assembly!);
             if (presets is null || LiveMember(presets, "AllPresets") is not IEnumerable visible
                 || LiveMember(presets, "DefaultPresets") is not IEnumerable defaults
                 || LiveMember(presets, "UserPresets") is not IEnumerable users)
@@ -367,6 +371,17 @@ public partial class BossModIPC : IDisposable
     private static object? LiveMember(object? root, string name)
         => root is null ? null : GetInstanceMember(root, name);
 
+    private static bool IsPlannerHost(Assembly? assembly) => assembly?.GetType("BossMod.Autorotation.PlanManager") is not null;
+
+    private bool OwnsPlannerHost => ownedProvider?.TryGetTarget(out var instance) == true && IsPlannerHost(instance.GetType().Assembly);
+
+    private static object? ReadRotationManager(object? instance)
+        => LiveMember(instance, IsPlannerHost(instance?.GetType().Assembly) ? "_planner" : "_rotation");
+
+    private static object? ReadPresetDatabase(string provider, object instance, Assembly assembly)
+        => provider == "BMR" && IsPlannerHost(assembly) ? LiveMember(instance, "_presetDB")
+            : LiveMember(ReadRotationDatabase(provider, instance, assembly), "Presets");
+
     internal bool PrepareOwnedBossModSettings(string rotationProvider, string account, string character,
         Configuration config)
     {
@@ -397,7 +412,7 @@ public partial class BossModIPC : IDisposable
         }
         if (ownedSettings is null)
         {
-            if (provider == "BMR" && (LiveMember(live, "_rotationDB") is null || LiveMember(live, "_rotation") is null))
+            if (provider == "BMR" && (ReadPresetDatabase(provider, live!, assembly!) is null || ReadRotationManager(live) is null))
             {
                 LastStatus = "The native BossMod host is still initializing.";
                 return false;
@@ -461,14 +476,16 @@ public partial class BossModIPC : IDisposable
         }
         catch (Exception ex) { log.Debug($"BossMod runtime preset read unavailable: {ex.GetBaseException().Message}"); }
         var node = ReadAiConfig(assembly);
+        var planner = IsPlannerHost(assembly);
+        var selectorMember = planner ? "PresetName" : "AIAutorotPresetName";
         var storedReadable = provider == "BMR" && node is not null
-            && TryGetInstanceMember(node, "AIAutorotPresetName", out var value)
+            && TryGetInstanceMember(node, selectorMember, out var value)
             && value is null or string;
-        var stored = storedReadable ? LiveMember(node!, "AIAutorotPresetName") as string : null;
+        var stored = storedReadable ? LiveMember(node, selectorMember) as string : null;
         var aiEnabled = provider == "BMR" ? ReadBmrAiActive(assembly)
             : node is null ? null : LiveMember(node, "Enabled") as bool?;
         var manualTarget = provider == "BMR" && node is not null
-            ? LiveMember(node, "ManualTarget") as bool? : null;
+            ? LiveMember(node, planner ? "ManualTarget2" : "ManualTarget") as bool? : null;
         double? distance = null;
         if (provider == "BMR")
         {
@@ -481,15 +498,22 @@ public partial class BossModIPC : IDisposable
             }
             catch (Exception ex) { log.Debug($"BossMod preferred-distance read unavailable: {ex.GetBaseException().Message}"); }
         }
-        var clearOnDeath = provider == "BMR"
-            ? LiveMember(ReadConfigNode(assembly, "BossMod.Autorotation.AutorotationConfig"), "ClearPresetOnDeath") as bool? : null;
+        var clearOnDeath = provider == "BMR" ? ReadDeathSuspension(assembly) : null;
         return new BossModSettingsSnapshot(runtime, storedReadable, stored, distance, aiEnabled, manualTarget,
-            clearOnDeath, provider == "BMR" ? LiveMember(node, "ForbidActions") as bool? : null,
+            clearOnDeath, provider == "BMR" ? ReadForbidActions(node, planner) : null,
             provider == "BMR" ? LiveMember(node, "ForbidMovement") as bool? : null);
     }
 
     private static object? ReadAiConfig(Assembly assembly)
         => ReadConfigNode(assembly, "BossMod.AI.AIConfig");
+
+    private static bool? ReadForbidActions(object? aiConfig, bool planner)
+        => planner ? !(LiveMember(aiConfig, "AllowActions") as bool?) : LiveMember(aiConfig, "ForbidActions") as bool?;
+
+    private static bool? ReadDeathSuspension(Assembly assembly)
+        => IsPlannerHost(assembly)
+            ? LiveMember(ReadConfigNode(assembly, "BossMod.Autorotation.PlannerConfig"), "SuspendPlanOnDeath") as bool?
+            : LiveMember(ReadConfigNode(assembly, "BossMod.Autorotation.AutorotationConfig"), "ClearPresetOnDeath") as bool?;
 
     private static object? ReadConfigNode(Assembly assembly, string nodeName)
     {
@@ -517,13 +541,14 @@ public partial class BossModIPC : IDisposable
     {
         if (ownedIdentity.Provider != "BMR" || !TryGetLiveBossMod("BMR", out var instance, out var assembly, out _))
             return false;
-        var player = LiveMember(LiveMember(instance, "_rotation"), "Player");
+        var manager = ReadRotationManager(instance);
+        var player = LiveMember(manager, "Player");
         return LiveMember(player, "IsDead") is bool isDead && (dead is null || isDead == dead)
             && (dead != false || LiveMember(player, "Class") is { } nativeJob && Convert.ToUInt32(nativeJob) != 0)
             && (!requireCombat || LiveMember(player, "InCombat") is true
-                && LiveMember(ReadConfigNode(assembly!, "BossMod.Autorotation.AutorotationConfig"), "ClearPresetOnDeath") is true
-                && (NativeHost != "GodMod" || LiveMember(LiveMember(LiveMember(instance, "_rotation"), "Hints"), "ScriptedDeath") is false))
-            && LiveMember(ReadAiConfig(assembly!), "ForbidActions") is false;
+                && ReadDeathSuspension(assembly!) is true
+                && (NativeHost != "GodMod" || LiveMember(LiveMember(manager, "Hints"), "ScriptedDeath") is false))
+            && ReadForbidActions(ReadAiConfig(assembly!), IsPlannerHost(assembly)) is false;
     }
 
     private static bool SameNonRuntimeSettings(BossModSettingsSnapshot before, BossModSettingsSnapshot after)
@@ -596,7 +621,7 @@ public partial class BossModIPC : IDisposable
         // A temporarily missing native player or job during Return is readiness,
         // not permission to reclaim a different native selection.
         if (!TryGetLiveBossMod("BMR", out var instance, out _, out _)
-            || LiveMember(LiveMember(instance, "_rotation"), "Player") is not { } player
+            || LiveMember(ReadRotationManager(instance), "Player") is not { } player
             || LiveMember(player, "Class") is not { } job || Convert.ToUInt32(job) == 0) return;
         if (!(deathGmcSelection is { } selected ? MatchesGmcSelection(selected)
             : ownership.MatchesOwnedRuntime(expected with { Runtime = target })))
@@ -639,7 +664,7 @@ public partial class BossModIPC : IDisposable
         {
             // Re-enter activation from this verified native result, including
             // ForceDisable. It is not an unexplained later user selection.
-            gmcOwnedRotation = LiveMember(gmcRotationManager, "Preset");
+            gmcOwnedRotation = ReadGmcRuntimePreset();
             gmcRotationSelected = false;
         }
         return true;
@@ -723,6 +748,10 @@ public partial class BossModIPC : IDisposable
                 return false;
             }
             ownership.OwnStoredSelector(presetName);
+            if (OwnsPlannerHost && selectorApplied.Runtime is { } runtime
+                && BossModRuntimePresetState.Matches(runtime, before.Runtime is { ForceDisabled: true }
+                    ? before.Runtime : new(false, new[] { presetName })))
+                ownership.OwnRuntime(runtime);
             if (!ownership.CanChangeRuntime(selectorApplied))
             {
                 LastStatus = "BossMod runtime changed during the selector callback; that external selection was retained.";
@@ -739,6 +768,8 @@ public partial class BossModIPC : IDisposable
         if (TryReadOwnedBossModSettings(out var applied) && ReferenceEquals(ownedSettings, ownership)
             && BossModRuntimePresetState.Matches(applied.Runtime, requested))
         {
+            if (OwnsPlannerHost && applied.AiEnabled is { } enabled && before.AiEnabled != enabled)
+                ownership.ObserveAiCommand(before, applied, enabled);
             ownership.OwnRuntime(requested);
             LastStatus = $"{ownedIdentity.Provider} preset '{presetName}' confirmed.";
             return true;
@@ -759,10 +790,16 @@ public partial class BossModIPC : IDisposable
                 {
                     preset = gmcOriginalAiActive && Equals(LiveMember(gmcOriginalPreset, "Name"), name)
                         ? gmcOriginalPreset
-                        : ((IEnumerable)LiveMember(LiveMember(LiveMember(gmcRotationManager, "Database"), "Presets"), "AllPresets")!)
+                        : ((IEnumerable)LiveMember(ReadGmcPresetDatabase(gmcRotationManager), "AllPresets")!)
                             .Cast<object>().Single(candidate => Equals(LiveMember(candidate, "Name"), name));
                 }
                 SetGmcAiPreset(preset);
+            }
+            else if (OwnsPlannerHost && TryGetLiveBossMod("BMR", out _, out var assembly, out _)
+                && ReadNativeAiManager(assembly!) is { } manager)
+            {
+                var preset = manager.GetType().GetMethod("FindPreset")!.Invoke(manager, [name]);
+                manager.GetType().GetMethod("SetAIPreset")!.Invoke(manager, [preset]);
             }
             else
                 pluginInterface.GetIpcSubscriber<string, object>("BossMod.AI.SetPreset").InvokeAction(name);
@@ -842,7 +879,7 @@ public partial class BossModIPC : IDisposable
             try
             {
                 pluginInterface.GetIpcSubscriber<List<string>, bool, List<string>>("BossMod.Configuration")
-                    .InvokeFunc(new List<string> { "AIConfig", "ManualTarget", originalManualTarget.ToString() }, true);
+                    .InvokeFunc(new List<string> { "AIConfig", OwnsPlannerHost ? "ManualTarget2" : "ManualTarget", originalManualTarget.ToString() }, true);
                 if (!TryReadOwnedBossModSettings(out var after, allowCleanup: cleanupStarted)
                     || !ReferenceEquals(ownedSettings, ownership) || after.ManualTarget != originalManualTarget)
                 {
@@ -950,9 +987,11 @@ public partial class BossModIPC : IDisposable
                         : ownedSettings.MatchesOwnedRuntime(expected with { Runtime = target }));
                 if ((knownRuntime || knownDeath) && current.Runtime is { } runtime)
                     ownedSettings!.OwnRuntime(runtime);
+                else if (OwnsPlannerHost)
+                    ownedSettings!.ReleaseRuntimeAndSelector();
                 else
                 {
-                    gmcCleanupRotation = LiveMember(gmcRotationManager, "Preset");
+                    gmcCleanupRotation = ReadGmcRuntimePreset();
                     gmcKeepCleanupRotation = true;
                     ownedSettings!.ReleaseRuntime();
                 }
