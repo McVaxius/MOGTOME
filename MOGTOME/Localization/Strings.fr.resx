@@ -2411,4 +2411,28 @@ Ouvrir les stockages pour actualiser les quantités enregistrées.</value></data
   <data name="Shop_PoeticsDelivering" xml:space="preserve"><value>En attente de la livraison et de 10 secondes d&apos;inactivité d&apos;AutoRetainer.</value></data>
   <data name="Highlight contrast" xml:space="preserve"><value>Contraste des surbrillances</value></data>
   <data name="Makes controls and selection states more distinct." xml:space="preserve"><value>Rend les commandes et les états de sélection plus distincts.</value></data>
+  <data name="FirstRunGuide_Open" xml:space="preserve">
+    <value>Guide</value>
+  </data>
+  <data name="FirstRunGuide_Title" xml:space="preserve">
+    <value>MOGTOME · Première partie</value>
+  </data>
+  <data name="FirstRunGuide_Duties" xml:space="preserve">
+    <value>Activités de combat</value>
+  </data>
+  <data name="FirstRunGuide_DutiesText" xml:space="preserve">
+    <value>Ouvrez /mogtome hors instance avec XA Slave actif. Choisissez le moteur d'instance et le fournisseur de combat dans l'assistant. En groupe, seul le personnage qui inscrit l'équipe active le rôle de chef. Vérifiez la limite, la nourriture et les réparations, puis appuyez sur Démarrer sur chaque personnage.</value>
+  </data>
+  <data name="FirstRunGuide_Blunderville" xml:space="preserve">
+    <value>Blunderville</value>
+  </data>
+  <data name="FirstRunGuide_BlundervilleText" xml:space="preserve">
+    <value>Débloquez Blunderville avec Just Crowning Around et ouvrez /bv. Fixez une limite de parties ou un objectif MGF et appuyez sur Démarrer sur chaque participant. Le chef du groupe inscrit l'équipe. Les autres attendent l'entrée. Vérifiez l'option d'achat en fin de session si vous souhaitez acheter des récompenses.</value>
+  </data>
+  <data name="FirstRunGuide_Keybound" xml:space="preserve">
+    <value>Keybound Brawler</value>
+  </data>
+  <data name="FirstRunGuide_KeyboundText" xml:space="preserve">
+    <value>Débloquez l'événement et ouvrez /kbb. Choisissez Chef / Solo sur le personnage qui inscrit le groupe, et Membre sur les autres. Fixez une limite de parties ou un objectif MGC et vérifiez la vitesse de frappe pour les phases 1–2 et 3. Appuyez sur Démarrer sur chaque participant.</value>
+  </data>
 </root>

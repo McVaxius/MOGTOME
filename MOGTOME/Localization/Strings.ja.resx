@@ -2411,4 +2411,28 @@ DictionaryPathsとPathSelectionsByPathを比較します。
   <data name="Shop_PoeticsDelivering" xml:space="preserve"><value>納品とAutoRetainerの10秒間の待機を確認中。</value></data>
   <data name="Highlight contrast" xml:space="preserve"><value>ハイライトのコントラスト</value></data>
   <data name="Makes controls and selection states more distinct." xml:space="preserve"><value>コントロールと選択状態を見分けやすくします。</value></data>
+  <data name="FirstRunGuide_Open" xml:space="preserve">
+    <value>ガイド</value>
+  </data>
+  <data name="FirstRunGuide_Title" xml:space="preserve">
+    <value>MOGTOME · 初回プレイ</value>
+  </data>
+  <data name="FirstRunGuide_Duties" xml:space="preserve">
+    <value>コンテンツ周回</value>
+  </data>
+  <data name="FirstRunGuide_DutiesText" xml:space="preserve">
+    <value>XA Slaveを有効にし、コンテンツ外で /mogtome を開きます。セットアップウィザードでコンテンツと戦闘の連携先を選びます。パーティでは申請するキャラクターだけチームリーダーを有効にします。各キャラクターで周回数、食事、修理を確認して開始を押します。</value>
+  </data>
+  <data name="FirstRunGuide_Blunderville" xml:space="preserve">
+    <value>ブランダーヴィル</value>
+  </data>
+  <data name="FirstRunGuide_BlundervilleText" xml:space="preserve">
+    <value>Just Crowning Aroundでブランダーヴィルを解放し、/bv を開きます。周回上限またはMGF目標を設定し、参加する各キャラクターで開始を押します。現在のパーティリーダーが申請し、他のメンバーは入場を待ちます。報酬を購入する場合は、周回後の購入設定を確認します。</value>
+  </data>
+  <data name="FirstRunGuide_Keybound" xml:space="preserve">
+    <value>Keybound Brawler</value>
+  </data>
+  <data name="FirstRunGuide_KeyboundText" xml:space="preserve">
+    <value>イベントを解放して /kbb を開きます。申請するキャラクターはリーダー／ソロ、他のキャラクターはメンバーに設定します。周回上限またはMGC目標を設定し、ステージ1～2と3の入力速度を確認します。参加キャラクターごとに開始を押します。</value>
+  </data>
 </root>

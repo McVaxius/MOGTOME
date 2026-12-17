@@ -2417,4 +2417,28 @@ Path: {0}
   <data name="Shop_PoeticsDelivering" xml:space="preserve"><value>Ожидание сдачи и 10 секунд бездействия AutoRetainer.</value></data>
   <data name="Highlight contrast" xml:space="preserve"><value>Контраст выделения</value></data>
   <data name="Makes controls and selection states more distinct." xml:space="preserve"><value>Делает элементы управления и состояния выбора более различимыми.</value></data>
+  <data name="FirstRunGuide_Open" xml:space="preserve">
+    <value>Руководство</value>
+  </data>
+  <data name="FirstRunGuide_Title" xml:space="preserve">
+    <value>MOGTOME · Первый запуск</value>
+  </data>
+  <data name="FirstRunGuide_Duties" xml:space="preserve">
+    <value>Повторное прохождение заданий</value>
+  </data>
+  <data name="FirstRunGuide_DutiesText" xml:space="preserve">
+    <value>Включите XA Slave и откройте /mogtome вне задания. Выберите систему заданий и боевой модуль в мастере настройки. В группе роль лидера включает только персонаж, который ставит группу в очередь. Проверьте лимиты, еду и ремонт, затем нажмите «Старт» на каждом персонаже.</value>
+  </data>
+  <data name="FirstRunGuide_Blunderville" xml:space="preserve">
+    <value>Blunderville</value>
+  </data>
+  <data name="FirstRunGuide_BlundervilleText" xml:space="preserve">
+    <value>Откройте Blunderville через Just Crowning Around и введите /bv. Задайте лимит забегов или цель MGF и нажмите «Старт» на каждом участнике. Текущий лидер регистрирует группу. Остальные ждут входа. Проверьте настройку покупок после завершения, если хотите купить награды.</value>
+  </data>
+  <data name="FirstRunGuide_Keybound" xml:space="preserve">
+    <value>Keybound Brawler</value>
+  </data>
+  <data name="FirstRunGuide_KeyboundText" xml:space="preserve">
+    <value>Откройте событие и введите /kbb. Выберите «Лидер / Соло» на регистрирующем персонаже и «Участник» на остальных. Задайте лимит забегов или цель MGC и проверьте скорость набора на этапах 1–2 и 3. Нажмите «Старт» на каждом участнике.</value>
+  </data>
 </root>

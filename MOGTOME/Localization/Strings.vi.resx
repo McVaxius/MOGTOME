@@ -2567,4 +2567,28 @@ Mở kho để cập nhật số lượng đã ghi.</value></data>
   <data name="Shop_PoeticsDelivering" xml:space="preserve"><value>Đang chờ giao nộp và 10 giây nhàn rỗi của AutoRetainer.</value></data>
   <data name="Highlight contrast" xml:space="preserve"><value>Độ tương phản tô sáng</value></data>
   <data name="Makes controls and selection states more distinct." xml:space="preserve"><value>Giúp phân biệt rõ hơn các điều khiển và trạng thái được chọn.</value></data>
+  <data name="FirstRunGuide_Open" xml:space="preserve">
+    <value>Hướng dẫn</value>
+  </data>
+  <data name="FirstRunGuide_Title" xml:space="preserve">
+    <value>MOGTOME · Lần chạy đầu</value>
+  </data>
+  <data name="FirstRunGuide_Duties" xml:space="preserve">
+    <value>Chạy nhiệm vụ</value>
+  </data>
+  <data name="FirstRunGuide_DutiesText" xml:space="preserve">
+    <value>Bật XA Slave và mở /mogtome khi ở ngoài nhiệm vụ. Dùng trình thiết lập để chọn trình chạy nhiệm vụ và chiến đấu. Trong nhóm, chỉ nhân vật đăng ký hàng chờ bật Trưởng nhóm. Kiểm tra giới hạn lượt, thức ăn và sửa đồ rồi bấm Bắt đầu trên mỗi nhân vật.</value>
+  </data>
+  <data name="FirstRunGuide_Blunderville" xml:space="preserve">
+    <value>Blunderville</value>
+  </data>
+  <data name="FirstRunGuide_BlundervilleText" xml:space="preserve">
+    <value>Mở khóa Blunderville qua Just Crowning Around rồi mở /bv. Đặt giới hạn lượt hoặc mục tiêu MGF và bấm Bắt đầu trên từng nhân vật tham gia. Trưởng nhóm hiện tại đăng ký, các thành viên chờ vào. Xem tùy chọn mua sắm sau khi chạy nếu muốn mua phần thưởng.</value>
+  </data>
+  <data name="FirstRunGuide_Keybound" xml:space="preserve">
+    <value>Keybound Brawler</value>
+  </data>
+  <data name="FirstRunGuide_KeyboundText" xml:space="preserve">
+    <value>Mở khóa sự kiện và mở /kbb. Chọn Trưởng nhóm / Chơi một mình trên nhân vật đăng ký và Thành viên trên các nhân vật còn lại. Đặt giới hạn lượt hoặc mục tiêu MGC và xem tốc độ gõ ở giai đoạn 1–2 và 3. Bấm Bắt đầu trên từng nhân vật tham gia.</value>
+  </data>
 </root>

@@ -2411,4 +2411,28 @@ Lager öffnen, um erfasste Mengen zu aktualisieren.</value></data>
   <data name="Shop_PoeticsDelivering" xml:space="preserve"><value>Auf die Abgabe und 10 Sekunden AutoRetainer-Inaktivität warten.</value></data>
   <data name="Highlight contrast" xml:space="preserve"><value>Hervorhebungskontrast</value></data>
   <data name="Makes controls and selection states more distinct." xml:space="preserve"><value>Hebt Steuerelemente und Auswahlzustände deutlicher hervor.</value></data>
+  <data name="FirstRunGuide_Open" xml:space="preserve">
+    <value>Anleitung</value>
+  </data>
+  <data name="FirstRunGuide_Title" xml:space="preserve">
+    <value>MOGTOME · Erster Durchlauf</value>
+  </data>
+  <data name="FirstRunGuide_Duties" xml:space="preserve">
+    <value>Inhalte farmen</value>
+  </data>
+  <data name="FirstRunGuide_DutiesText" xml:space="preserve">
+    <value>Öffne /mogtome außerhalb eines Inhalts mit aktivem XA Slave. Richte im Einrichtungsassistenten den Inhalts- und Kampfanbieter ein. In der Gruppe aktiviert nur der anmeldende Charakter die Option Teamleiter. Prüfe Limit, Essen und Reparatur und drücke auf jedem Charakter Start.</value>
+  </data>
+  <data name="FirstRunGuide_Blunderville" xml:space="preserve">
+    <value>Blunderville</value>
+  </data>
+  <data name="FirstRunGuide_BlundervilleText" xml:space="preserve">
+    <value>Schalte Blunderville über Just Crowning Around frei und öffne /bv. Lege ein Durchlauflimit oder MGF-Ziel fest und drücke auf jedem Teilnehmer Start. Der aktuelle Gruppenleiter meldet an. Die anderen warten auf den Eintritt. Prüfe die Option zum Einkaufen nach dem Farmen, falls du Belohnungen kaufen willst.</value>
+  </data>
+  <data name="FirstRunGuide_Keybound" xml:space="preserve">
+    <value>Keybound Brawler</value>
+  </data>
+  <data name="FirstRunGuide_KeyboundText" xml:space="preserve">
+    <value>Schalte das Event frei und öffne /kbb. Wähle Gruppenleiter / Solo auf dem anmeldenden Charakter und Mitglied auf den anderen. Lege ein Durchlauflimit oder MGC-Ziel fest und prüfe das Tipptempo für Phasen 1–2 und 3. Drücke auf jedem Teilnehmer Start.</value>
+  </data>
 </root>

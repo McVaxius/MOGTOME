@@ -2583,4 +2583,28 @@ Retainer और अन्य भंडारण: {3}
   <data name="Shop_PoeticsDelivering" xml:space="preserve"><value>जमा प्रक्रिया और AutoRetainer की 10 सेकंड की निष्क्रियता की प्रतीक्षा है।</value></data>
   <data name="Highlight contrast" xml:space="preserve"><value>हाइलाइट कंट्रास्ट</value></data>
   <data name="Makes controls and selection states more distinct." xml:space="preserve"><value>नियंत्रणों और चयन स्थितियों को अधिक स्पष्ट बनाता है।</value></data>
+  <data name="FirstRunGuide_Open" xml:space="preserve">
+    <value>मार्गदर्शिका</value>
+  </data>
+  <data name="FirstRunGuide_Title" xml:space="preserve">
+    <value>MOGTOME · पहली बार</value>
+  </data>
+  <data name="FirstRunGuide_Duties" xml:space="preserve">
+    <value>ड्यूटी फ़ार्मिंग</value>
+  </data>
+  <data name="FirstRunGuide_DutiesText" xml:space="preserve">
+    <value>XA Slave चालू रखें और ड्यूटी के बाहर /mogtome खोलें। सेटअप विज़ार्ड में ड्यूटी और कॉम्बैट प्रदाता चुनें। समूह में केवल कतार लगाने वाला पात्र टीम लीडर चुने। हर पात्र पर रन सीमा, खाना और मरम्मत देखें, फिर Start दबाएँ।</value>
+  </data>
+  <data name="FirstRunGuide_Blunderville" xml:space="preserve">
+    <value>Blunderville</value>
+  </data>
+  <data name="FirstRunGuide_BlundervilleText" xml:space="preserve">
+    <value>Just Crowning Around से Blunderville खोलें और /bv चलाएँ। रन सीमा या MGF लक्ष्य चुनें और हर सहभागी पर Start दबाएँ। मौजूदा पार्टी लीडर पंजीकरण करेगा। सदस्य प्रवेश की प्रतीक्षा करें। पुरस्कार खरीदने के लिए फ़ार्मिंग के बाद खरीदारी विकल्प देखें।</value>
+  </data>
+  <data name="FirstRunGuide_Keybound" xml:space="preserve">
+    <value>Keybound Brawler</value>
+  </data>
+  <data name="FirstRunGuide_KeyboundText" xml:space="preserve">
+    <value>इवेंट खोलें और /kbb चलाएँ। पंजीकरण करने वाले पात्र पर Party leader / Solo और बाकी पर Member चुनें। रन सीमा या MGC लक्ष्य तय करें और चरण 1–2 तथा चरण 3 की टाइपिंग गति देखें। हर सहभागी पर Start दबाएँ।</value>
+  </data>
 </root>

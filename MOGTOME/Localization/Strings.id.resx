@@ -2567,4 +2567,28 @@ Buka penyimpanan untuk memperbarui jumlah tercatat.</value></data>
   <data name="Shop_PoeticsDelivering" xml:space="preserve"><value>Menunggu penyerahan dan 10 detik AutoRetainer menganggur.</value></data>
   <data name="Highlight contrast" xml:space="preserve"><value>Kontras sorotan</value></data>
   <data name="Makes controls and selection states more distinct." xml:space="preserve"><value>Membuat kontrol dan status pilihan lebih mudah dibedakan.</value></data>
+  <data name="FirstRunGuide_Open" xml:space="preserve">
+    <value>Panduan</value>
+  </data>
+  <data name="FirstRunGuide_Title" xml:space="preserve">
+    <value>MOGTOME · Putaran pertama</value>
+  </data>
+  <data name="FirstRunGuide_Duties" xml:space="preserve">
+    <value>Farming duty</value>
+  </data>
+  <data name="FirstRunGuide_DutiesText" xml:space="preserve">
+    <value>Buka /mogtome di luar duty dengan XA Slave aktif. Gunakan wizard untuk memilih backend duty dan penyedia tempur. Dalam grup, aktifkan Team Leader hanya pada karakter yang mendaftarkan antrean. Tinjau batas putaran, makanan, dan perbaikan, lalu tekan Mulai pada setiap karakter.</value>
+  </data>
+  <data name="FirstRunGuide_Blunderville" xml:space="preserve">
+    <value>Blunderville</value>
+  </data>
+  <data name="FirstRunGuide_BlundervilleText" xml:space="preserve">
+    <value>Buka Blunderville melalui Just Crowning Around, lalu ketik /bv. Atur batas putaran atau sasaran MGF dan tekan Mulai pada setiap peserta. Ketua party saat ini mendaftarkan grup. Anggota menunggu masuk. Tinjau opsi belanja setelah farming jika ingin membeli hadiah.</value>
+  </data>
+  <data name="FirstRunGuide_Keybound" xml:space="preserve">
+    <value>Keybound Brawler</value>
+  </data>
+  <data name="FirstRunGuide_KeyboundText" xml:space="preserve">
+    <value>Buka akses acara dan ketik /kbb. Pilih Ketua party / Solo pada karakter yang mendaftar, dan Anggota pada karakter lain. Atur batas putaran atau sasaran MGC serta tinjau kecepatan mengetik tahap 1–2 dan tahap 3. Tekan Mulai pada setiap peserta.</value>
+  </data>
 </root>

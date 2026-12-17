@@ -1,3 +1,7 @@
+2026-12-17 - 4.3.0.5 - First-run guide
+
+- **Added a first-run guide.** Open **Guide** from the main window for the party roles, run limits and starting steps for duty farming, Blunderville and Keybound Brawler.
+
 2026-12-13 - 4.3.0.4 - Praetorium combat startup
 
 - **Fixed combat startup on stable BossMod Reborn.** MOGTOME now loads the duty rotation when the saved BossMod AI preset is empty.

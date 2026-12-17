@@ -145,6 +145,36 @@ public class MainWindow : Window, IDisposable
             plugin.StopEngine();
     }
 
+    private static void DrawFirstRunGuide()
+    {
+        var title = Ui.L("FirstRunGuide_Title");
+        if (UiLayout.Button(Ui.L("FirstRunGuide_Open")))
+            ImGui.OpenPopup(title);
+        if (!ImGui.IsPopupOpen(title))
+            return;
+
+        var scale = ImGuiHelpers.GlobalScale;
+        var available = ImGui.GetMainViewport().WorkSize;
+        ImGui.SetNextWindowSize(new Vector2(MathF.Min(610 * scale, available.X * .9f),
+            MathF.Min(480 * scale, available.Y * .9f)), ImGuiCond.Appearing);
+        var open = true;
+        if (!ImGui.BeginPopupModal(title, ref open, ImGuiWindowFlags.NoSavedSettings))
+            return;
+
+        try
+        {
+            MaterialText.TextColored(MaterialTheme.Current.Colors.Primary, Ui.T("FirstRunGuide_Duties"));
+            UiLayout.Wrapped(Ui.T("FirstRunGuide_DutiesText"));
+            ImGui.Separator();
+            MaterialText.TextColored(MaterialTheme.Current.Colors.Primary, Ui.T("FirstRunGuide_Blunderville"));
+            UiLayout.Wrapped(Ui.T("FirstRunGuide_BlundervilleText"));
+            ImGui.Separator();
+            MaterialText.TextColored(MaterialTheme.Current.Colors.Primary, Ui.T("FirstRunGuide_Keybound"));
+            UiLayout.Wrapped(Ui.T("FirstRunGuide_KeyboundText"));
+        }
+        finally { ImGui.EndPopup(); }
+    }
+
     public override void Draw()
     {
         ReleaseMaterialBackdropStyle();
@@ -158,6 +188,7 @@ public class MainWindow : Window, IDisposable
         var scale = ImGuiHelpers.GlobalScale;
         plugin.ConsumableInventoryService.Refresh();
         DrawHeader();
+        DrawFirstRunGuide();
         DrawTeamLeader();
         if (!MaterialTheme.Current.IsLcars) DrawActivities();
         UiLayout.Panel(() =>

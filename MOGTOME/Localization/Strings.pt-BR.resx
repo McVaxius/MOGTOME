@@ -2567,4 +2567,28 @@ Abra os depósitos para atualizar as quantidades registradas.</value></data>
   <data name="Shop_PoeticsDelivering" xml:space="preserve"><value>Aguardando a entrega e 10 segundos de inatividade do AutoRetainer.</value></data>
   <data name="Highlight contrast" xml:space="preserve"><value>Contraste de destaque</value></data>
   <data name="Makes controls and selection states more distinct." xml:space="preserve"><value>Torna os controles e os estados de seleção mais distintos.</value></data>
+  <data name="FirstRunGuide_Open" xml:space="preserve">
+    <value>Guia</value>
+  </data>
+  <data name="FirstRunGuide_Title" xml:space="preserve">
+    <value>MOGTOME · Primeira partida</value>
+  </data>
+  <data name="FirstRunGuide_Duties" xml:space="preserve">
+    <value>Farm de deveres</value>
+  </data>
+  <data name="FirstRunGuide_DutiesText" xml:space="preserve">
+    <value>Abra /mogtome fora de um dever com o XA Slave ativo. No assistente, escolha o sistema de deveres e o provedor de combate. Em grupo, ative Líder da equipe apenas no personagem que entra na fila. Confira o limite, a comida e o reparo e pressione Iniciar em cada personagem.</value>
+  </data>
+  <data name="FirstRunGuide_Blunderville" xml:space="preserve">
+    <value>Blunderville</value>
+  </data>
+  <data name="FirstRunGuide_BlundervilleText" xml:space="preserve">
+    <value>Desbloqueie Blunderville com Just Crowning Around e abra /bv. Defina um limite de partidas ou meta de MGF e pressione Iniciar em cada participante. O líder atual inscreve o grupo. Os demais aguardam a entrada. Confira a opção de comprar ao terminar se quiser adquirir recompensas.</value>
+  </data>
+  <data name="FirstRunGuide_Keybound" xml:space="preserve">
+    <value>Keybound Brawler</value>
+  </data>
+  <data name="FirstRunGuide_KeyboundText" xml:space="preserve">
+    <value>Desbloqueie o evento e abra /kbb. Selecione Líder / Solo no personagem que faz a inscrição e Membro nos outros. Defina um limite de partidas ou meta de MGC e confira a velocidade de digitação das fases 1–2 e 3. Pressione Iniciar em cada participante.</value>
+  </data>
 </root>

@@ -2417,4 +2417,28 @@ Apri i depositi per aggiornare le quantità registrate.</value></data>
   <data name="Shop_PoeticsDelivering" xml:space="preserve"><value>In attesa della consegna e di 10 secondi di inattività di AutoRetainer.</value></data>
   <data name="Highlight contrast" xml:space="preserve"><value>Contrasto delle evidenziazioni</value></data>
   <data name="Makes controls and selection states more distinct." xml:space="preserve"><value>Rende più distinti i controlli e gli stati di selezione.</value></data>
+  <data name="FirstRunGuide_Open" xml:space="preserve">
+    <value>Guida</value>
+  </data>
+  <data name="FirstRunGuide_Title" xml:space="preserve">
+    <value>MOGTOME · Prima partita</value>
+  </data>
+  <data name="FirstRunGuide_Duties" xml:space="preserve">
+    <value>Attività di combattimento</value>
+  </data>
+  <data name="FirstRunGuide_DutiesText" xml:space="preserve">
+    <value>Apri /mogtome fuori da un'istanza con XA Slave attivo. Nell'assistente scegli il gestore delle attività e il supporto al combattimento. In gruppo, attiva Caposquadra solo sul personaggio che si mette in coda. Verifica limiti, cibo e riparazioni e premi Avvia su ogni personaggio.</value>
+  </data>
+  <data name="FirstRunGuide_Blunderville" xml:space="preserve">
+    <value>Blunderville</value>
+  </data>
+  <data name="FirstRunGuide_BlundervilleText" xml:space="preserve">
+    <value>Sblocca Blunderville tramite Just Crowning Around e apri /bv. Imposta un limite di partite o un obiettivo MGF e premi Avvia su ogni partecipante. Il capogruppo attuale registra il gruppo. Gli altri attendono l'ingresso. Controlla l'acquisto a fine sessione se vuoi comprare premi.</value>
+  </data>
+  <data name="FirstRunGuide_Keybound" xml:space="preserve">
+    <value>Keybound Brawler</value>
+  </data>
+  <data name="FirstRunGuide_KeyboundText" xml:space="preserve">
+    <value>Sblocca l'evento e apri /kbb. Scegli Capogruppo / Solo sul personaggio che registra il gruppo e Membro sugli altri. Imposta un limite di partite o un obiettivo MGC e controlla la velocità di digitazione nelle fasi 1–2 e 3. Premi Avvia su ogni partecipante.</value>
+  </data>
 </root>

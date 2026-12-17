@@ -2417,4 +2417,28 @@ DictionaryPaths와 PathSelectionsByPath를 비교합니다.
   <data name="Shop_PoeticsDelivering" xml:space="preserve"><value>납품과 AutoRetainer의 10초 유휴 상태를 기다리는 중입니다.</value></data>
   <data name="Highlight contrast" xml:space="preserve"><value>강조 대비</value></data>
   <data name="Makes controls and selection states more distinct." xml:space="preserve"><value>컨트롤과 선택 상태를 더 뚜렷하게 표시합니다.</value></data>
+  <data name="FirstRunGuide_Open" xml:space="preserve">
+    <value>가이드</value>
+  </data>
+  <data name="FirstRunGuide_Title" xml:space="preserve">
+    <value>MOGTOME · 첫 실행</value>
+  </data>
+  <data name="FirstRunGuide_Duties" xml:space="preserve">
+    <value>임무 반복</value>
+  </data>
+  <data name="FirstRunGuide_DutiesText" xml:space="preserve">
+    <value>XA Slave를 활성화하고 임무 밖에서 /mogtome을 엽니다. 설정 마법사에서 임무와 전투 제공자를 선택합니다. 파티에서는 대기열에 등록할 캐릭터만 팀 리더를 켭니다. 각 캐릭터에서 반복 횟수, 음식, 수리를 확인한 뒤 시작을 누릅니다.</value>
+  </data>
+  <data name="FirstRunGuide_Blunderville" xml:space="preserve">
+    <value>블런더빌</value>
+  </data>
+  <data name="FirstRunGuide_BlundervilleText" xml:space="preserve">
+    <value>Just Crowning Around로 블런더빌을 해금하고 /bv를 엽니다. 반복 횟수 제한이나 MGF 목표를 지정하고 참여 캐릭터마다 시작을 누릅니다. 현재 파티장이 등록하고 다른 멤버는 입장을 기다립니다. 보상을 구매하려면 반복 완료 후 구매 설정을 확인합니다.</value>
+  </data>
+  <data name="FirstRunGuide_Keybound" xml:space="preserve">
+    <value>Keybound Brawler</value>
+  </data>
+  <data name="FirstRunGuide_KeyboundText" xml:space="preserve">
+    <value>이벤트를 해금하고 /kbb를 엽니다. 등록 캐릭터는 파티장 / 솔로, 나머지는 멤버로 설정합니다. 반복 횟수 제한이나 MGC 목표를 지정하고 1–2단계와 3단계의 타이핑 속도를 확인합니다. 참여 캐릭터마다 시작을 누릅니다.</value>
+  </data>
 </root>

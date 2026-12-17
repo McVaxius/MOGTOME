@@ -2417,4 +2417,28 @@ Open storage to refresh recorded quantities.</value></data>
   <data name="Shop_PoeticsDelivering" xml:space="preserve"><value>Waiting for delivery and 10 seconds of AutoRetainer idle.</value></data>
   <data name="Highlight contrast" xml:space="preserve"><value>Highlight contrast</value></data>
   <data name="Makes controls and selection states more distinct." xml:space="preserve"><value>Makes controls and selection states more distinct.</value></data>
+  <data name="FirstRunGuide_Open" xml:space="preserve">
+    <value>Guide</value>
+  </data>
+  <data name="FirstRunGuide_Title" xml:space="preserve">
+    <value>MOGTOME · First run</value>
+  </data>
+  <data name="FirstRunGuide_Duties" xml:space="preserve">
+    <value>Duty farming</value>
+  </data>
+  <data name="FirstRunGuide_DutiesText" xml:space="preserve">
+    <value>Open /mogtome outside a duty with XA Slave available. Complete Setup Wizard for your duty backend and combat provider. In a group, enable Team Leader only on the character that queues. On each character, review run limits, food and repair, then press Start.</value>
+  </data>
+  <data name="FirstRunGuide_Blunderville" xml:space="preserve">
+    <value>Blunderville</value>
+  </data>
+  <data name="FirstRunGuide_BlundervilleText" xml:space="preserve">
+    <value>Unlock Blunderville through Just Crowning Around and open /bv. Set a run limit or MGF target and press Start on each participating character. The current party leader registers. Members wait for entry. Review Shop when farming finishes if you also want to buy rewards.</value>
+  </data>
+  <data name="FirstRunGuide_Keybound" xml:space="preserve">
+    <value>Keybound Brawler</value>
+  </data>
+  <data name="FirstRunGuide_KeyboundText" xml:space="preserve">
+    <value>Unlock the event and open /kbb. Choose Party leader / Solo on the character that registers, or Member on the other characters. Set a run limit or MGC target and review typing speed for stages 1–2 and stage 3. Press Start on each participating character.</value>
+  </data>
 </root>

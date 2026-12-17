@@ -2567,4 +2567,28 @@ Otwórz magazyny, aby odświeżyć zapisane ilości.</value></data>
   <data name="Shop_PoeticsDelivering" xml:space="preserve"><value>Oczekiwanie na oddanie i 10 sekund bezczynności AutoRetainer.</value></data>
   <data name="Highlight contrast" xml:space="preserve"><value>Kontrast wyróżnienia</value></data>
   <data name="Makes controls and selection states more distinct." xml:space="preserve"><value>Wyraźniej rozróżnia elementy sterujące i stany zaznaczenia.</value></data>
+  <data name="FirstRunGuide_Open" xml:space="preserve">
+    <value>Poradnik</value>
+  </data>
+  <data name="FirstRunGuide_Title" xml:space="preserve">
+    <value>MOGTOME · Pierwsza rozgrywka</value>
+  </data>
+  <data name="FirstRunGuide_Duties" xml:space="preserve">
+    <value>Powtarzanie zadań</value>
+  </data>
+  <data name="FirstRunGuide_DutiesText" xml:space="preserve">
+    <value>Otwórz /mogtome poza instancją z włączonym XA Slave. W kreatorze wybierz obsługę zadań i walki. W grupie tylko postać zapisująca drużynę włącza rolę lidera. Sprawdź limity, jedzenie i naprawy, a następnie naciśnij Start na każdej postaci.</value>
+  </data>
+  <data name="FirstRunGuide_Blunderville" xml:space="preserve">
+    <value>Blunderville</value>
+  </data>
+  <data name="FirstRunGuide_BlundervilleText" xml:space="preserve">
+    <value>Odblokuj Blunderville w Just Crowning Around i otwórz /bv. Ustaw limit rozgrywek lub cel MGF i naciśnij Start na każdym uczestniku. Aktualny lider zapisuje drużynę. Pozostali czekają na wejście. Jeśli chcesz kupić nagrody, sprawdź opcję zakupów po zakończeniu.</value>
+  </data>
+  <data name="FirstRunGuide_Keybound" xml:space="preserve">
+    <value>Keybound Brawler</value>
+  </data>
+  <data name="FirstRunGuide_KeyboundText" xml:space="preserve">
+    <value>Odblokuj wydarzenie i otwórz /kbb. Ustaw Lider / Solo na postaci zapisującej drużynę, a na pozostałych Członek. Ustaw limit rozgrywek lub cel MGC i sprawdź szybkość pisania w etapach 1–2 i 3. Naciśnij Start na każdym uczestniku.</value>
+  </data>
 </root>

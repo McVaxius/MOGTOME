@@ -2417,4 +2417,28 @@ Path: {0}
   <data name="Shop_PoeticsDelivering" xml:space="preserve"><value>正在等待交纳及 AutoRetainer 连续空闲 10 秒。</value></data>
   <data name="Highlight contrast" xml:space="preserve"><value>高亮对比度</value></data>
   <data name="Makes controls and selection states more distinct." xml:space="preserve"><value>让控件与选中状态更容易区分。</value></data>
+  <data name="FirstRunGuide_Open" xml:space="preserve">
+    <value>指南</value>
+  </data>
+  <data name="FirstRunGuide_Title" xml:space="preserve">
+    <value>MOGTOME · 首次运行</value>
+  </data>
+  <data name="FirstRunGuide_Duties" xml:space="preserve">
+    <value>副本刷取</value>
+  </data>
+  <data name="FirstRunGuide_DutiesText" xml:space="preserve">
+    <value>启用 XA Slave，在副本外打开 /mogtome。通过设置向导选择副本和战斗插件。组队时，仅负责排队的角色启用队长选项。在每个角色上检查次数限制、食物和修理，再点击开始。</value>
+  </data>
+  <data name="FirstRunGuide_Blunderville" xml:space="preserve">
+    <value>糖豆人</value>
+  </data>
+  <data name="FirstRunGuide_BlundervilleText" xml:space="preserve">
+    <value>通过 Just Crowning Around 解锁活动并打开 /bv。设置次数上限或 MGF 目标，在所有参与角色上点击开始。当前队长负责报名，队员等待进入。如果需要购买奖励，请检查刷取结束后自动购物选项。</value>
+  </data>
+  <data name="FirstRunGuide_Keybound" xml:space="preserve">
+    <value>Keybound Brawler</value>
+  </data>
+  <data name="FirstRunGuide_KeyboundText" xml:space="preserve">
+    <value>解锁活动并打开 /kbb。负责报名的角色选队长／单人，其他角色选队员。设置次数上限或 MGC 目标，检查第 1–2 阶段和第 3 阶段的打字速度。在所有参与角色上点击开始。</value>
+  </data>
 </root>
