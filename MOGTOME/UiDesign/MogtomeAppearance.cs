@@ -573,7 +573,7 @@ internal sealed class MogtomeAppearance : IDisposable
             }
             if (!windowOpacities.TryGetValue(window, out var opacity))
                 windowOpacities.Add(window, opacity = new());
-            ApplyWindowOpacity(opacity, window.WindowName);
+            ApplyWindowOpacity(opacity, window.WindowName, window is MainWindow { IsGuideOpen: true });
         }
         return true;
     }
@@ -835,11 +835,11 @@ internal sealed class MogtomeAppearance : IDisposable
         return changed;
     }
 
-    internal void ApplyWindowOpacity(AethertekUI.MaterialWindowOpacity opacity, string windowName)
+    internal void ApplyWindowOpacity(AethertekUI.MaterialWindowOpacity opacity, string windowName, bool guideOpen = false)
     {
         var config = plugin.Configuration;
         opacity.Apply(windowName, config.UiWindowOpacityPercent / 100f, config.UiTransparencyEnabled,
-            config.UiAutoFade, config.UiFadedOpacityPercent / 100f, config.UiUnfocusedDelaySeconds);
+            config.UiAutoFade && !guideOpen, config.UiFadedOpacityPercent / 100f, config.UiUnfocusedDelaySeconds, reducedMotion: guideOpen);
     }
 
     internal void DrawTransparencyToggle()

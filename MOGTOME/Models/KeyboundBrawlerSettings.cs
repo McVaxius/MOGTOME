@@ -8,6 +8,8 @@ public enum KeyboundPartyRole { Leader, Member }
 /// <summary>Account-owned farming preparation and independent MGC shopping settings.</summary>
 public sealed class KeyboundBrawlerSettings
 {
+    internal const double MaximumTypingWpm = 9999;
+
     private int legacyTypingWpm = 80;
     private bool legacyThrower;
     private double? stage12TypingWpm;
@@ -21,12 +23,12 @@ public sealed class KeyboundBrawlerSettings
     public double Stage12TypingWpm
     {
         get => stage12TypingWpm ?? LegacySelectedTypingWpm;
-        set => stage12TypingWpm = double.IsFinite(value) ? Math.Clamp(value, 5, 300) : 80;
+        set => stage12TypingWpm = double.IsFinite(value) ? Math.Clamp(value, 5, MaximumTypingWpm) : 80;
     }
     public double Stage3TypingWpm
     {
         get => stage3TypingWpm ?? LegacySelectedTypingWpm;
-        set => stage3TypingWpm = double.IsFinite(value) ? Math.Clamp(value, 5, 300) : 80;
+        set => stage3TypingWpm = double.IsFinite(value) ? Math.Clamp(value, 5, MaximumTypingWpm) : 80;
     }
     public KeyboundPartyRole PartyRole { get; set; }
     public bool RunLimitEnabled { get; set; }

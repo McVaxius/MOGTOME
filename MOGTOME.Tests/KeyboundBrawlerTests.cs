@@ -131,7 +131,7 @@ public sealed class KeyboundBrawlerTests
     [Theory]
     [InlineData("{\"Stage12TypingWpm\":25.5,\"TypingWpm\":61,\"PlayMode\":1}", 25.5, 30.5)]
     [InlineData("{\"TypingWpm\":61,\"PlayMode\":1,\"Stage3TypingWpm\":150}", 30.5, 150)]
-    [InlineData("{\"Stage12TypingWpm\":0,\"Stage3TypingWpm\":999}", 5, 300)]
+    [InlineData("{\"Stage12TypingWpm\":0,\"Stage3TypingWpm\":10000}", 5, 9999)]
     [InlineData("{\"typingwpm\":61,\"playmode\":1}", 30.5, 30.5)]
     public void MissingStageUsesLegacySpeedAndNewValuesUseTheirOwnBounds(string json, double stage12, double stage3)
     {

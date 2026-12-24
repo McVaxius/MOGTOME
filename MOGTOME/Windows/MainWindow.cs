@@ -24,6 +24,8 @@ public class MainWindow : Window, IDisposable
     private readonly AethertekUI.Dalamud.MaterialWindowLock windowLock = new();
     private static readonly string CurrentVersion = typeof(MainWindow).Assembly.GetName().Version?.ToString() ?? "0.0.0.0";
     private readonly Plugin plugin;
+    private bool firstRunGuideOpen;
+    internal bool IsGuideOpen => firstRunGuideOpen;
     private Vector2? pendingWindowPosition;
     private bool pendingPositionConditionReset;
 
@@ -145,24 +147,32 @@ public class MainWindow : Window, IDisposable
             plugin.StopEngine();
     }
 
-    private static void DrawFirstRunGuide()
+    public override void OnClose() => firstRunGuideOpen = false;
+
+    private void DrawFirstRunGuide()
     {
         var title = Ui.L("FirstRunGuide_Title");
         if (UiLayout.Button(Ui.L("FirstRunGuide_Open")))
-            ImGui.OpenPopup(title);
-        if (!ImGui.IsPopupOpen(title))
+        {
+            firstRunGuideOpen = true;
+            ImGui.SetNextWindowFocus();
+        }
+        if (!firstRunGuideOpen)
             return;
 
         var scale = ImGuiHelpers.GlobalScale;
         var available = ImGui.GetMainViewport().WorkSize;
         ImGui.SetNextWindowSize(new Vector2(MathF.Min(610 * scale, available.X * .9f),
             MathF.Min(480 * scale, available.Y * .9f)), ImGuiCond.Appearing);
-        var open = true;
-        if (!ImGui.BeginPopupModal(title, ref open, ImGuiWindowFlags.NoSavedSettings))
-            return;
-
+        ImGui.SetNextWindowBgAlpha(1f);
+        var drawContent = ImGui.Begin(title, ref firstRunGuideOpen, ImGuiWindowFlags.NoSavedSettings);
         try
         {
+            if (ImGui.IsWindowFocused(ImGuiFocusedFlags.RootAndChildWindows) && ImGui.IsKeyPressed(ImGuiKey.Escape))
+                firstRunGuideOpen = false;
+            if (!drawContent)
+                return;
+
             MaterialText.TextColored(MaterialTheme.Current.Colors.Primary, Ui.T("FirstRunGuide_Duties"));
             UiLayout.Wrapped(Ui.T("FirstRunGuide_DutiesText"));
             ImGui.Separator();
@@ -172,7 +182,7 @@ public class MainWindow : Window, IDisposable
             MaterialText.TextColored(MaterialTheme.Current.Colors.Primary, Ui.T("FirstRunGuide_Keybound"));
             UiLayout.Wrapped(Ui.T("FirstRunGuide_KeyboundText"));
         }
-        finally { ImGui.EndPopup(); }
+        finally { ImGui.End(); }
     }
 
     public override void Draw()

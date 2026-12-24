@@ -440,7 +440,7 @@ public sealed class KeyboundTypingTests
     [InlineData(300d, 300d, 16, 24)]
     [InlineData(0d, 5d, 960, 1440)]
     [InlineData(double.MinValue, 5d, 960, 1440)]
-    [InlineData(double.MaxValue, 300d, 16, 24)]
+    [InlineData(double.MaxValue, 9999d, 1, 1)]
     [InlineData(double.NaN, 80d, 60, 90)]
     [InlineData(double.NegativeInfinity, 80d, 60, 90)]
     [InlineData(double.PositiveInfinity, 80d, 60, 90)]

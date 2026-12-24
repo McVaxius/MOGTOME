@@ -1,3 +1,8 @@
+2026-12-24 - 4.3.0.6 - Guide window and Keybound Brawler typing speed
+
+- **Fixed the Guide dimming the game and blocking the main window.** The guide opens in its own window so you can keep using the plugin while reading.
+- **Raised the Keybound Brawler typing-speed limit to 9,999 WPM.** Both stage settings accept the higher limit.
+
 2026-12-17 - 4.3.0.5 - First-run guide
 
 - **Added a first-run guide.** Open **Guide** from the main window for the party roles, run limits and starting steps for duty farming, Blunderville and Keybound Brawler.
