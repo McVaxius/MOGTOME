@@ -1,6 +1,6 @@
-Unreleased
+2026-12-26 - 4.4.0.0 - Combat setup guidance
 
-- Recognize the combat backend bundled in God Mod Companion when preparing duty rotation.
+- **Updated combat setup.** Dependencies and Setup link to God Mod Companion for its bundled combat backend.
 
 2026-12-24 - 4.3.0.6 - Guide window and Keybound Brawler typing speed
 

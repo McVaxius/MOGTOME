@@ -49,8 +49,7 @@ public class ConfigWindow : Window, IDisposable
     // Plugin repo URLs for clipboard
     private static readonly Dictionary<string, string> PluginRepos = new()
     {
-        { "RSR", "https://raw.githubusercontent.com/FFXIV-CombatReborn/CombatRebornRepo/main/pluginmaster.json" },
-        { "BMR", "https://raw.githubusercontent.com/FFXIV-CombatReborn/CombatRebornRepo/main/pluginmaster.json" },
+        { "GMC", "https://aethertek.io/x.json" },
         { "VBM", "https://puni.sh/api/repository/veyn" },
         { "vnavmesh", "https://raw.githubusercontent.com/awgil/ffxiv_plugin_distribution/master/pluginmaster.json" },
         { "Lifestream", "https://raw.githubusercontent.com/NightmareXIV/MyDalamudPlugins/main/pluginmaster.json" },
@@ -395,9 +394,9 @@ public class ConfigWindow : Window, IDisposable
         ImGui.Separator();
 
         DrawDepLine(GameHelpers.AutomationDependency, depAutomationHost,
-            depAutomationHost ? Ui.T("Config_Ready") : Ui.T("Config_NOTFOUND"), null);
+            depAutomationHost ? Ui.T("Config_Ready") : Ui.T("Config_NOTFOUND"), "GMC");
         if (!depGmc && config.CombatProvider == CombatProvider.Rsr)
-            DrawDepLine(Ui.T("Config_RSRRotationSolverReborn"), depRsr, depRsr ? Ui.T("Config_Installed") : Ui.T("Config_NOTFOUND"), "RSR");
+            DrawDepLine(Ui.T("Config_RSRRotationSolverReborn"), depRsr, depRsr ? Ui.T("Config_Installed") : Ui.T("Config_NOTFOUND"), null);
         if (!depGmc && config.CombatProvider == CombatProvider.Wrath)
             DrawDepLine("Wrath Combo", depWrath, depWrath ? Ui.T("Config_Installed") : Ui.T("Config_NOTFOUND"), null);
 
@@ -824,7 +823,7 @@ public class ConfigWindow : Window, IDisposable
             backendReady,
             config.UseAdsExperimental ? Ui.T("Config_LoadADS") : Ui.T("Config_LoadAutoDutyAndInstallTheSelectedPraetorium"),
             config.UseAdsExperimental ? "ADS" : "AutoDuty");
-        DrawWizardRequirement(GameHelpers.AutomationDependency, depAutomationHost, Ui.T("Config_NOTFOUND"), null);
+        DrawWizardRequirement(GameHelpers.AutomationDependency, depAutomationHost, Ui.T("Config_NOTFOUND"), "GMC");
         if (!depGmc && config.CombatProvider is (CombatProvider.Rsr or CombatProvider.Wrath))
             DrawWizardRequirement(Ui.T("Config_SelectedCombatProvider"), IsCombatProviderReady(config), Ui.T("Config_LoadTheProviderSelectedInStepRSR"), null);
         DrawWizardRequirement("vnavmesh", depVnav, Ui.T("Config_LoadVnavmesh"), "vnavmesh");

@@ -61,7 +61,7 @@ public static class GameHelpers
         return database ? slave ? string.Empty : "XA Slave" : slave ? "XA Database" : "XA Database, XA Slave";
     }
 
-    internal const string AutomationDependency = "GodMod or God Mod Companion + BossModReborn";
+    internal const string AutomationDependency = "God Mod Companion or GodMod";
 
     internal static string MissingAutomationDependencies(BossModIPC bossMod, bool requireDatabase = true, bool allowHostCleanup = false)
     {

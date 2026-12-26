@@ -64,7 +64,7 @@ copies remain owned regardless of snapshot age until the data is refreshed.
 - ✅ **Daily Reset Detection**: Auto-resets counters at 7 AM UTC (3 AM EST / 12 AM PST)
 - ✅ **Repair Management**: Self-repair with dark matter or NPC repair automation
 - ✅ **Food Management**: Auto-consume food when buff expires
-- ✅ **Combat integration**: Use GodMod or GMC with BossModReborn and select existing role presets, manual presets, or matching encounter plans.
+- ✅ **Combat integration**: Use GodMod or GMC's bundled combat backend and select existing role presets, manual presets, or matching encounter plans.
 - ✅ **Filtered Statistics**: Unsynced testing runs stay out of stats unless you explicitly opt in
 - ✅ **Persistent Run Counters**: Duty counters and summary stats save against the active account after login and duty completion
 - ✅ **Stuck Detection**: Auto-recovery from stuck states
@@ -79,12 +79,12 @@ copies remain owned regardless of snapshot age until the data is refreshed.
 
 **Recommended stack**
 
-Use MOGTOME with ADS, FrenRider, and God Mod Companion (GMC). Pair GMC with either BossModReborn or GodMod for combat.
+Use MOGTOME with ADS, FrenRider, and God Mod Companion (GMC). [Install GMC from the Aethertek repository](https://aethertek.io/x.json) for its bundled combat backend, or use GodMod.
 
 ### Required Plugins
 
 - **Selected duty backend** - **ADS is the primary backend**, or AutoDuty plus the selected Praetorium path as the alternative
-- **Combat provider** - Use GodMod or a supported BossModReborn host with GMC. GodMod can also load GMC's module pack.
+- **Combat provider** - Use GodMod or the BossMod Reborn backend included in GMC. GodMod can also load GMC's module pack.
 - **vnavmesh** - Navigation and pathfinding
 - **XA Slave** - Provides `/xa skipcutscenes on` startup control
 - **YesAlready** - Auto-confirm dialogs
