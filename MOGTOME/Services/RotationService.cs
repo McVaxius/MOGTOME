@@ -131,7 +131,8 @@ public class RotationService : IDisposable
         => (config.UseManualBossModPreset, config.UseManualBossModPreset ? config.ManualBossModPresetName : string.Empty);
 
     private string? GetGmcManualPreset((bool Manual, string Name)? settings)
-        => bossModIPC.NativeHost is ("BossModReborn" or "GodMod") && preparedProvider is (CombatProvider.Bmr or CombatProvider.Vbm)
+        => (BossModIPC.IsRebornHost(bossModIPC.NativeHost) || bossModIPC.NativeHost == "GodMod")
+            && preparedProvider is (CombatProvider.Bmr or CombatProvider.Vbm)
             && settings is { Manual: true } manual ? manual.Name : null;
 
     internal bool ValidateManualPresetSelection(Configuration config)
@@ -218,7 +219,7 @@ public class RotationService : IDisposable
         var godModNativeRotation = host == "GodMod" && config.CombatProvider is (CombatProvider.Bmr or CombatProvider.Vbm);
         godModManualAtStartup = godModNativeRotation && config.UseManualBossModPreset
             && config.ManualBossModPresetName != "null";
-        gmcSession = host == "BossModReborn" && bossModIPC.IsGmcReady
+        gmcSession = BossModIPC.IsRebornHost(host) && bossModIPC.IsGmcReady
             || godModNativeRotation && (!config.UseManualBossModPreset || godModManualAtStartup);
         var provider = gmcSession ? CombatProvider.Bmr : config.CombatProvider;
         if (provider != CombatProvider.Wrath)

@@ -85,14 +85,38 @@ public partial class BossModIPC : IDisposable
     }
 
     public bool IsPluginLoaded(string internalName)
-        => pluginInterface.InstalledPlugins.Any(p => p.IsLoaded && p.InternalName == internalName);
+        => pluginInterface.InstalledPlugins.Any(p => p.IsLoaded && p.InternalName == internalName)
+            || internalName == "BossModReborn" && GetBundledBossMod() != null;
 
-    internal static bool IsRebornHost(string? name) => name is "BossModReborn" or "GmcBossMod";
+    private const string BundledHost = "BMRVariantLoader";
+    internal static bool IsRebornHost(string? name) => name is "BossModReborn" or "GmcBossMod" or BundledHost;
 
     internal static bool IsBossModHost(string? name) => name is "GodMod" or "BossMod" || IsRebornHost(name);
 
     internal string? GetAutomationHost()
-        => SelectAutomationHost(pluginInterface.InstalledPlugins.Where(plugin => plugin.IsLoaded).Select(plugin => plugin.InternalName), IsGmcLoaded);
+        => SelectAutomationHost(LoadedBossModHosts().Select(plugin => plugin.InternalName), IsGmcLoaded);
+
+    private object? GetBundledBossMod()
+    {
+        try
+        {
+            var call = pluginInterface.GetIpcSubscriber<object?>("BMRVariantLoader.Suite.GetBundledBackend.v1");
+            return call.HasFunction ? call.InvokeFunc() : null;
+        }
+        catch { return null; }
+    }
+
+    private IExposedPlugin[] LoadedBossModHosts()
+    {
+        var loaded = pluginInterface.InstalledPlugins.Where(plugin => plugin.IsLoaded).ToArray();
+        var standalone = loaded.Where(plugin => plugin.InternalName != BundledHost && IsBossModHost(plugin.InternalName)).ToArray();
+        return standalone.Length != 0 || GetBundledBossMod() == null
+            ? standalone
+            : loaded.Where(plugin => plugin.InternalName == BundledHost).ToArray();
+    }
+
+    private object? ReadHostInstance(IExposedPlugin host) => host.InternalName == BundledHost
+        ? GetBundledBossMod() : LiveMember(host, "instance") ?? FindDalamudPluginInstance(host.InternalName, out _);
 
     internal static string? SelectAutomationHost(IEnumerable<string> hosts, bool gmcLoaded)
     {
@@ -104,13 +128,13 @@ public partial class BossModIPC : IDisposable
     {
         try
         {
-            var hosts = pluginInterface.InstalledPlugins.Where(plugin => plugin.IsLoaded && IsBossModHost(plugin.InternalName)).ToArray();
+            var hosts = LoadedBossModHosts();
             var host = SelectAutomationHost(hosts.Select(plugin => plugin.InternalName), IsGmcLoaded);
             if (host is null) return false;
             if (hosts.Length > 1) return allowHostCleanup;
             if (IsRebornHost(host) && !IsGmcReady) return false;
 
-            var instance = LiveMember(hosts[0], "instance") ?? FindDalamudPluginInstance(host, out _);
+            var instance = ReadHostInstance(hosts[0]);
             return instance is not null && ReadPresetDatabase("BMR", instance, instance.GetType().Assembly) is not null
                 && ReadRotationManager(instance) is not null
                 && ReadableBaseline("BMR", ReadBossModSettings("BMR", instance.GetType().Assembly));
@@ -129,7 +153,7 @@ public partial class BossModIPC : IDisposable
         provider = preferred;
         selectedNativeHost = null;
         selectedProvider = null;
-        var loaded = pluginInterface.InstalledPlugins.Where(p => p.IsLoaded && IsBossModHost(p.InternalName)).ToArray();
+        var loaded = LoadedBossModHosts();
         if (loaded.Length != 1 || expectedHost is not null && loaded[0].InternalName != expectedHost)
         {
             LastStatus = loaded.Length > 1 ? "Multiple BossMod hosts are loaded; their shared IPC is ambiguous."
@@ -159,7 +183,7 @@ public partial class BossModIPC : IDisposable
     private string ResolveProvider(string requested)
     {
         if (ownedSettings is not null) return ownedIdentity.Provider;
-        var loaded = pluginInterface.InstalledPlugins.Where(p => p.IsLoaded && IsBossModHost(p.InternalName)).ToArray();
+        var loaded = LoadedBossModHosts();
         return loaded.Length == 1 ? loaded[0].InternalName == "BossMod" ? "VBM" : "BMR" : GetBossModProvider(requested);
     }
 
@@ -214,8 +238,9 @@ public partial class BossModIPC : IDisposable
         {
             var hosts = pluginInterface.InstalledPlugins.Where(plugin => IsBossModHost(plugin.InternalName)).ToArray();
             var previous = hosts.Where(plugin => plugin.InternalName == oldHost).ToArray();
-            var loaded = hosts.Where(plugin => plugin.IsLoaded).ToArray();
+            var loaded = LoadedBossModHosts();
             if (previous.Length != 1 || loaded.Length != 1 || loaded[0].InternalName != replacementHost) return false;
+            if (oldHost == BundledHost) return GetBundledBossMod() == null && HasUsableAutomationHost();
             // IsLoaded is false during disposal as well. Only the terminal state
             // proves the old provider can no longer finish its own cleanup.
             var state = LiveMember(previous[0], "State") ?? LiveMember(FindDalamudPlugin(oldHost, out _), "State");
@@ -321,8 +346,7 @@ public partial class BossModIPC : IDisposable
         assembly = null;
         try
         {
-            var loaded = pluginInterface.InstalledPlugins.Where(plugin => plugin.IsLoaded
-                && IsBossModHost(plugin.InternalName)).ToArray();
+            var loaded = LoadedBossModHosts();
             var expectedName = (ownedSettings is not null ? ownedNativeHost : selectedNativeHost)
                 ?? (loaded.Length == 1 ? loaded[0].InternalName : provider == "VBM" ? "BossMod" : "BossModReborn");
             if (loaded.Length != 1 || loaded[0].InternalName != expectedName)
@@ -331,9 +355,8 @@ public partial class BossModIPC : IDisposable
                     : "The selected BossMod provider is not loaded.";
                 return false;
             }
-            instance = LiveMember(loaded[0], "instance");
-            detail = string.Empty;
-            if (instance is null) instance = FindDalamudPluginInstance(expectedName, out detail);
+            instance = ReadHostInstance(loaded[0]);
+            detail = instance == null ? "The selected BossMod provider has no live instance." : string.Empty;
             assembly = instance?.GetType().Assembly;
             if (ownedSettings is null && selectedProvider is not null
                 && (!selectedProvider.TryGetTarget(out var selected) || !ReferenceEquals(selected, instance)))
@@ -426,7 +449,7 @@ public partial class BossModIPC : IDisposable
                 return false;
             }
             ownedIdentity = identity;
-            ownedNativeHost = pluginInterface.InstalledPlugins.Single(p => p.IsLoaded && IsBossModHost(p.InternalName)).InternalName;
+            ownedNativeHost = LoadedBossModHosts().Single().InternalName;
             ownedProvider = new WeakReference<object>(live!);
             ownedSettings = new BossModSettingsOwnership(provider, baseline);
             lastAliveOwnedState = deathRecoveryExpected = null;

@@ -342,6 +342,7 @@ public class ConfigWindow : Window, IDisposable
                 if (p.InternalName.StartsWith("CustomResolution")) depCustomRes = true;
             }
 
+            depBmr |= plugin.BossModIPC.IsPluginLoaded("BossModReborn");
             depAutomationHost = plugin.BossModIPC.HasUsableAutomationHost(allowHostCleanup: true);
             depGmc = depGmc && depBmr && !depGodMod;
             var pathOk = plugin.AutoDutyPathService.PathExists(plugin.Configuration.PraetoriumPathFileName);

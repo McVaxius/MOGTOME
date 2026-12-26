@@ -1,6 +1,6 @@
 Unreleased
 
-- Recognize the God Mod Companion Backend when preparing duty rotation.
+- Recognize the combat backend bundled in God Mod Companion when preparing duty rotation.
 
 2026-12-24 - 4.3.0.6 - Guide window and Keybound Brawler typing speed
 
