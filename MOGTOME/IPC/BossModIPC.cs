@@ -87,7 +87,9 @@ public partial class BossModIPC : IDisposable
     public bool IsPluginLoaded(string internalName)
         => pluginInterface.InstalledPlugins.Any(p => p.IsLoaded && p.InternalName == internalName);
 
-    internal static bool IsBossModHost(string? name) => name is "GodMod" or "BossModReborn" or "BossMod";
+    internal static bool IsRebornHost(string? name) => name is "BossModReborn" or "GmcBossMod";
+
+    internal static bool IsBossModHost(string? name) => name is "GodMod" or "BossMod" || IsRebornHost(name);
 
     internal string? GetAutomationHost()
         => SelectAutomationHost(pluginInterface.InstalledPlugins.Where(plugin => plugin.IsLoaded).Select(plugin => plugin.InternalName), IsGmcLoaded);
@@ -95,7 +97,7 @@ public partial class BossModIPC : IDisposable
     internal static string? SelectAutomationHost(IEnumerable<string> hosts, bool gmcLoaded)
     {
         if (hosts.Contains("GodMod")) return "GodMod";
-        return gmcLoaded && hosts.Contains("BossModReborn") ? "BossModReborn" : null;
+        return gmcLoaded ? hosts.FirstOrDefault(IsRebornHost) : null;
     }
 
     internal bool HasUsableAutomationHost(bool allowHostCleanup = false)
@@ -106,7 +108,7 @@ public partial class BossModIPC : IDisposable
             var host = SelectAutomationHost(hosts.Select(plugin => plugin.InternalName), IsGmcLoaded);
             if (host is null) return false;
             if (hosts.Length > 1) return allowHostCleanup;
-            if (host == "BossModReborn" && !IsGmcReady) return false;
+            if (IsRebornHost(host) && !IsGmcReady) return false;
 
             var instance = LiveMember(hosts[0], "instance") ?? FindDalamudPluginInstance(host, out _);
             return instance is not null && ReadPresetDatabase("BMR", instance, instance.GetType().Assembly) is not null
@@ -120,7 +122,7 @@ public partial class BossModIPC : IDisposable
     }
 
     internal string? NativeHost => ownedNativeHost ?? selectedNativeHost;
-    internal bool SupportsBmrObstacleMaps => NativeHost == "BossModReborn";
+    internal bool SupportsBmrObstacleMaps => IsRebornHost(NativeHost);
 
     internal bool ResolveReadyHost(CombatProvider preferred, out CombatProvider provider, string? expectedHost = null)
     {
@@ -901,7 +903,7 @@ public partial class BossModIPC : IDisposable
         command = RouteNativeCommand(command);
         if (command.StartsWith("/gmai ", StringComparison.Ordinal) && NativeHost != "GodMod"
             || command.StartsWith("/bmrai ", StringComparison.Ordinal) && NativeHost is ("GodMod" or "BossMod")
-            || command.StartsWith("/vbmai ", StringComparison.Ordinal) && NativeHost is ("GodMod" or "BossModReborn")) return false;
+            || command.StartsWith("/vbmai ", StringComparison.Ordinal) && (NativeHost == "GodMod" || IsRebornHost(NativeHost))) return false;
         var relevant = ownedSettings is not null
             && (command is "/bmrai on" or "/bmrai off" or "/gmai on" or "/gmai off" or "/vbmai on" or "/vbmai off"
                 || command.StartsWith("/bmrai follow ", StringComparison.Ordinal)

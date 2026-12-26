@@ -371,7 +371,7 @@ public class MogtomeEngine
             if (!IsCurrentStartup(operation))
                 return;
 
-            if (startupHost == "BossModReborn")
+            if (BossModIPC.IsRebornHost(startupHost))
             {
                 var character = await GameHelpers.RunOnFrameworkThreadAsync(() =>
                 {

@@ -52,7 +52,7 @@ public partial class BossModIPC
     }
 
     internal bool IsNativeAutorotationAvailable => NativeHost == "GodMod"
-        || NativeHost == "BossModReborn" && IsGmcReady;
+        || IsRebornHost(NativeHost) && IsGmcReady;
 
     private void ForgetGmcPlan()
     {
@@ -138,7 +138,7 @@ public partial class BossModIPC
             if (manager is null) return false;
             if (job is null || Convert.ToUInt32(job) == 0) return false;
             var row = Convert.ToUInt32(job);
-            var isBmr = NativeHost == "BossModReborn";
+            var isBmr = IsRebornHost(NativeHost);
             var automatic = manualPreset is null;
             var preset = manualPreset ?? SelectPresetForJob(row, passive: false);
             if (!automatic && !IsExactRuntimePreset(preset)) return false;

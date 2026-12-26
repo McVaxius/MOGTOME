@@ -307,7 +307,8 @@ public class ConfigWindow : Window, IDisposable
                 {
                     case "RotationSolver":
                     case "RotationSolverReborn": depRsr = true; break;
-                    case "BossModReborn": depBmr = true; break;
+                    case "BossModReborn":
+                    case "GmcBossMod": depBmr = true; break;
                     case "GodMod": depGodMod = true; break;
                     case "vnavmesh": depVnav = true; break;
                     case "YesAlready": depYesAlready = true; break;

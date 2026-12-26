@@ -1,3 +1,7 @@
+Unreleased
+
+- Recognize the God Mod Companion Backend when preparing duty rotation.
+
 2026-12-24 - 4.3.0.6 - Guide window and Keybound Brawler typing speed
 
 - **Fixed the Guide dimming the game and blocking the main window.** The guide opens in its own window so you can keep using the plugin while reading.
