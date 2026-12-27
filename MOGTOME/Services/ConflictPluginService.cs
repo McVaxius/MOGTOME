@@ -16,9 +16,6 @@ public sealed class ConflictPluginService
     private const string TwistOfFayteShortName = "twistoffayte";
     private const string TwistOfFayteLegacyShortName = "twistofffayte";
     private const string TwistOfFayteDisableCommand = "/xldisableplugin TwistOfFayte";
-    private const string AutoDutyDisplayName = "AutoDuty";
-    private const string AutoDutyShortName = "autoduty";
-    private const string AutoDutyDisableCommand = "/xldisableplugin AutoDuty";
 
     private static readonly TimeSpan DisableAttemptCooldown = TimeSpan.FromSeconds(5);
     private static readonly TimeSpan DisableWaitTimeout = TimeSpan.FromSeconds(10);
@@ -26,6 +23,7 @@ public sealed class ConflictPluginService
 
     private readonly IPluginLog log;
     private readonly ICommandManager commandManager;
+    private readonly BossModIPC bossMod;
     private readonly Func<string, string?> readNativeLoadState;
     private readonly object stateLock = new();
     private readonly record struct PluginStatus(bool IsInstalled, bool IsLoaded, string InternalName, string DisplayName, string? LoadState = null);
@@ -34,15 +32,16 @@ public sealed class ConflictPluginService
     private readonly Dictionary<string, DateTime> lastDisableAttemptUtc = new(StringComparer.Ordinal);
     private UiText? pendingWarningMessage;
 
-    public ConflictPluginService(IPluginLog log, ICommandManager commandManager)
-        : this(log, commandManager, ReadNativeLoadState)
+    public ConflictPluginService(IPluginLog log, ICommandManager commandManager, BossModIPC bossMod)
+        : this(log, commandManager, bossMod, ReadNativeLoadState)
     {
     }
 
-    internal ConflictPluginService(IPluginLog log, ICommandManager commandManager, Func<string, string?> readNativeLoadState)
+    internal ConflictPluginService(IPluginLog log, ICommandManager commandManager, BossModIPC bossMod, Func<string, string?> readNativeLoadState)
     {
         this.log = log;
         this.commandManager = commandManager;
+        this.bossMod = bossMod;
         this.readNativeLoadState = readNativeLoadState;
     }
 
@@ -52,20 +51,11 @@ public sealed class ConflictPluginService
         return (status.IsInstalled, status.IsLoaded);
     }
 
-    public (bool IsInstalled, bool IsLoaded) GetAutoDutyStatus()
-    {
-        var status = GetPluginStatus(MatchesAutoDuty);
-        return (status.IsInstalled, status.IsLoaded);
-    }
-
     public async Task<(bool Ready, string? NativeHost, UiText Reason)> EnsureBossModReadyAsync(Func<bool> isStarting)
     {
-        var hosts = new[] { "GodMod", "BossModReborn", "BossMod" }
-            .Select(name => GetPluginStatus((internalName, _) => internalName == name))
-            .Where(status => status.IsLoaded).ToArray();
-        var selected = BossModIPC.SelectAutomationHost(hosts.Select(status => status.InternalName),
-            GetPluginStatus((name, _) => name == BossModIPC.GmcInternalName).IsLoaded);
-        if (selected is null)
+        var hosts = bossMod.LoadedBossModHosts();
+        var selected = BossModIPC.SelectAutomationHost(hosts.Select(host => host.InternalName), bossMod.IsGmcLoaded);
+        if (selected is null || hosts.Length == 1 && !bossMod.HasUsableAutomationHost())
             return (false, null, Ui.M("Plugin_RequiredXaPlugins", GameHelpers.AutomationDependency));
         if (hosts.Length < 2)
             return (true, selected, string.Empty);
@@ -175,49 +165,6 @@ public sealed class ConflictPluginService
             QueueWarning(
                 Ui.M("Conflict_UseTheWarningWindowButtonToTry", failureMessage));
         }
-
-        return false;
-    }
-
-    public async Task<bool> EnsureAutoDutyDisabledAsync(string triggerSource, bool showPopup, Func<bool>? isCurrent = null,
-        Func<bool>? canDispatch = null)
-    {
-        var result = await EnsurePluginDisabledAsync(
-            triggerSource,
-            AutoDutyDisplayName,
-            AutoDutyDisableCommand,
-            MatchesAutoDuty, isCurrent, canDispatch).ConfigureAwait(false);
-        if (isCurrent?.Invoke() == false) return false;
-        if (!result.InitialStatus.IsInstalled)
-        {
-            log.Information($"[MOGTOME][Conflict] {AutoDutyDisplayName} check during {triggerSource}: no matching installed plugin entry was found; popup suppressed.");
-            return true;
-        }
-
-        if (!result.InitialStatus.IsLoaded)
-        {
-            log.Information($"[MOGTOME][Conflict] {AutoDutyDisplayName} check during {triggerSource}: {DescribePluginStatus(result.InitialStatus)}; popup suppressed because the plugin is already disabled.");
-            return true;
-        }
-
-        if (!result.FinalStatus.IsLoaded)
-        {
-            var successMessage = Ui.M("Conflict_WasEnabledAndHasBeenAutoDisabled2", AutoDutyDisplayName);
-            Plugin.ChatGui.Print(Ui.GameT("Chat_MOGTOME", successMessage));
-            log.Information($"[MOGTOME][Conflict] {successMessage} Match={DescribePluginStatus(result.InitialStatus)} DisableAttempted={result.DisableAttempted}");
-
-            if (showPopup)
-                QueueWarning(successMessage);
-
-            return true;
-        }
-
-        var failureMessage = Ui.M("Conflict_IsStillEnabledADSModeExpects", AutoDutyDisplayName, AutoDutyDisableCommand);
-        Plugin.ChatGui.Print(Ui.GameT("Chat_MOGTOME", failureMessage));
-        log.Warning($"[MOGTOME][Conflict] {failureMessage} Match={DescribePluginStatus(result.FinalStatus)} DisableAttempted={result.DisableAttempted}");
-
-        if (showPopup)
-            QueueWarning(failureMessage);
 
         return false;
     }
@@ -355,15 +302,6 @@ public sealed class ConflictPluginService
                normalizedInternalName == TwistOfFayteLegacyShortName ||
                normalizedDisplayName == TwistOfFayteShortName ||
                normalizedDisplayName == TwistOfFayteLegacyShortName;
-    }
-
-    private static bool MatchesAutoDuty(string? internalName, string? displayName)
-    {
-        var normalizedInternalName = NormalizePluginToken(internalName);
-        var normalizedDisplayName = NormalizePluginToken(displayName);
-
-        return normalizedInternalName == AutoDutyShortName ||
-               normalizedDisplayName == AutoDutyShortName;
     }
 
     private static string NormalizePluginToken(string? value)

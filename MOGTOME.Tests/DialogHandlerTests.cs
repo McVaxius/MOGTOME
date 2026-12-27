@@ -14,13 +14,11 @@ namespace MOGTOME.Tests;
 public sealed class DialogHandlerTests
 {
     [Theory]
-    [InlineData(false, false)]
-    [InlineData(true, false)]
-    [InlineData(false, true)]
-    [InlineData(true, true)]
-    public void ConfirmedWipeBypassesDelayUntilTheLocalDeathEnds(bool minimized, bool useAds)
+    [InlineData(false)]
+    [InlineData(true)]
+    public void ConfirmedWipeBypassesDelayUntilTheLocalDeathEnds(bool minimized)
     {
-        var run = new DialogRun(new Configuration { ReturnToEntranceDelaySeconds = 120, UseAdsExperimental = useAds });
+        var run = new DialogRun(new Configuration { ReturnToEntranceDelaySeconds = 120 });
         var dead = DialogRun.Member(true);
         var alive = DialogRun.Member(false);
         run.Visible = !minimized;
@@ -91,16 +89,14 @@ public sealed class DialogHandlerTests
     }
 
     [Theory]
-    [InlineData(60, false, false)]
-    [InlineData(60, true, false)]
-    [InlineData(60, false, true)]
-    [InlineData(60, true, true)]
-    [InlineData(120, false, false)]
-    [InlineData(120, true, true)]
+    [InlineData(60, false)]
+    [InlineData(60, true)]
+    [InlineData(120, false)]
+    [InlineData(120, true)]
     public void EligibleDeathKeepsOneCountdownAcrossMinimizedAndChangedPrompts(
-        int delay, bool minimizedBeforeFirstPrompt, bool useAds)
+        int delay, bool minimizedBeforeFirstPrompt)
     {
-        var config = new Configuration { ReturnToEntranceDelaySeconds = delay, UseAdsExperimental = useAds };
+        var config = new Configuration { ReturnToEntranceDelaySeconds = delay };
         var run = new DialogRun(config);
         run.Frame(eligible: false);
         Assert.Null(run.StartedAt);

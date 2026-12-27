@@ -33,18 +33,6 @@
   <data name="Config_Advanced" xml:space="preserve">
     <value>Дополнительно</value>
   </data>
-  <data name="Config_BackendMode" xml:space="preserve">
-    <value>Режим модуля выполнения</value>
-  </data>
-  <data name="Config_UseADSPrimaryBackend" xml:space="preserve">
-    <value>Использовать ADS (основной модуль)</value>
-  </data>
-  <data name="Config_ADSHandlesDutyAutomationAndInnReturn" xml:space="preserve">
-    <value>ADS управляет заданиями и возвратом в гостиницу. AutoDuty — альтернативный модуль выполнения.</value>
-  </data>
-  <data name="Config_AutoDutyIsTheAlternativeDutyBackendADS" xml:space="preserve">
-    <value>AutoDuty — альтернативный модуль заданий. ADS нужен только при выборе режима ADS или запросе /mog inn.</value>
-  </data>
   <data name="Config_RequiredPlugins" xml:space="preserve">
     <value>Необходимые плагины</value>
   </data>
@@ -105,9 +93,6 @@
   <data name="Config_MOGTOMERunsXaSkipcutscenesOnBeforeEvery" xml:space="preserve">
     <value>MOGTOME выполняет /xa skipcutscenes on перед каждым ручным запуском.</value>
   </data>
-  <data name="Config_OptionalEnablesMogInnDelegation" xml:space="preserve">
-    <value>Необязательно. Позволяет передавать выполнение /mog inn.</value>
-  </data>
   <data name="Config_OptionalPlugins" xml:space="preserve">
     <value>Необязательные плагины</value>
   </data>
@@ -138,35 +123,11 @@
   <data name="Config_ConflictingPlugins" xml:space="preserve">
     <value>Конфликтующие плагины</value>
   </data>
-  <data name="Config_AutoDutyPath" xml:space="preserve">
-    <value>Маршрут AutoDuty</value>
-  </data>
-  <data name="Config_PraetoriumPathINSTALLED" xml:space="preserve">
-    <value>Маршрут Praetorium: УСТАНОВЛЕН ({0})</value>
-  </data>
-  <data name="Config_PraetoriumPathNOTFOUND" xml:space="preserve">
-    <value>Маршрут Praetorium: НЕ НАЙДЕН ({0})</value>
-  </data>
-  <data name="Config_InstallBundledPraetoriumPaths" xml:space="preserve">
-    <value>Установить встроенные маршруты Praetorium</value>
-  </data>
-  <data name="Config_ThisCopiesTheBundledW2WPraetoriumPath" xml:space="preserve">
-    <value>Копирует встроенные файлы маршрутов W2W Praetorium из папки данных MOGTOME в папку маршрутов AutoDuty.</value>
-  </data>
-  <data name="Config_ADSIsOptionalInAutoDutyModeMog" xml:space="preserve">
-    <value>ADS необязателен в режиме AutoDuty; /mog inn требует ADS при явном запросе.</value>
-  </data>
   <data name="Config_ADSModeNotes" xml:space="preserve">
     <value>Примечания к режиму ADS</value>
   </data>
-  <data name="Config_ADSModeDisablesAutoDutyImmediatelyAndAgain" xml:space="preserve">
-    <value>Режим ADS отключает AutoDuty сразу и повторно при запуске. Очередь использует управление ADS и прямую регистрацию в Duty Finder.</value>
-  </data>
   <data name="Config_RepairInnLeaveSwitchToAdsNpcrepair" xml:space="preserve">
     <value>Ремонт, гостиница и выход используют /ads npcrepair, /ads selfrepair, /ads enterinn и /ads leave.</value>
-  </data>
-  <data name="Config_TheCheckboxChangesTheDutyBackendADS" xml:space="preserve">
-    <value>Флажок меняет модуль заданий. ADS нужен только при выбранном режиме ADS.</value>
   </data>
   <data name="Config_OK" xml:space="preserve">
     <value>[OK]</value>
@@ -226,21 +187,6 @@ Dalamud Settings &gt; Experimental &gt; Custom Plugin Repositories</value>
   <data name="Config_StepOf" xml:space="preserve">
     <value>Шаг {0} из {1}: {2}</value>
   </data>
-  <data name="Config_ADSIsThePrimaryMOGTOMEBackendAutoDuty" xml:space="preserve">
-    <value>ADS — основной модуль MOGTOME. AutoDuty остаётся альтернативой. Выбор меняет только сохранённый модуль MOGTOME.</value>
-  </data>
-  <data name="Config_ADSPrimaryBackend" xml:space="preserve">
-    <value>ADS (основной модуль)</value>
-  </data>
-  <data name="Config_AutoDutyAlternativeBackend" xml:space="preserve">
-    <value>AutoDuty (альтернативный модуль)</value>
-  </data>
-  <data name="Config_ADSMustBeLoadedForThisSelection" xml:space="preserve">
-    <value>Для этого выбора ADS должен быть загружен.</value>
-  </data>
-  <data name="Config_AutoDutyAndTheSelectedPraetoriumPathMust" xml:space="preserve">
-    <value>Для этого выбора нужны AutoDuty и выбранный маршрут Praetorium.</value>
-  </data>
   <data name="Config_ChooseTheCombatProviderMOGTOMEShouldRequest" xml:space="preserve">
     <value>Выберите поставщика боевой автоматизации, которого MOGTOME должен использовать с выбранным модулем.</value>
   </data>
@@ -277,17 +223,8 @@ Dalamud Settings &gt; Experimental &gt; Custom Plugin Repositories</value>
   <data name="Config_Next" xml:space="preserve">
     <value>Далее</value>
   </data>
-  <data name="Config_ADSSelectedBackend" xml:space="preserve">
-    <value>ADS (выбранный модуль)</value>
-  </data>
-  <data name="Config_AutoDutyPlusSelectedPraetoriumPath" xml:space="preserve">
-    <value>AutoDuty и выбранный маршрут Praetorium</value>
-  </data>
   <data name="Config_LoadADS" xml:space="preserve">
     <value>Загрузите ADS.</value>
-  </data>
-  <data name="Config_LoadAutoDutyAndInstallTheSelectedPraetorium" xml:space="preserve">
-    <value>Загрузите AutoDuty и установите выбранный маршрут Praetorium.</value>
   </data>
   <data name="Config_LoadTheProviderSelectedInStepRSR" xml:space="preserve">
     <value>Загрузите поставщика, выбранного на шаге 2; RSR также требует BMR или VBM.</value>
@@ -301,17 +238,8 @@ Dalamud Settings &gt; Experimental &gt; Custom Plugin Repositories</value>
   <data name="Config_LoadYesAlreadyForDialogs" xml:space="preserve">
     <value>Загрузите YesAlready для диалогов.</value>
   </data>
-  <data name="Config_OperatorClickedOnlyCopiesMOGTOMESBundled" xml:space="preserve">
-    <value>Только по нажатию оператора: копирует встроенные файлы MOGTOME в папку маршрутов AutoDuty.</value>
-  </data>
   <data name="Config_LifestreamAndTextAdvanceAreOptionalAndDo" xml:space="preserve">
     <value>Lifestream и TextAdvance необязательны и не влияют на эти проверки.</value>
-  </data>
-  <data name="Config_ADSPrimary" xml:space="preserve">
-    <value>ADS (основной)</value>
-  </data>
-  <data name="Config_AutoDutyAlternative" xml:space="preserve">
-    <value>AutoDuty (альтернативный)</value>
   </data>
   <data name="Config_Backend2" xml:space="preserve">
     <value>Модуль выполнения: {0}</value>
@@ -410,19 +338,10 @@ Dalamud Settings &gt; Experimental &gt; Custom Plugin Repositories</value>
     <value>Задержка возврата ко входу (секунды)</value>
   </data>
   <data name="Config_ReturnToEntranceDelayHelp" xml:space="preserve">
-    <value>Задержка начинается при обнаружении смерти в активном задании и продолжается при свёрнутом запросе возврата. Подтверждённая гибель всей группы пропускает задержку для текущей смерти, даже если другой участник ожил раньше. После задержки или подтверждённой гибели видимые запросы Return принимаются при следующем обычном обновлении; свёрнутые открываются и проверяются на следующем обновлении. По умолчанию: 60 секунд; минимум: 1. Для ADS и AutoDuty. Воскрешения и перемещения в закрытые зоны остаются немедленными.</value>
+    <value>Задержка начинается при обнаружении смерти в активном задании и продолжается при свёрнутом запросе возврата. Подтверждённая гибель всей группы пропускает задержку для текущей смерти, даже если другой участник ожил раньше. После задержки или подтверждённой гибели видимые запросы Return принимаются при следующем обычном обновлении; свёрнутые открываются и проверяются на следующем обновлении. По умолчанию: 60 секунд; минимум: 1. Воскрешения и перемещения в закрытые зоны остаются немедленными.</value>
   </data>
   <data name="Config_CurrentPraetoriumRunCountSetToFor" xml:space="preserve">
     <value>Текущее число прохождений Praetorium. Установите 0 для первого прохождения за день.</value>
-  </data>
-  <data name="Config_PraetoriumAutoDutyPath" xml:space="preserve">
-    <value>Маршрут Praetorium AutoDuty</value>
-  </data>
-  <data name="Config_BundledWithMOGTOMEAndCopiedIntoAutoDuty" xml:space="preserve">
-    <value>Включён в MOGTOME и копируется в папку маршрутов AutoDuty при запуске или установке. По умолчанию: phecda.</value>
-  </data>
-  <data name="Config_ADSModeIgnoresAutoDutyPathSelection" xml:space="preserve">
-    <value>Режим ADS игнорирует выбор маршрута AutoDuty.</value>
   </data>
   <data name="Config_PraetoriumThreshold" xml:space="preserve">
     <value>Порог Praetorium</value>
@@ -532,9 +451,6 @@ Dalamud Settings &gt; Experimental &gt; Custom Plugin Repositories</value>
   <data name="Config_ADSRepairCommand" xml:space="preserve">
     <value>- Команда ремонта ADS: {0}</value>
   </data>
-  <data name="Config_AutoDutyModeRepairMETHODSelfNPCIs" xml:space="preserve">
-    <value>- Режим AutoDuty: МЕТОД ремонта (самостоятельно/NPC) задаётся в AutoDuty; возврат в гостиницу использует /ads enterinn</value>
-  </data>
   <data name="Config_Status" xml:space="preserve">
     <value>Состояние:</value>
   </data>
@@ -567,9 +483,6 @@ Dalamud Settings &gt; Experimental &gt; Custom Plugin Repositories</value>
   </data>
   <data name="Config_ADSPraetoriumOnlyEveryParticipatingClientMust" xml:space="preserve">
     <value>Только ADS/Praetorium. Каждый клиент должен включить локально. После успеха или любого сбоя MOGTOME передаёт управление ADS.</value>
-  </data>
-  <data name="Config_AvailableOnlyWhenADSIsTheSelected" xml:space="preserve">
-    <value>Доступно только при выбранном ADS; сохранённый параметр неактивен в режиме AutoDuty.</value>
   </data>
   <data name="Config_Debug" xml:space="preserve">
     <value>Отладка</value>
@@ -651,19 +564,8 @@ Dalamud Settings &gt; Experimental &gt; Custom Plugin Repositories</value>
   <data name="Main_MainWindowSettings" xml:space="preserve">
     <value>Настройки главного окна</value>
   </data>
-  <data name="Main_AIDutySolverADS" xml:space="preserve">
-    <value>AI Duty Solver (ADS)</value>
-  </data>
-  <data name="Main_DutyBackendSelectorEnablingADSImmediatelySends" xml:space="preserve">
-    <value>Выбор модуля заданий.
-Включение ADS сразу отправляет /xldisableplugin AutoDuty.
-ADS необязателен в режиме AutoDuty и используется только при запросе /mog inn.</value>
-  </data>
   <data name="Main_ADSDutyBackendActiveADSAlsoHandles" xml:space="preserve">
     <value>Модуль ADS активен. ADS также управляет входом в гостиницу.</value>
-  </data>
-  <data name="Main_AutoDutyDutyBackendActiveADSIsOptional" xml:space="preserve">
-    <value>Модуль AutoDuty активен. ADS необязателен для /mog inn.</value>
   </data>
   <data name="Main_DutyInformation" xml:space="preserve">
     <value>Информация о задании</value>
@@ -694,72 +596,6 @@ ADS необязателен в режиме AutoDuty и используетс�
   </data>
   <data name="Main_DebugTools" xml:space="preserve">
     <value>Инструменты отладки</value>
-  </data>
-  <data name="Main_FORCEPATHSELECTION" xml:space="preserve">
-    <value>ПРИНУДИТЕЛЬНЫЙ ВЫБОР МАРШРУТА</value>
-  </data>
-  <data name="Main_Result" xml:space="preserve">
-    <value>Результат: {0}</value>
-  </data>
-  <data name="Main_TESTPATHINDEX" xml:space="preserve">
-    <value>ПРОВЕРИТЬ ИНДЕКС МАРШРУТА</value>
-  </data>
-  <data name="Main_LogADStructure" xml:space="preserve">
-    <value>Записать структуру AD</value>
-  </data>
-  <data name="Main_DumpAutoDutyPluginStructureToDalamudLog" xml:space="preserve">
-    <value>Выгрузить структуру AutoDuty в журнал Dalamud для исследования.</value>
-  </data>
-  <data name="Main_LogConfig" xml:space="preserve">
-    <value>Записать настройки</value>
-  </data>
-  <data name="Main_LogActions" xml:space="preserve">
-    <value>Записать действия</value>
-  </data>
-  <data name="Main_DumpAutoDutyActionsListCurrentlyEmptyBut" xml:space="preserve">
-    <value>Выгрузить список Actions AutoDuty (сейчас пуст, но показывает структуру).</value>
-  </data>
-  <data name="Main_LogManager" xml:space="preserve">
-    <value>Записать менеджер</value>
-  </data>
-  <data name="Main_DumpAutoDutyActionsManagerContainsActionsListWithCommand" xml:space="preserve">
-    <value>Выгрузить ActionsManager AutoDuty (содержит actionsList с определениями команд).</value>
-  </data>
-  <data name="Main_ExplorePaths" xml:space="preserve">
-    <value>Исследовать маршруты</value>
-  </data>
-  <data name="Main_ExploreDifferentLocationsForPathDataConfiguration" xml:space="preserve">
-    <value>Исследовать расположения данных маршрутов (Configuration, MainWindow и другие).</value>
-  </data>
-  <data name="Main_LogTuples" xml:space="preserve">
-    <value>Записать кортежи</value>
-  </data>
-  <data name="Main_IterateThroughActionsListAndLogEachTuple" xml:space="preserve">
-    <value>Перебрать actionsList и записать содержимое каждого кортежа (определения команд).</value>
-  </data>
-  <data name="Main_PathSelections" xml:space="preserve">
-    <value>Выбор маршрутов</value>
-  </data>
-  <data name="Main_ExplorePathSelectionsByPathDictionaryTerritoryPathMappings" xml:space="preserve">
-    <value>Исследовать словарь PathSelectionsByPath (территории → маршруты).</value>
-  </data>
-  <data name="Main_CheckCurrent" xml:space="preserve">
-    <value>Проверить текущий</value>
-  </data>
-  <data name="Main_CheckWhatPathAutoDutyCurrentlyHasSelected" xml:space="preserve">
-    <value>Проверить текущий выбранный маршрут AutoDuty.</value>
-  </data>
-  <data name="Main_FindMethods" xml:space="preserve">
-    <value>Найти методы</value>
-  </data>
-  <data name="Main_FindSaveApplyLoadMethodsInAutoDuty" xml:space="preserve">
-    <value>Найти методы Save/Apply/Load в AutoDuty.</value>
-  </data>
-  <data name="Main_ConfigFields" xml:space="preserve">
-    <value>Поля настроек</value>
-  </data>
-  <data name="Main_FindActualConfigFieldNamesForPath" xml:space="preserve">
-    <value>Найти реальные имена полей выбора маршрута.</value>
   </data>
   <data name="Main_CheckRepair" xml:space="preserve">
     <value>Проверить ремонт</value>
@@ -796,9 +632,6 @@ ADS необязателен в режиме AutoDuty и используетс�
   </data>
   <data name="Main_QuestIDs" xml:space="preserve">
     <value>ID заданий: {0}</value>
-  </data>
-  <data name="Main_ADSModeActiveAutoDutyReflectionPathDebug" xml:space="preserve">
-    <value>Режим ADS активен. Отладка reflection и маршрутов AutoDuty скрыта.</value>
   </data>
   <data name="Main_LeaderRuntime" xml:space="preserve">
     <value>Лидер (во время работы): {0}</value>
@@ -1094,9 +927,6 @@ ADS необязателен в режиме AutoDuty и используетс�
   <data name="WarningText_DoNotRunDalamudFromTheSame" xml:space="preserve">
     <value>(2) Не запускайте Dalamud несколько раз из одной папки. При нескольких клиентах это может вызывать сбои.</value>
   </data>
-  <data name="WarningText_AUTODUTYRSRNavmeshSometimesWILLHaveRace" xml:space="preserve">
-    <value>AUTODUTY/RSR/navmesh иногда сталкиваются с гонками или взаимоблокировками и закрывают игру, с ошибкой или без.</value>
-  </data>
   <data name="WarningText_YouWillNeedToUseMultiInstall" xml:space="preserve">
     <value>Для решения нужны отдельные папки установки.</value>
   </data>
@@ -1114,18 +944,6 @@ ADS необязателен в режиме AutoDuty и используетс�
   </data>
   <data name="WarningText_NowForSomeTipsAndTricksFor" xml:space="preserve">
     <value>Теперь несколько советов по MOGTOME.</value>
-  </data>
-  <data name="WarningText_IfYouAreSelfRepairingSetRepair" xml:space="preserve">
-    <value>1. Если ремонтируетесь самостоятельно, установите высокий процент ремонта в выбранном модуле.</value>
-  </data>
-  <data name="WarningText_AutoDutyRepairIsStillWeirdSometimesADS" xml:space="preserve">
-    <value>Ремонт AutoDuty иногда всё ещё ведёт себя странно. ADS использует собственные команды ремонта и требует проверки.</value>
-  </data>
-  <data name="WarningText_MakeAnAutoDutyProfileJustForThis" xml:space="preserve">
-    <value>2. Создайте отдельный профиль AutoDuty и выберите его перед запуском, когда режим ADS ВЫКЛЮЧЕН.</value>
-  </data>
-  <data name="WarningText_MOGTOMEChangesSomeSettingsSoThisKeeps" xml:space="preserve">
-    <value>MOGTOME меняет некоторые настройки; отдельный профиль защищает ваши профили прокачки и другие.</value>
   </data>
   <data name="WarningText_JoinTheAutoPartyDiscordHttpsDiscordGg" xml:space="preserve">
     <value>3. Присоединяйтесь к Discord AutoParty -&gt; https://discord.gg/KyfyAzG6</value>
@@ -1169,9 +987,6 @@ ADS необязателен в режиме AutoDuty и используетс�
   <data name="Engine_PreparingADS" xml:space="preserve">
     <value>Подготовка ADS...</value>
   </data>
-  <data name="Engine_PreparingAutoDuty" xml:space="preserve">
-    <value>Подготовка AutoDuty...</value>
-  </data>
   <data name="Engine_ResumingInsideDuty" xml:space="preserve">
     <value>Возобновление внутри задания...</value>
   </data>
@@ -1211,9 +1026,6 @@ ADS необязателен в режиме AutoDuty и используетс�
   <data name="Engine_WaitingForLeader" xml:space="preserve">
     <value>Ожидание лидера — #{0} ({1})</value>
   </data>
-  <data name="Engine_WaitingForLeader2" xml:space="preserve">
-    <value>Ожидание лидера — #{0}</value>
-  </data>
   <data name="Engine_DelayedRequeueInProgress" xml:space="preserve">
     <value>Выполняется отложенный возврат в очередь...</value>
   </data>
@@ -1235,23 +1047,14 @@ ADS необязателен в режиме AutoDuty и используетс�
   <data name="Engine_QueueingRegistered" xml:space="preserve">
     <value>В очереди: {0} (зарегистрировано, {1})</value>
   </data>
-  <data name="Engine_QueueingRegistered2" xml:space="preserve">
-    <value>В очереди: {0} (зарегистрировано)</value>
-  </data>
   <data name="Engine_QueueingContentsFinderRetryCooldownS" xml:space="preserve">
     <value>В очереди: {0} (задержка повтора ContentsFinder {1:F0}с, {2})</value>
   </data>
   <data name="Engine_QueueingWaitingForQueueRegistrationS" xml:space="preserve">
     <value>В очереди: {0} (ожидание регистрации {1:F0}/{2:F0}с, {3})</value>
   </data>
-  <data name="Engine_QueueingWaitingForQueueRegistrationS2" xml:space="preserve">
-    <value>В очереди: {0} (ожидание регистрации {1:F0}/{2:F0}с)</value>
-  </data>
   <data name="Engine_QueueingWaiting" xml:space="preserve">
     <value>В очереди: {0} (ожидание, {1})</value>
-  </data>
-  <data name="Engine_QueueingWaiting2" xml:space="preserve">
-    <value>В очереди: {0} (ожидание...)</value>
   </data>
   <data name="Engine_LeaveBlocked" xml:space="preserve">
     <value>{0} — выход заблокирован ({1})</value>
@@ -1280,14 +1083,8 @@ ADS необязателен в режиме AutoDuty и используетс�
   <data name="Engine_ContentsFinderQueueCooldownS" xml:space="preserve">
     <value>Задержка очереди ContentsFinder: {0} ({1:F0}с, {2})</value>
   </data>
-  <data name="Engine_ContentsFinderQueueCooldownS2" xml:space="preserve">
-    <value>Задержка очереди ContentsFinder: {0} ({1:F0}с)</value>
-  </data>
   <data name="Engine_Value" xml:space="preserve">
     <value>{0}: {1} ({2} / {3})</value>
-  </data>
-  <data name="Engine_Value2" xml:space="preserve">
-    <value>{0}: {1}</value>
   </data>
   <data name="Engine_WaitingForPeopleVisible" xml:space="preserve">
     <value>ожидание группы из {1}–4 участников (видно {0})</value>
@@ -1318,9 +1115,6 @@ ADS необязателен в режиме AutoDuty и используетс�
   </data>
   <data name="Engine_LeaveRequestedViaADSAttemptWaitingFor" xml:space="preserve">
     <value>Выход запрошен через ADS (попытка #{0}) — ожидание смены зоны</value>
-  </data>
-  <data name="Engine_LeaveRequestedAttemptWaitingForZoneOut" xml:space="preserve">
-    <value>Выход запрошен (попытка #{0}) — ожидание смены зоны</value>
   </data>
   <data name="Engine_PluginUnloadedOrReloaded" xml:space="preserve">
     <value>Плагин выгружен или перезагружен.</value>
@@ -1379,9 +1173,6 @@ ADS необязателен в режиме AutoDuty и используетс�
   <data name="Startup_HandoffRetryBackoffUntil" xml:space="preserve">
     <value>задержка повтора передачи управления до {0:HH:mm:ss}</value>
   </data>
-  <data name="Startup_AdStartWasNotHandled" xml:space="preserve">
-    <value>/ad start не обработан</value>
-  </data>
   <data name="Startup_ADSStartDutyFromInsideAccepted" xml:space="preserve">
     <value>ADS.StartDutyFromInside принят</value>
   </data>
@@ -1408,9 +1199,6 @@ ADS необязателен в режиме AutoDuty и используетс�
   </data>
   <data name="Startup_RestartingReadinessDelayWithSRetryBackoff" xml:space="preserve">
     <value>{0}; перезапуск задержки готовности с ожиданием повтора 5 с</value>
-  </data>
-  <data name="Automation_AutoDutyPreparationFailed" xml:space="preserve">
-    <value>Ошибка подготовки AutoDuty: {0}</value>
   </data>
   <data name="Automation_QueueLeader" xml:space="preserve">
     <value>Лидер очереди</value>
@@ -1466,12 +1254,6 @@ ADS необязателен в режиме AutoDuty и используетс�
   <data name="Automation_ADSMissing" xml:space="preserve">
     <value>ADS отсутствует</value>
   </data>
-  <data name="Automation_ADSInnReady" xml:space="preserve">
-    <value>Гостиница ADS готова</value>
-  </data>
-  <data name="Automation_Value" xml:space="preserve">
-    <value>{0} / {1}</value>
-  </data>
   <data name="Engine_ManualStop" xml:space="preserve">
     <value>Ручная остановка.</value>
   </data>
@@ -1526,18 +1308,6 @@ ADS необязателен в режиме AutoDuty и используетс�
   <data name="Rotation_CouldNotEnableUsing" xml:space="preserve">
     <value>Не удалось включить {0} через {1}.</value>
   </data>
-  <data name="Path_NotAttempted" xml:space="preserve">
-    <value>Не проверялось</value>
-  </data>
-  <data name="Path_FAILEDAutoDutyPluginNotFoundOrNot" xml:space="preserve">
-    <value>ОШИБКА: плагин AutoDuty не найден или не загружен</value>
-  </data>
-  <data name="Path_OKTerritoryPathSelectionSavedAndVerified" xml:space="preserve">
-    <value>OK: Territory={0}, Path={1} ({2}); выбор сохранён и проверен</value>
-  </data>
-  <data name="Path_FAILED" xml:space="preserve">
-    <value>ОШИБКА: {0}</value>
-  </data>
   <data name="Conflict_StartupWasStoppedBeforeBossModCleanup" xml:space="preserve">
     <value>Запуск остановлен до очистки BossMod.</value>
   </data>
@@ -1577,12 +1347,6 @@ MOGTOME продолжил работу. Нажмите окно предупр�
     <value>{0}
 
 Нажмите кнопку окна предупреждения для повторного отключения либо закройте предупреждение и продолжайте.</value>
-  </data>
-  <data name="Conflict_WasEnabledAndHasBeenAutoDisabled2" xml:space="preserve">
-    <value>{0} был включён и автоматически отключён для режима ADS.</value>
-  </data>
-  <data name="Conflict_IsStillEnabledADSModeExpects" xml:space="preserve">
-    <value>{0} всё ещё включён. Режим ADS ожидает {1}.</value>
   </data>
   <data name="Blocker_WaitingForMatchingDutyIdentity" xml:space="preserve">
     <value>ожидание совпадающей идентичности задания</value>
@@ -1653,23 +1417,6 @@ MOGTOME продолжил работу. Нажмите окно предупр�
   <data name="Config_SelectedID" xml:space="preserve">
     <value>  Выбрано: {0} {1} (ID: {2})</value>
   </data>
-  <data name="Main_ForceAutoDutyToSelectModeLoopingDuty" xml:space="preserve">
-    <value>Принудительно выбрать в AutoDuty:
-Mode: Looping
-Duty Mode: Regular
-Duty: The Praetorium (1044)
-Path: {0}
-
-Записывает всю структуру AutoDuty в журнал Dalamud.</value>
-  </data>
-  <data name="Main_TestPathIndexDiscoveryMethodsComparesDictionaryPaths" xml:space="preserve">
-    <value>Проверить методы определения индекса маршрута.
-Сравнивает DictionaryPaths и PathSelectionsByPath.
-Результаты записываются в журнал Dalamud.</value>
-  </data>
-  <data name="Main_DumpAutoDutyConfigurationStructureToDalamudLog" xml:space="preserve">
-    <value>Выгрузить структуру Configuration AutoDuty в журнал Dalamud.</value>
-  </data>
   <data name="Plugin_ScrollDownToTheDumpsterFireChannel" xml:space="preserve">
     <value>Прокрутите до канала "The Dumpster Fire" для вопросов и предложений по плагинам.</value>
   </data>
@@ -1694,17 +1441,11 @@ Path: {0}
   <data name="Warning_TwistOfFayteConflict" xml:space="preserve">
     <value>Конфликт Twist of Fayte</value>
   </data>
-  <data name="Warning_AutoDutyConflict" xml:space="preserve">
-    <value>Конфликт AutoDuty</value>
-  </data>
   <data name="Warning_PluginConflict" xml:space="preserve">
     <value>Конфликт плагинов</value>
   </data>
   <data name="Warning_DisableTwistOfFayte" xml:space="preserve">
     <value>Отключить TwistOfFayte</value>
-  </data>
-  <data name="Warning_DisableAutoDuty" xml:space="preserve">
-    <value>Отключить AutoDuty</value>
   </data>
   <data name="Chat_MOGTOMEStoppedAndClearedPendingStartAnd" xml:space="preserve">
     <value>[MOGTOME] Остановлено; ожидающий запуск и остановка после следующего сброшены.</value>
@@ -1763,20 +1504,8 @@ Path: {0}
   <data name="Chat_MOGTOMEWarningFailedToSendContinuingStartup" xml:space="preserve">
     <value>[MOGTOME] Внимание: не удалось отправить {0}; запуск продолжается.</value>
   </data>
-  <data name="DutyAutomationService_AIDutySolverADSExperimentalModeIs" xml:space="preserve">
-    <value>Экспериментальный режим AI Duty Solver (ADS) включён, но ADS не загружен.</value>
-  </data>
-  <data name="DutyAutomationService_AutoDutyIsStillInitializingOrFaultedRetry" xml:space="preserve">
-    <value>AutoDuty ещё инициализируется или в состоянии ошибки; повторите MOGTOME после завершения входа</value>
-  </data>
-  <data name="DutyAutomationService_BundledPraetoriumPathsCouldNotBeInstalled" xml:space="preserve">
-    <value>Не удалось установить встроенные маршруты Praetorium в AutoDuty.</value>
-  </data>
   <data name="DutyAutomationService_ADSDidNotHandleAdsEnterinnAfter" xml:space="preserve">
     <value>ADS не обработал /ads enterinn после ремонта. Проверьте, что ADS установлен и загружен.</value>
-  </data>
-  <data name="Chat_MOGTOMEAutoDutyPreparationFailed" xml:space="preserve">
-    <value>[MOGTOME] Ошибка подготовки AutoDuty: {0}</value>
   </data>
   <data name="Chat_MOGTOMEPraetoriumCallbackTest" xml:space="preserve">
     <value>[MOGTOME] Проверка callback Praetorium: {0}</value>
@@ -2204,10 +1933,6 @@ Path: {0}
   <data name="This log has reached Dalamud&apos;s 100 MiB limit. Logging may have stopped, so recent activity may be missing and this log may not help troubleshoot your current issue." xml:space="preserve"><value>Этот журнал достиг лимита Dalamud в 100 МиБ. Запись могла остановиться; последние события могут отсутствовать, и журнал может не помочь в диагностике текущей проблемы.</value></data>
   <data name="Open Export Folder" xml:space="preserve"><value>Открыть папку экспорта</value></data>
   <data name="Main_TeamLeader" xml:space="preserve"><value>Лидер группы</value></data>
-  <data name="Warning_AutoDutyDisabled" xml:space="preserve"><value>AutoDuty отключён</value></data>
-  <data name="Warning_AutoDutyMiniGuidance" xml:space="preserve"><value>{0}
-
-Используйте /ads mini, чтобы вручную включить или отключить AutoDuty.</value></data>
   <data name="Open XA Slave log tools" xml:space="preserve"><value>Открыть инструменты журналов XA Slave</value></data>
   <data name="Opens XA Slave's Utility &gt; XA Mods panel, which contains Dalamud Log Cleaner." xml:space="preserve"><value>Открывает панель Utility &gt; XA Mods в XA Slave, содержащую Dalamud Log Cleaner.</value></data>
   <data name="XA Slave log tools could not be opened." xml:space="preserve"><value>Не удалось открыть инструменты журналов XA Slave.</value></data>
@@ -2257,7 +1982,6 @@ Path: {0}
   <data name="Engine_TomestoneTotalUnavailable" xml:space="preserve"><value>Запас текущих томстоунов недоступен. Автоматизация остановлена; запустите снова после загрузки данных инвентаря и обмена.</value></data>
   <data name="Engine_TomestoneTargetReached" xml:space="preserve"><value>Цель томстоунов достигнута: {0}/{1} всего ({2}).</value></data>
   <data name="Plugin_XaDatabaseFarmingWarning" xml:space="preserve"><value>XA Database не загружен. Фарм можно продолжить, но записанные количества в хранилищах недоступны. Загрузите его перед покупками.</value></data>
-  <data name="Automation_AutoDutyNotReady" xml:space="preserve"><value>AutoDuty не готов: {0}</value></data>
   <data name="Auto" xml:space="preserve"><value>Авто</value></data>
   <data name="Picker" xml:space="preserve"><value>Палитра</value></data>
   <data name="Default" xml:space="preserve"><value>По умолчанию</value></data>

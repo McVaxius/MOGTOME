@@ -20,7 +20,6 @@ internal enum RsrOperatingMode
     Auto,
     TargetOnly,
     Manual,
-    AutoDuty,
     Henched,
     PvP,
     Active,
@@ -36,8 +35,7 @@ public partial class BossModIPC : IDisposable
         Auto,
         TargetOnly,
         Manual,
-        AutoDuty,
-        Henched,
+        Henched = 5,
         PvP,
     }
 
@@ -88,7 +86,7 @@ public partial class BossModIPC : IDisposable
         => pluginInterface.InstalledPlugins.Any(p => p.IsLoaded && p.InternalName == internalName)
             || internalName == "BossModReborn" && GetBundledBossMod() != null;
 
-    private const string BundledHost = "BMRVariantLoader";
+    private const string BundledHost = GmcInternalName;
     internal static bool IsRebornHost(string? name) => name is "BossModReborn" or "GmcBossMod" or BundledHost;
 
     internal static bool IsBossModHost(string? name) => name is "GodMod" or "BossMod" || IsRebornHost(name);
@@ -106,13 +104,15 @@ public partial class BossModIPC : IDisposable
         catch { return null; }
     }
 
-    private IExposedPlugin[] LoadedBossModHosts()
+    internal IExposedPlugin[] LoadedBossModHosts()
     {
         var loaded = pluginInterface.InstalledPlugins.Where(plugin => plugin.IsLoaded).ToArray();
-        var standalone = loaded.Where(plugin => plugin.InternalName != BundledHost && IsBossModHost(plugin.InternalName)).ToArray();
-        return standalone.Length != 0 || GetBundledBossMod() == null
-            ? standalone
-            : loaded.Where(plugin => plugin.InternalName == BundledHost).ToArray();
+        // GMC also advertises a compatibility entry. It has no independent plugin lifecycle.
+        var standalone = loaded.Where(plugin => plugin.InternalName != BundledHost && IsBossModHost(plugin.InternalName)
+            && !(plugin.InternalName == "BossModReborn" && plugin.Name == "Boss Mod Reborn (GMC)")).ToArray();
+        if (standalone.Length != 0) return standalone;
+        var gmc = loaded.FirstOrDefault(plugin => plugin.InternalName == BundledHost);
+        return gmc != null && GetBundledBossMod() != null ? [gmc] : [];
     }
 
     private object? ReadHostInstance(IExposedPlugin host) => host.InternalName == BundledHost
@@ -520,7 +520,7 @@ public partial class BossModIPC : IDisposable
             {
                 var values = pluginInterface.GetIpcSubscriber<List<string>, bool, List<string>>("BossMod.Configuration")
                     .InvokeFunc(new List<string> { "AIConfig", "PreferredDistance" }, false);
-                if (TryParsePreferredDistance(values, CultureInfo.CurrentCulture, out var parsed))
+                if (TryParsePreferredDistance(values, planner ? CultureInfo.InvariantCulture : CultureInfo.CurrentCulture, out var parsed))
                     distance = parsed;
             }
             catch (Exception ex) { log.Debug($"BossMod preferred-distance read unavailable: {ex.GetBaseException().Message}"); }
@@ -1087,7 +1087,7 @@ public partial class BossModIPC : IDisposable
             try
             {
                 pluginInterface.GetIpcSubscriber<List<string>, bool, List<string>>("BossMod.Configuration")
-                    .InvokeFunc(new List<string> { "AIConfig", "PreferredDistance", originalDistance.ToString("R", CultureInfo.CurrentCulture) }, true);
+                    .InvokeFunc(new List<string> { "AIConfig", "PreferredDistance", originalDistance.ToString("R", OwnsPlannerHost ? CultureInfo.InvariantCulture : CultureInfo.CurrentCulture) }, true);
                 if (!TryReadOwnedBossModSettings(out var after, allowCleanup: true) || after.PreferredDistance != originalDistance)
                 {
                     LastStatus = "Preferred-distance restoration could not be confirmed.";
@@ -1270,17 +1270,6 @@ public partial class BossModIPC : IDisposable
             }
 
             var readAnyModeFlag = false;
-            if (TryReadStaticBool(dataCenterType, "IsAutoDuty", out var isAutoDuty, out _))
-            {
-                readAnyModeFlag = true;
-                if (isAutoDuty)
-                {
-                    mode = RsrOperatingMode.AutoDuty;
-                    detail = $"RSR {internalName} DataCenter.State=true, IsAutoDuty=true";
-                    return true;
-                }
-            }
-
             if (TryReadStaticBool(dataCenterType, "IsHenched", out var isHenched, out _))
             {
                 readAnyModeFlag = true;

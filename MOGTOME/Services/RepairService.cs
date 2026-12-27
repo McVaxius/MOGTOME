@@ -204,9 +204,4 @@ public class RepairService
     {
         dutyAutomationService.ReturnToInnIfNeeded();
     }
-
-    public void AutoEquipIfEnabled()
-    {
-        // No-op: AutoDuty handles equipment management
-    }
 }

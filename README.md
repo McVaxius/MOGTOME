@@ -35,10 +35,6 @@ Compact toggles immediately; the other icons open manual editors using the same
 active-account settings as the Appearance tab. Existing main-window visibility
 preferences still apply. Widen Configuration to expose its complete tab strip;
 the tabs remain directly selectable without left/right navigation arrows.
-In ADS mode, a successful AutoDuty disable notice is informational and dismissible;
-use the manual **Enable AutoDuty** and **Disable AutoDuty** buttons in `/ads mini`
-to change its loaded state afterward. A Disable retry appears only while it remains loaded.
-
 **Ordinary MOGTOME farming requires XA Slave.** Missing XA Database shows a warning
 and allows farming, including command and DAD starts. Tomestone totals use readable
 native inventory and any available recorded storage; missing records add no quantity.
@@ -70,7 +66,7 @@ copies remain owned regardless of snapshot age until the data is refreshed.
 - ✅ **Stuck Detection**: Auto-recovery from stuck states
 - ✅ **Boss Mechanics**: Tank mitigation, potion usage, limit breaks
 - ✅ **Per-Character Configuration**: Separate settings for each character
-- ✅ **ADS-primary setup wizard**: Per-account guided setup with an explicit AutoDuty alternative
+- ✅ **Setup wizard** checks ADS and the combat provider for each account.
 - ⚠️ **Experimental Praetorium first-room opener**: Optional ADS-only local terminal sequence with immediate ADS fallback
 
 ---
@@ -83,18 +79,17 @@ Use MOGTOME with ADS, FrenRider, and God Mod Companion (GMC). [Install GMC from 
 
 ### Required Plugins
 
-- **Selected duty backend** - **ADS is the primary backend**, or AutoDuty plus the selected Praetorium path as the alternative
+- **AI Duty Solver (ADS)** handles duty runs, repairs and inn entry. Load ADS before pressing **Start**, including on accounts that previously used another backend.
 - **Combat provider** - Use GodMod or the BossMod Reborn backend included in GMC. GodMod can also load GMC's module pack.
 - **vnavmesh** - Navigation and pathfinding
 - **XA Slave** - Provides `/xa skipcutscenes on` startup control
 - **YesAlready** - Auto-confirm dialogs
 ### Optional Plugins
 
-Automatic native combat uses the current job's group preset or the matching boss plan after the host binds it. The selected duty backend continues to own routing. On stop, MOGTOME restores the settings it changed where it can still confirm ownership.
+Automatic native combat uses the current job's group preset or the matching boss plan after the host binds it. ADS handles routing. On stop, MOGTOME restores the settings it changed where it can still confirm ownership.
 
 The frozen BMR host can publish an already pending movement result after AI is switched off. This integration does not guarantee native controller quiescence or establish live healing/movement acceptance.
 
-- **ADS (AI Duty Solver)** - Optional in AutoDuty mode; enables `/mog inn` delegation
 - **Lifestream** and **TextAdvance** - Optional; neither is required for MOGTOME setup
 - **DPS** - Recommended for background no-render. Use `/dps roff` to arm it and `/dps ron` to restore rendering.
 
@@ -102,7 +97,6 @@ The frozen BMR host can publish an already pending movement result after AI is s
 - **NOT in controller mode** (causes chat spam)
 - **Duty Finder**: Unrestricted Party + Level Sync enabled
 - **XA Slave**: Installed and loaded. MOGTOME runs `/xa skipcutscenes on` before each manual start
-- **AutoDuty**: "Leave Duty" disabled OR "Only when duty complete"
 - **YesAlready**: Configured for repair, exit, sealed area dialogs
 
 See [Configuration](#configuration) for the per-account Setup Wizard.
@@ -146,7 +140,7 @@ The **C** checkbox selects compact mode for all windows; Settings also exposes i
 
 The interface language is independent of game-text recognition. For example, French interface text on a Japanese client still recognizes Japanese prompts. Duty, item, job, and NPC labels use the selected interface language when the game provides that language; Spanish, Italian, Russian, Korean, Simplified Chinese, Vietnamese, Brazilian Portuguese, Indonesian, Polish, Turkish, and Hindi UI choices use the existing English game sheets. Item searches refresh when the choice changes. Commands, external plugin identifiers, logs, IPC output, and historical run records retain their existing representation.
 
-Automation uses numeric boss, action, and innkeeper IDs and evaluated client-language game prompts. Unknown or unresolved prompts are ignored. Raises and sealed-area moves remain immediate. The per-account **Return to entrance delay (seconds)** in the **Duty** settings tab starts when MogTome detects an eligible death in an active duty, including time while the return prompt is minimized (default: 60 seconds; minimum: 1), with either ADS or AutoDuty. A confirmed full-party wipe bypasses this delay for the current death, even if another member revives first. Confirmation requires a nonempty party with every member positively identified as dead; missing or unknown member data keeps the delay. Once the delay elapses or a wipe is confirmed, a visible recognized Return prompt is accepted on the next normal dialog update. A minimized revive notification is reopened, then the restored prompt is checked on the following update before acceptance. Only actual duty-exit prompts are accepted for leave confirmation.
+Automation uses numeric boss, action, and innkeeper IDs and evaluated client-language game prompts. Unknown or unresolved prompts are ignored. Raises and sealed-area moves remain immediate. The per-account **Return to entrance delay (seconds)** in the **Duty** settings tab starts when MogTome detects an eligible death in an active duty, including time while the return prompt is minimized (default: 60 seconds; minimum: 1). A confirmed full-party wipe bypasses this delay for the current death, even if another member revives first. Confirmation requires a nonempty party with every member positively identified as dead; missing or unknown member data keeps the delay. Once the delay elapses or a wipe is confirmed, a visible recognized Return prompt is accepted on the next normal dialog update. A minimized revive notification is reopened, then the restored prompt is checked on the following update before acceptance. Only actual duty-exit prompts are accepted for leave confirmation.
 
 The interface supports fifteen languages, including consumer-owned Hindi shaping in owned windows; game-owned Hindi chat, toast and command-help surfaces use English. Managed Segoe UI and symbol fonts retain the existing sizes and verified host Noto CJK faces. Font readiness and glyph checks precede ordinary windows. Existing artifacts include AethertekUI core/adapter and the fourteen satellite resource assemblies, excluding host DLLs and fonts. Offline checks are separate from user-controlled game, GPU and IME acceptance.
 
@@ -344,7 +338,7 @@ In Settings > Duty, **Stop at owned current-event tomestones** is off by default
 Statistics > Detailed > Recent Runs shows all loaded account records, newest first, with Back/Next pages of 50. Existing storage loads up to 1,000 records; the recording and debug-run settings retain their existing behavior. Turning detailed recording off preserves the existing history view. The daily Praetorium counter counts successful clears separately and resets at 07:00 UTC, including a reset missed while the plugin was closed. A legacy counter without a saved reset date is preserved once; future resets use the existing account timestamp.
 
 1. Open config: `/mogtome config`
-2. Complete the per-account **Setup Wizard**. It guides backend, combat provider, required checks, party setup, optional settings, and review.
+2. Complete the per-account **Setup Wizard**. It checks ADS and your combat provider and guides you through party setup and optional settings.
 3. Configure any remaining duty counter, repair threshold, food, and potion settings.
 4. Settings save automatically. The wizard is advisory and does not block Start or install/configure other plugins.
 
@@ -373,7 +367,7 @@ This sequence is experimental and has not been live-duty validated by this imple
 ## How It Works
 
 1. **Queue Phase**: Queues for The Praetorium (runs 1-99) or The Porta Decumana (runs 100+)
-2. **Duty Phase**: ADS is the primary selected duty backend; AutoDuty remains an alternative. The selected combat provider handles combat.
+2. **Duty Phase**. ADS handles the duty route. The selected combat provider handles combat.
 3. **Boss Mechanics**: Automatic tank mitigation, potion usage, limit breaks
 4. **Completion**: Calculates completion time, leaves duty, increments counter
 5. **Maintenance**: Auto-repair when threshold reached, auto-consume food when buff expires
@@ -398,10 +392,9 @@ This sequence is experimental and has not been live-duty validated by this imple
 
 ## Known Issues
 
-1. **AutoDuty Path Corruption**: Use 1 client per Dalamud folder
-2. **Movement Type Change**: Game sometimes switches Legacy ↔ Standard
-3. **Job Change Issues**: `/xlkill` and restart client if issues occur
-4. **YesAlready Disabled**: Ensure YesAlready is enabled before starting
+1. **Movement Type Change**: Game sometimes switches Legacy ↔ Standard
+2. **Job Change Issues**: `/xlkill` and restart client if issues occur
+3. **YesAlready Disabled**: Ensure YesAlready is enabled before starting
 
 ---
 
@@ -440,7 +433,7 @@ See [PROJECT_GAMEPLAN.md](PROJECT_GAMEPLAN.md) for detailed technical documentat
 
 - **Original Script**: G.O.O.N. (Generally Ordered Optimized Navigation) by dhogGPT
 - **Inspiration**: @Akasha, @Ritsuko for ideas and code
-- **Dependencies**: Selected duty backend, vnavmesh, XA Slave, YesAlready, and selected combat provider
+- **Dependencies**: ADS, vnavmesh, XA Slave, YesAlready, and selected combat provider
 
 ---
 

@@ -124,9 +124,6 @@ public static class GameHelpers
     internal static bool IsLeaveDutyPrompt(string text)
         => GameText.MatchesPrompt(text, GamePrompt.LeaveDuty);
 
-    public static bool ClickLeaveDutyYesIfVisible()
-        => IsLeaveDutyPromptVisible() && ClickYesIfVisible();
-
     public static unsafe void OpenDutyFinder()
     {
         if (!Plugin.Framework.IsInFrameworkUpdateThread) return;
@@ -444,29 +441,8 @@ public static class GameHelpers
     }
 
     /// <summary>
-    /// Set the Duty Finder Level Sync setting.
-    /// Primary mechanism: AutoDuty IPC SetConfig("LevelSync", value) called by the engine.
-    /// Keep level sync on the existing IPC/callback path because the current
-    /// AgentContentsFinder ClientStructs surface does not expose that setting directly.
-    /// Duty Finder settings positions (from top): 1st=JoinInProgress, 2nd=Unsync, 3rd=LevelSync
-    /// </summary>
-    public static unsafe void SetDutyFinderLevelSync(bool enable)
-    {
-        try
-        {
-            // AgentContentsFinder exposes queue registration state, but not the LevelSync setting.
-            // Relying on AutoDuty IPC SetConfig("LevelSync", value) as primary mechanism.
-            Plugin.Log.Information($"[MOGTOME][GameHelpers] SetDutyFinderLevelSync={enable} (via AutoDuty IPC, no direct agent access available)");
-        }
-        catch (Exception ex)
-        {
-            Plugin.Log.Warning($"[MOGTOME][GameHelpers] SetDutyFinderLevelSync failed: {ex.Message}");
-        }
-    }
-
-    /// <summary>
     /// Use an item from inventory by item ID.
-    /// Mirrors AutoDuty's approach: uses extraParam 65535 and checks for casting/occupied state.
+    /// Uses extraParam 65535 and checks for casting/occupied state.
     /// Copied from FrenRider GameHelpers.
     /// </summary>
     public static unsafe bool UseItem(uint itemId)

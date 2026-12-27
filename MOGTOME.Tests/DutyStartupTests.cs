@@ -7,12 +7,10 @@ public sealed class DutyStartupTests
 {
     private static readonly AdsHandoffReadinessConditions Ready = new(true, true, true, false, false, false, false);
 
-    [Theory]
-    [InlineData(true)]
-    [InlineData(false)]
-    public void Account1LoadingRegressionRecoversWithoutCancellingSession(bool ads)
+    [Fact]
+    public void Account1LoadingRegressionRecoversWithoutCancellingSession()
     {
-        var run = new Run(ads);
+        var run = new Run();
         var missingPlayer = Ready with { HasLocalPlayer = false, IsPlayerAlive = false, IsBetweenAreas = true };
         Assert.Equal(DutyStartupResult.Pending, run.Frame(0, missingPlayer));
         var entered = run.Startup.DutySession.EnteredAtUtc;
@@ -29,7 +27,7 @@ public sealed class DutyStartupTests
         run.Frame(33);
         Assert.Equal(1, run.CombatAttempts);
         Assert.Equal(1, run.BackendRequests);
-        Assert.Equal(!ads, run.Startup.IsConfirmed);
+        Assert.False(run.Startup.IsConfirmed);
         run.Owned = true;
         Assert.Equal(DutyStartupResult.Confirmed, run.Frame(34));
         run.Startup.OnDutyStarted(run.Territory, run.Now);
@@ -85,12 +83,10 @@ public sealed class DutyStartupTests
         Assert.Equal(1, run.BackendRequests);
     }
 
-    [Theory]
-    [InlineData(true)]
-    [InlineData(false)]
-    public void InvalidJobOrCombatFailureRetriesWithoutRestartingConfirmedBackend(bool ads)
+    [Fact]
+    public void InvalidJobOrCombatFailureRetriesWithoutRestartingConfirmedBackend()
     {
-        var run = new Run(ads) { Owned = ads, CombatSucceeds = false };
+        var run = new Run() { Owned = true, CombatSucceeds = false };
         run.Frame(0);
         run.Frame(2);
         Assert.Contains("job unavailable", run.Startup.StatusText);
@@ -104,7 +100,7 @@ public sealed class DutyStartupTests
         Assert.Equal(DutyStartupResult.Confirmed, run.Frame(7));
         run.Frame(20);
         Assert.Equal(2, run.CombatAttempts);
-        Assert.Equal(ads ? 0 : 1, run.BackendRequests);
+        Assert.Equal(0, run.BackendRequests);
     }
 
     [Fact]
@@ -123,12 +119,10 @@ public sealed class DutyStartupTests
         Assert.Equal(DutyStartupResult.Confirmed, run.Frame(8));
     }
 
-    [Theory]
-    [InlineData(true)]
-    [InlineData(false)]
-    public void RejectionUsesFiveSecondBackoffAndRetainsSuccessfulCombat(bool ads)
+    [Fact]
+    public void RejectionUsesFiveSecondBackoffAndRetainsSuccessfulCombat()
     {
-        var run = new Run(ads) { AcceptStart = false };
+        var run = new Run() { AcceptStart = false };
         run.Frame(0);
         run.Frame(2);
         run.Frame(3);
@@ -202,12 +196,10 @@ public sealed class DutyStartupTests
         Assert.Equal(0, run.BackendRequests);
     }
 
-    [Theory]
-    [InlineData(true)]
-    [InlineData(false)]
-    public void PraetoriumMissingTimerAllowanceIsFifteenSeconds(bool ads)
+    [Fact]
+    public void PraetoriumMissingTimerAllowanceIsFifteenSeconds()
     {
-        var run = new Run(ads) { Timer = 0 };
+        var run = new Run() { Timer = 0 };
         run.Frame(0);
         run.Frame(2);
         run.Frame(14.999);
@@ -216,12 +208,10 @@ public sealed class DutyStartupTests
         Assert.Equal(1, run.BackendRequests);
     }
 
-    [Theory]
-    [InlineData(true)]
-    [InlineData(false)]
-    public void PraetoriumFullTimerAndReadinessBlockersCannotBeBypassedByTime(bool ads)
+    [Fact]
+    public void PraetoriumFullTimerAndReadinessBlockersCannotBeBypassedByTime()
     {
-        var run = new Run(ads) { Timer = 7200 };
+        var run = new Run() { Timer = 7200 };
         run.Frame(0);
         run.Frame(60);
         Assert.Equal(0, run.BackendRequests);
@@ -393,12 +383,10 @@ public sealed class DutyStartupTests
         Assert.Equal(DutyStartupResult.Confirmed, run.Frame(8));
     }
 
-    [Theory]
-    [InlineData(true)]
-    [InlineData(false)]
-    public void RepeatedDeathRaiseAndEntranceRespawnRestoreCombatWithoutBackendRestart(bool ads)
+    [Fact]
+    public void RepeatedDeathRaiseAndEntranceRespawnRestoreCombatWithoutBackendRestart()
     {
-        var run = new Run(ads);
+        var run = new Run();
         run.Frame(0);
         run.Frame(2);
         run.Owned = true;
@@ -424,12 +412,10 @@ public sealed class DutyStartupTests
         Assert.Equal(1, run.BackendRequests);
     }
 
-    [Theory]
-    [InlineData(true)]
-    [InlineData(false)]
-    public void MissingPlayerIsNotDeathAndFailedRestorationRetainsAcceptedBackend(bool ads)
+    [Fact]
+    public void MissingPlayerIsNotDeathAndFailedRestorationRetainsAcceptedBackend()
     {
-        var run = new Run(ads);
+        var run = new Run();
         run.Frame(0);
         run.Frame(2);
         run.Owned = true;
@@ -579,7 +565,7 @@ public sealed class DutyStartupTests
         internal DutyStartupService Startup;
         internal (uint TerritoryTypeId, uint ContentFinderConditionId) Identity => (Territory, Cfc);
 
-        internal Run(bool ads = true)
+        internal Run()
         {
             Now = epoch;
             var ipc = new AdsDutyIpcService(() => true,
@@ -601,8 +587,7 @@ public sealed class DutyStartupTests
                     BackendRequests++;
                     return StartEndpointAvailable ? AcceptStart : throw new InvalidOperationException("missing endpoint");
                 }, () => Now);
-            Startup = new DutyStartupService(ipc, () => ads,
-                () => { BackendRequests++; return AcceptStart; },
+            Startup = new DutyStartupService(ipc,
                 () =>
                 {
                     CombatAttempts++;

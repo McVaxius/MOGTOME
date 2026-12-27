@@ -72,7 +72,6 @@ public sealed class Plugin : IDalamudPlugin
     // IPC
     public YesAlreadyIPC YesAlreadyIPC { get; init; }
     public VNavIPC VNavIPC { get; init; }
-    public AutoDutyIPC AutoDutyIPC { get; init; }
     public BossModIPC BossModIPC { get; init; }
     public MogtomeDadIpcService DadIpcService { get; init; }
     internal XaDatabaseIPC XaDatabase { get; }
@@ -88,7 +87,6 @@ public sealed class Plugin : IDalamudPlugin
     public ConsumableInventoryService ConsumableInventoryService { get; private set; }
     public DialogHandlerService DialogHandlerService { get; private set; }
     public StuckDetectionService StuckDetectionService { get; private set; }
-    public AutoDutyPathService AutoDutyPathService { get; private set; }
     public ConflictPluginService ConflictPluginService { get; private set; }
     public RunHistoryService RunHistoryService { get; private set; }
     public DeathTrackingService DeathTrackingService { get; private set; }
@@ -171,20 +169,15 @@ public sealed class Plugin : IDalamudPlugin
         YesAlreadyIPC = new YesAlreadyIPC(Log, () => KeyboundShopOwnsAutomation);
         VNavIPC = new VNavIPC(Log, CommandManager);
         RotationService = new RotationService(Log, ConfigManager, BossModIPC, State);
-        AutoDutyIPC = new AutoDutyIPC(Log, CommandManager, RunHistoryService);
         DadIpcService = new MogtomeDadIpcService(PluginInterface, this);
         XaDatabase = new XaDatabaseIPC(PluginInterface);
 
         // Initialize Services (needs RotationService)
         DutyTrackerService = new DutyTrackerService(Log, Configuration, State, ConfigManager, RunHistoryService);
-        AutoDutyPathService = new AutoDutyPathService(Log, PluginInterface);
-        ConflictPluginService = new ConflictPluginService(Log, CommandManager);
+        ConflictPluginService = new ConflictPluginService(Log, CommandManager, BossModIPC);
         DutyAutomationService = new DutyAutomationService(
             Log,
             ConfigManager,
-            AutoDutyIPC,
-            AutoDutyPathService,
-            ConflictPluginService,
             CommandManager,
             RunHistoryService,
             BossModIPC);
@@ -325,7 +318,6 @@ public sealed class Plugin : IDalamudPlugin
 
         YesAlreadyIPC.Dispose();
         VNavIPC.Dispose();
-        AutoDutyIPC.Dispose();
         BossModIPC.Dispose();
         DadIpcService.Dispose();
         configDirectoryLock?.Dispose();
@@ -1019,9 +1011,9 @@ public sealed class Plugin : IDalamudPlugin
                     RotationService, BossHandlerService,
                     StuckDetectionService, DialogHandlerService,
                     DutyAutomationService,
-                    AutoDutyPathService, ConflictPluginService, RunHistoryService,
+                    ConflictPluginService, RunHistoryService,
                     DeathTrackingService,
-                    AutoDutyIPC, YesAlreadyIPC, VNavIPC,
+                    YesAlreadyIPC, VNavIPC,
                     Condition, ClientState, CommandManager, CancelQueuedEngineStart);
                 Engine.ReadCurrentTomestones = MoogleShop.ReadCurrentTomestoneTotal;
                 Engine.RecordStopReason(stopReasonBeforeInitialization);
@@ -1056,19 +1048,13 @@ public sealed class Plugin : IDalamudPlugin
             ConflictPluginService.TryTakePendingWarning(out var conflictPopupMessage))
         {
             var isTwistWarning = conflictPopupMessage.English.Contains("Twist of Fayte", StringComparison.OrdinalIgnoreCase);
-            var isAutoDutyWarning = conflictPopupMessage.English.Contains("AutoDuty", StringComparison.OrdinalIgnoreCase);
-            var canDisableAutoDuty = isAutoDutyWarning && ConflictPluginService.GetAutoDutyStatus().IsLoaded;
             ActionWarningWindow.ShowWarning(
-                isTwistWarning ? Ui.M("Warning_TwistOfFayteConflict") : isAutoDutyWarning
-                    ? Ui.M(canDisableAutoDuty ? "Warning_AutoDutyConflict" : "Warning_AutoDutyDisabled") : Ui.M("Warning_PluginConflict"),
-                isAutoDutyWarning ? Ui.M("Warning_AutoDutyMiniGuidance", conflictPopupMessage) : conflictPopupMessage,
-                isTwistWarning ? Ui.M("Warning_DisableTwistOfFayte") : canDisableAutoDuty ? Ui.M("Warning_DisableAutoDuty") : null,
+                isTwistWarning ? Ui.M("Warning_TwistOfFayteConflict") : Ui.M("Warning_PluginConflict"),
+                conflictPopupMessage,
+                isTwistWarning ? Ui.M("Warning_DisableTwistOfFayte") : null,
                 isTwistWarning
                     ? () => _ = ConflictPluginService.EnsureTwistOfFayteDisabledAsync("Warning window", showPopup: false)
-                    : canDisableAutoDuty
-                        ? () => _ = ConflictPluginService.EnsureAutoDutyDisabledAsync("Warning window", showPopup: false)
-                        : null,
-                primaryAvailable: isAutoDutyWarning ? () => ConflictPluginService.GetAutoDutyStatus().IsLoaded : null);
+                    : null);
         }
 
         TryConsumeQueuedEngineStart();
@@ -1137,9 +1123,10 @@ public sealed class Plugin : IDalamudPlugin
 
     private bool CheckAutomationDependenciesForStart(string source, bool notifyChat)
     {
-        var missingPlugins = GameHelpers.MissingAutomationDependencies(BossModIPC, requireDatabase: false, allowHostCleanup: true);
+        var missingPlugins = DutyAutomationService.MissingDutyDependencies(BossModIPC, allowHostCleanup: true);
         if (missingPlugins.Length == 0) return true;
-        var reason = Ui.M("Plugin_RequiredXaPlugins", missingPlugins);
+        var reason = missingPlugins == DutyAutomationService.AdsInternalName
+            ? Ui.M("Startup_ADSIsNotLoaded") : Ui.M("Plugin_RequiredXaPlugins", missingPlugins);
         Engine?.RecordStopReason(reason);
         Log.Warning("[Plugin] Start request from {Source} rejected: {Reason}", source, reason.English);
         if (notifyChat) ChatGui.Print(reason.RenderGame());
@@ -1447,9 +1434,6 @@ public sealed class Plugin : IDalamudPlugin
         {
             return "SomethingNeedDoing";
         }
-
-        if (text.Contains("AutoDuty", StringComparison.OrdinalIgnoreCase))
-            return "AutoDuty";
 
         if (text.Contains("Dalamud.Plugin.Internal", StringComparison.OrdinalIgnoreCase)
             || text.Contains("Dalamud.Plugin.PluginManager", StringComparison.OrdinalIgnoreCase)

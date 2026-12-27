@@ -14,11 +14,9 @@ internal enum DutyStartupResult
 }
 
 // Handoff branches and timing ported from FrenRider 0ad6baa AdsIntegrationService.
-// Mogtome supplies its two supported duties, selected combat provider and AutoDuty adapter.
+// Mogtome supplies its two supported duties and selected combat provider.
 internal sealed class DutyStartupService(
     AdsDutyIpcService adsDutyIpcService,
-    Func<bool> useAds,
-    Func<bool> startAutoDuty,
     Func<bool> enableCombat,
     Func<UiText> combatFailure,
     Func<string, bool> processCommand,
@@ -173,14 +171,11 @@ internal sealed class DutyStartupService(
             return Pending(Ui.M("Startup_WaitingForLiveDutyTerritoryCFCIdentity"));
         }
 
-        var ads = useAds();
-        var ownership = ads
-            ? adsDutyIpcService.Refresh(true, identity.TerritoryTypeId, identity.ContentFinderConditionId)
-            : AdsDutyOwnershipSnapshot.Empty;
+        var ownership = adsDutyIpcService.Refresh(true, identity.TerritoryTypeId, identity.ContentFinderConditionId);
 
         // Existing /ads outside or manual ownership is authoritative too. Once
         // confirmed, combat recovery must never restart the accepted backend.
-        if (ads && conditions.IsLoggedIn && ownership.IsOwned && ownership.StatusReadable)
+        if (conditions.IsLoggedIn && ownership.IsOwned && ownership.StatusReadable)
         {
             BackendConfirmed = true;
             DutySession.ObserveAdsControl();
@@ -191,7 +186,7 @@ internal sealed class DutyStartupService(
         if (IsConfirmed)
             return DutyStartupResult.Confirmed;
 
-        if (ads && !BackendConfirmed && !ownership.IsOwned)
+        if (!BackendConfirmed && !ownership.IsOwned)
         {
             if (!ownership.AdsLoaded)
             {
@@ -241,13 +236,10 @@ internal sealed class DutyStartupService(
             return Pending(Ui.M("Startup_ExperimentalOpenerActive"));
         }
 
-        if (ads || BackendConfirmed)
-        {
-            if (!TryActivateCombat(now))
-                return DutyStartupResult.Pending;
-            if (BackendConfirmed)
-                return DutyStartupResult.Confirmed;
-        }
+        if (!TryActivateCombat(now))
+            return DutyStartupResult.Pending;
+        if (BackendConfirmed)
+            return DutyStartupResult.Confirmed;
 
         if (ownership.IsOwned)
             return Pending(Ui.M("Startup_WaitingForReadableADSOwnershipConfirmation"));
@@ -264,18 +256,6 @@ internal sealed class DutyStartupService(
         handoffRequestedAtUtc = DateTime.MinValue;
         try
         {
-            if (!ads)
-            {
-                var accepted = startAutoDuty();
-                if (!IsCurrent(operation)) return DutyStartupResult.Cancelled;
-                if (!accepted)
-                    return BackoffFailedHandoff(now, Ui.M("Startup_AdStartWasNotHandled"));
-
-                // AutoDuty's existing command adapter has no ownership endpoint.
-                BackendConfirmed = true;
-                return TryActivateCombat(now) ? DutyStartupResult.Confirmed : DutyStartupResult.Pending;
-            }
-
             var request = adsDutyIpcService.RequestStartDutyFromInside();
             if (!IsCurrent(operation)) return DutyStartupResult.Cancelled;
             if (request.EndpointAvailable)

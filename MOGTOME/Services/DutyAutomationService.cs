@@ -29,7 +29,7 @@ public sealed record PraetoriumSelectionInfo(int SelectionIndex, IReadOnlyList<P
 
 public sealed class DutyAutomationService
 {
-    private const string AdsInternalName = "ADS";
+    internal const string AdsInternalName = "ADS";
     private const string AdsCommand = "/ads";
     private const string AdsStartOutsideCommand = "/ads outside";
     private const string AdsLeaveCommand = "/ads leave";
@@ -76,9 +76,6 @@ public sealed class DutyAutomationService
 
     private readonly IPluginLog log;
     private readonly ConfigManager configManager;
-    private readonly AutoDutyIPC autoDutyIPC;
-    private readonly AutoDutyPathService autoDutyPathService;
-    private readonly ConflictPluginService conflictPluginService;
     private readonly ICommandManager commandManager;
     private readonly RunHistoryService runHistoryService;
     private readonly BossModIPC bossModIPC;
@@ -129,37 +126,31 @@ public sealed class DutyAutomationService
     public DutyAutomationService(
         IPluginLog log,
         ConfigManager configManager,
-        AutoDutyIPC autoDutyIPC,
-        AutoDutyPathService autoDutyPathService,
-        ConflictPluginService conflictPluginService,
         ICommandManager commandManager,
         RunHistoryService runHistoryService,
         BossModIPC bossModIPC)
     {
         this.log = log;
         this.configManager = configManager;
-        this.autoDutyIPC = autoDutyIPC;
-        this.autoDutyPathService = autoDutyPathService;
-        this.conflictPluginService = conflictPluginService;
         this.commandManager = commandManager;
         this.runHistoryService = runHistoryService;
         this.bossModIPC = bossModIPC;
     }
 
-    public bool UseAdsExperimental
-        => Config.UseAdsExperimental;
-
     public string ActiveBackendDisplayName
-        => UseAdsExperimental ? "ADS" : "AutoDuty";
+        => AdsInternalName;
 
     public string StopCommandLabel
-        => UseAdsExperimental ? AdsStopCommand : "/ad stop";
+        => AdsStopCommand;
 
-    public bool IsAdsLoaded()
+    internal static string MissingDutyDependencies(BossModIPC combat, bool allowHostCleanup)
+    {
+        var missing = GameHelpers.MissingAutomationDependencies(combat, requireDatabase: false, allowHostCleanup);
+        return missing.Length > 0 || IsAdsLoaded() ? missing : AdsInternalName;
+    }
+
+    internal static bool IsAdsLoaded()
         => IsPluginLoaded(AdsInternalName);
-
-    public bool IsAutoDutyLoaded()
-        => IsPluginLoaded("AutoDuty");
 
     public string LastPreparationFailure => PreparationFailure.English;
     public UiText PreparationFailure { get; private set; } = string.Empty;
@@ -169,130 +160,49 @@ public sealed class DutyAutomationService
     {
         if (!isCurrent()) return false;
         PreparationFailure = string.Empty;
-        if (UseAdsExperimental)
+        log.Information("[MOGTOME][Automation] Preparing ADS backend");
+        if (!IsAdsLoaded())
         {
-            log.Information("[MOGTOME][Automation] Preparing ADS backend");
-            await conflictPluginService.EnsureAutoDutyDisabledAsync("MOGTOME ADS start", showPopup: true, isCurrent, canDispatch).ConfigureAwait(false);
-            if (!isCurrent()) return false;
+            var message = Ui.M("Startup_ADSIsNotLoaded");
+            PreparationFailure = message;
+            log.Warning($"[MOGTOME][Automation] {message}");
+            Plugin.ChatGui.Print(Ui.GameT("Chat_MOGTOME", message));
+            return false;
+        }
 
-            if (!IsAdsLoaded())
+        var sentStartupStop = false;
+        await GameHelpers.RunOnFrameworkThreadAsync(() =>
+        {
+            if (!canDispatch()) return;
+            SetAdsRuntimeRole(isLeader, startingInsideDuty);
+            CancelAdsRepairHandoff("ads startup reset");
+            InvalidateAdsQueueOperations("ads startup reset");
+            ResetAdsLeaveTracking();
+            adsLeaderOutsideOwned = false;
+            adsLeaderInsideOwned = false;
+
+            if (!startingInsideDuty)
             {
-                var message = Ui.M("DutyAutomationService_AIDutySolverADSExperimentalModeIs");
-                PreparationFailure = message;
-                log.Warning($"[MOGTOME][Automation] {message}");
-                Plugin.ChatGui.Print(Ui.GameT("Chat_MOGTOME", message));
-                return false;
+                sentStartupStop = true;
+                log.Information($"[MOGTOME][ADS] Startup reset: sending {AdsStopCommand} while outside duty before MOGTOME handoff");
+                commandManager.ProcessCommand(AdsStopCommand);
             }
-
-            var sentStartupStop = false;
-            await GameHelpers.RunOnFrameworkThreadAsync(() =>
+            else
             {
-                if (!canDispatch()) return;
-                SetAdsRuntimeRole(isLeader, startingInsideDuty);
-                CancelAdsRepairHandoff("ads startup reset");
-                InvalidateAdsQueueOperations("ads startup reset");
-                ResetAdsLeaveTracking();
-                adsLeaderOutsideOwned = false;
-                adsLeaderInsideOwned = false;
-
-                if (!startingInsideDuty)
-                {
-                    sentStartupStop = true;
-                    log.Information($"[MOGTOME][ADS] Startup reset: sending {AdsStopCommand} while outside duty before MOGTOME handoff");
-                    commandManager.ProcessCommand(AdsStopCommand);
-                }
-                else
-                {
-                    log.Information($"[MOGTOME][ADS] Startup reset skipped {AdsStopCommand} because MOGTOME started inside duty");
-                }
-            }).ConfigureAwait(false);
-
-            if (sentStartupStop)
-                await Task.Delay(AdsStartupStopSettleDelayMs).ConfigureAwait(false);
-
-            log.Information("[MOGTOME][Automation] ADS backend ready");
-            return isCurrent();
-        }
-
-        log.Information("[MOGTOME][Automation] Preparing AutoDuty backend");
-        var autoDutyReady = await autoDutyPathService.WaitForAutoDutyInitializationAsync(TimeSpan.FromSeconds(20), TimeSpan.FromMilliseconds(500), isCurrent).ConfigureAwait(false);
-        if (!isCurrent()) return false;
-        if (!autoDutyReady)
-        {
-            var startupFailure = Ui.M("Automation_AutoDutyNotReady", autoDutyPathService.LastReadinessStatus);
-            PreparationFailure = startupFailure;
-            log.Warning($"[MOGTOME][Automation] {startupFailure}");
-            Plugin.ChatGui.Print(Ui.GameT("Chat_MOGTOME", startupFailure));
-            return false;
-        }
-
-        var bundledPathsReady = await GameHelpers.RunOnFrameworkThreadAsync(() =>
-        {
-            if (!canDispatch()) return Task.FromResult(false);
-            return autoDutyPathService.EnsurePathExists();
-        }).Unwrap().ConfigureAwait(false);
-        if (!isCurrent()) return false;
-        if (!bundledPathsReady)
-        {
-            var pathFailure = Ui.M("DutyAutomationService_BundledPraetoriumPathsCouldNotBeInstalled");
-            PreparationFailure = pathFailure;
-            log.Warning($"[MOGTOME][Automation] {pathFailure}");
-            Plugin.ChatGui.Print(Ui.GameT("Chat_MOGTOME", pathFailure));
-            return false;
-        }
-
-        var pathSelectionReady = await GameHelpers.RunOnFrameworkThreadAsync(() =>
-        {
-            if (!canDispatch()) return false;
-            autoDutyIPC.StopDuty();
-            autoDutyIPC.ConfigureForMogtome(isLeader);
-
-            return startingInsideDuty || autoDutyPathService.ForcePathSelection(Config.PraetoriumPathFileName);
+                log.Information($"[MOGTOME][ADS] Startup reset skipped {AdsStopCommand} because MOGTOME started inside duty");
+            }
         }).ConfigureAwait(false);
 
-        if (!pathSelectionReady)
-        {
-            if (!isCurrent()) return false;
-            PreparationFailure = Ui.M("Automation_AutoDutyPreparationFailed", autoDutyPathService.ForceResult);
-            log.Warning($"[MOGTOME][Automation] AutoDuty preparation failed: {autoDutyPathService.LastForceResult}");
-            Plugin.ChatGui.Print(Ui.GameT("Chat_MOGTOMEAutoDutyPreparationFailed", autoDutyPathService.ForceResult));
-            return false;
-        }
+        if (sentStartupStop)
+            await Task.Delay(AdsStartupStopSettleDelayMs).ConfigureAwait(false);
 
-        log.Information("[MOGTOME][Automation] AutoDuty backend ready");
+        log.Information("[MOGTOME][Automation] ADS backend ready");
         return isCurrent();
-    }
-
-    public async Task EnsureAutoDutyDisabledForAdsAsync(string triggerSource)
-    {
-        if (!UseAdsExperimental)
-            return;
-
-        await conflictPluginService.EnsureAutoDutyDisabledAsync(triggerSource, showPopup: true).ConfigureAwait(false);
-    }
-
-    public void ApplyQueueConfiguration(bool testingModeUnsynced)
-    {
-        if (UseAdsExperimental)
-            return;
-
-        autoDutyIPC.SetConfig("Unsynced", "true");
-        autoDutyIPC.SetConfig("LevelSync", testingModeUnsynced ? "false" : "true");
     }
 
     public void QueueDuty(bool isPraetorium)
     {
         var dutyName = GetDutyName(isPraetorium);
-        if (!UseAdsExperimental)
-        {
-            log.Information($"[MOGTOME][AutoDuty] Queue-control path selected for {dutyName}; registering directly while AutoDuty remains the in-duty backend");
-            QueueDutyViaContentsFinder(
-                GetContentFinderConditionId(isPraetorium),
-                dutyName,
-                isPraetorium ? SelectedMogtomeDuty.Praetorium : SelectedMogtomeDuty.Decumana);
-            return;
-        }
-
         adsRuntimeRole = AdsRuntimeRole.QueueLeader;
         adsLeaderOutsideOwned = true;
         adsLeaderInsideOwned = false;
@@ -307,7 +217,7 @@ public sealed class DutyAutomationService
 
     internal void ConfirmAdsDutyInside(bool isLeader)
     {
-        if (!UseAdsExperimental || adsLeaderInsideOwned || adsFollowerState == AdsFollowerState.InsideObserved)
+        if (adsLeaderInsideOwned || adsFollowerState == AdsFollowerState.InsideObserved)
             return;
 
         CancelAdsRepairHandoff("duty entry");
@@ -325,11 +235,6 @@ public sealed class DutyAutomationService
     public void StopDuty()
     {
         CancelPendingOperations("backend stop");
-        if (!UseAdsExperimental)
-        {
-            autoDutyIPC.StopDuty();
-            return;
-        }
 
         CancelAdsRepairHandoff("ads stop");
         ResetAdsLeaveTracking();
@@ -337,6 +242,7 @@ public sealed class DutyAutomationService
         adsLeaderInsideOwned = false;
         if (adsRuntimeRole == AdsRuntimeRole.Follower)
             adsFollowerState = AdsFollowerState.Recovered;
+        if (!IsAdsLoaded()) return;
         log.Information($"[MOGTOME][ADS] Stopping via {AdsStopCommand}");
         commandManager.ProcessCommand(AdsStopCommand);
     }
@@ -344,8 +250,6 @@ public sealed class DutyAutomationService
     public void RequestDutyLeave(string reason, DateTime dutyCompletedUtc, int attemptNumber)
     {
         CancelPendingOperations("duty exit requested");
-        if (!UseAdsExperimental)
-            return;
 
         adsLeaveRequested = true;
         adsLeaveConfirmationObserved = false;
@@ -364,25 +268,11 @@ public sealed class DutyAutomationService
 
     public void RequestSelfRepair()
     {
-        if (!UseAdsExperimental)
-        {
-            log.Information("[MOGTOME][Repair] Requesting repair via AutoDuty");
-            commandManager.ProcessCommand("/ad repair");
-            return;
-        }
-
         BeginAdsRepairHandoff(AdsSelfRepairCommand, "self-repair");
     }
 
     public void RequestNpcRepair()
     {
-        if (!UseAdsExperimental)
-        {
-            log.Information("[MOGTOME][Repair] Attempting NPC repair via AutoDuty");
-            commandManager.ProcessCommand("/ad repair");
-            return;
-        }
-
         BeginAdsRepairHandoff(RepairService.GetAdsRepairCommand(Config.AdsRepairMode), "npc repair");
     }
 
@@ -478,7 +368,7 @@ public sealed class DutyAutomationService
         lock (adsRepairStateLock)
             acceptedTripMode = adsRepairTripMode;
         // A later saved-mode edit must not add inn travel to the accepted outside trip.
-        if (UseAdsExperimental && (acceptedTripMode ??
+        if ((acceptedTripMode ??
             RepairService.GetAdsRepairTripMode(RepairService.GetAdsRepairCommand(Config.AdsRepairMode)))?.StartsWith("npc-no-inn", StringComparison.Ordinal) == true)
             return;
         try
@@ -508,22 +398,17 @@ public sealed class DutyAutomationService
     public string GetQueueStatusLabel() => GetQueueStatusText().English;
 
     public UiText GetQueueStatusText()
-        => UseAdsExperimental
-            ? adsRuntimeRole switch
-            {
-                AdsRuntimeRole.QueueLeader => Ui.M("Automation_QueueLeader"),
-                AdsRuntimeRole.Follower => Ui.M("Automation_FollowerWaitingOnLeader"),
-                _ => Ui.M("Automation_ADS"),
-            }
-            : ActiveBackendDisplayName;
+        => adsRuntimeRole switch
+        {
+            AdsRuntimeRole.QueueLeader => Ui.M("Automation_QueueLeader"),
+            AdsRuntimeRole.Follower => Ui.M("Automation_FollowerWaitingOnLeader"),
+            _ => Ui.M("Automation_ADS"),
+        };
 
     public string GetAdsRuntimeStatusLabel() => GetAdsRuntimeStatusText().English;
 
     public UiText GetAdsRuntimeStatusText()
     {
-        if (!UseAdsExperimental)
-            return ActiveBackendDisplayName;
-
         if (IsAdsRepairHandoffActive)
             return IsAdsRepairWaitingForCompletion ? Ui.M("Automation_RepairWaiting") : Ui.M("Automation_RepairHandoff");
 
@@ -555,19 +440,9 @@ public sealed class DutyAutomationService
     public string GetSubsystemStatusLabel() => GetSubsystemStatusText().English;
 
     public UiText GetSubsystemStatusText()
-    {
-        if (UseAdsExperimental)
-            return IsAdsLoaded() ? Ui.M("Automation_ADSDutyBackendInnReturn") : Ui.M("Automation_ADSMissing");
+        => IsAdsLoaded() ? Ui.M("Automation_ADSDutyBackendInnReturn") : Ui.M("Automation_ADSMissing");
 
-        var pathName = autoDutyPathService.GetPraetoriumPathDisplayName(Config.PraetoriumPathFileName);
-        var adsStatus = IsAdsLoaded() ? Ui.M("Automation_ADSInnReady") : Ui.M("Automation_ADSMissing");
-        return Ui.M("Automation_Value", pathName, adsStatus);
-    }
-
-    public bool GetSubsystemHealthy()
-        => UseAdsExperimental
-            ? IsAdsLoaded()
-            : IsAutoDutyLoaded() && autoDutyPathService.PathExists(Config.PraetoriumPathFileName) && IsAdsLoaded();
+    public bool GetSubsystemHealthy() => IsAdsLoaded();
 
     public bool IsAdsRepairHandoffActive
     {
@@ -593,7 +468,7 @@ public sealed class DutyAutomationService
 
     public void EnsureFollowerOutsideArmed(string reason)
     {
-        if (!UseAdsExperimental || adsRuntimeRole != AdsRuntimeRole.Follower || Plugin.Condition[ConditionFlag.BoundByDuty])
+        if (adsRuntimeRole != AdsRuntimeRole.Follower || Plugin.Condition[ConditionFlag.BoundByDuty])
             return;
 
         if (adsFollowerState == AdsFollowerState.OutsideArmed &&
@@ -618,7 +493,7 @@ public sealed class DutyAutomationService
 
     public void UpdateFollowerWaitingForEntry()
     {
-        if (!UseAdsExperimental || adsRuntimeRole != AdsRuntimeRole.Follower || Plugin.Condition[ConditionFlag.BoundByDuty])
+        if (adsRuntimeRole != AdsRuntimeRole.Follower || Plugin.Condition[ConditionFlag.BoundByDuty])
             return;
 
         if (adsFollowerState == AdsFollowerState.OutsideArmed &&
@@ -630,7 +505,7 @@ public sealed class DutyAutomationService
 
     public void ObserveLeaveConfirmationEvidence(string evidence)
     {
-        if (!UseAdsExperimental || !adsLeaveRequested || adsLeaveConfirmationObserved)
+        if (!adsLeaveRequested || adsLeaveConfirmationObserved)
             return;
 
         adsLeaveConfirmationObserved = true;
@@ -642,9 +517,6 @@ public sealed class DutyAutomationService
 
     public void NotifyDutyLeft()
     {
-        if (!UseAdsExperimental)
-            return;
-
         if (adsLeaveRequested)
         {
             var elapsed = adsLastLeaveRequestUtc == DateTime.MinValue

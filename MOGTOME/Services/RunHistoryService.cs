@@ -28,7 +28,7 @@ public class RunHistoryService : IDisposable
     private Task? pendingSaveWorker;
     private bool isDisposing;
     
-    // Party snapshot storage - capture at /ad start, use at completion
+    // Party snapshot storage - capture at duty handoff, use at completion
     private List<string> storedPartySnapshot = new List<string>();
     private bool hasPartySnapshot = false;
     private DateTime snapshotTimestamp = DateTime.MinValue;
@@ -85,7 +85,7 @@ public class RunHistoryService : IDisposable
     }
 
     /// <summary>
-    /// Capture party snapshot when /ad start is executed (inside duty)
+    /// Capture party snapshot when ADS takes ownership (inside duty)
     /// This stores the party composition for later use when recording the run
     /// </summary>
     public void CapturePartySnapshot()
@@ -622,7 +622,7 @@ public class RunHistoryService : IDisposable
         
         if (hasPartySnapshot)
         {
-            // Use stored snapshot captured at /ad start
+            // Use stored snapshot captured at duty handoff
             partyMembers.AddRange(storedPartySnapshot);
             log.Information($"[MOGTOME][RunHistory] Using stored party snapshot: {partyMembers.Count} members captured at {snapshotTimestamp:HH:mm:ss}");
             log.Information($"[MOGTOME][RunHistory] Stored snapshot members: {string.Join(", ", partyMembers)}");

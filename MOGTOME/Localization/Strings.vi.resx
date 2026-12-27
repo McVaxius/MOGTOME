@@ -33,18 +33,6 @@
   <data name="Config_Advanced" xml:space="preserve">
     <value>Nâng cao</value>
   </data>
-  <data name="Config_BackendMode" xml:space="preserve">
-    <value>Chế độ backend</value>
-  </data>
-  <data name="Config_UseADSPrimaryBackend" xml:space="preserve">
-    <value>Dùng ADS (backend chính)</value>
-  </data>
-  <data name="Config_ADSHandlesDutyAutomationAndInnReturn" xml:space="preserve">
-    <value>ADS xử lý tự động hóa phụ bản và trở về nhà trọ. AutoDuty là backend thay thế.</value>
-  </data>
-  <data name="Config_AutoDutyIsTheAlternativeDutyBackendADS" xml:space="preserve">
-    <value>AutoDuty là backend phụ bản thay thế. Chỉ cần ADS khi chọn chế độ ADS hoặc yêu cầu /mog inn.</value>
-  </data>
   <data name="Config_RequiredPlugins" xml:space="preserve">
     <value>Plugin bắt buộc</value>
   </data>
@@ -105,9 +93,6 @@
   <data name="Config_MOGTOMERunsXaSkipcutscenesOnBeforeEvery" xml:space="preserve">
     <value>MOGTOME chạy /xa skipcutscenes on trước mỗi lần bắt đầu thủ công.</value>
   </data>
-  <data name="Config_OptionalEnablesMogInnDelegation" xml:space="preserve">
-    <value>Tùy chọn. Cho phép chuyển giao /mog inn.</value>
-  </data>
   <data name="Config_OptionalPlugins" xml:space="preserve">
     <value>Plugin tùy chọn</value>
   </data>
@@ -138,35 +123,11 @@
   <data name="Config_ConflictingPlugins" xml:space="preserve">
     <value>Plugin xung đột</value>
   </data>
-  <data name="Config_AutoDutyPath" xml:space="preserve">
-    <value>Đường đi AutoDuty</value>
-  </data>
-  <data name="Config_PraetoriumPathINSTALLED" xml:space="preserve">
-    <value>Đường đi Praetorium: ĐÃ CÀI ({0})</value>
-  </data>
-  <data name="Config_PraetoriumPathNOTFOUND" xml:space="preserve">
-    <value>Đường đi Praetorium: KHÔNG TÌM THẤY ({0})</value>
-  </data>
-  <data name="Config_InstallBundledPraetoriumPaths" xml:space="preserve">
-    <value>Cài đường đi Praetorium đi kèm</value>
-  </data>
-  <data name="Config_ThisCopiesTheBundledW2WPraetoriumPath" xml:space="preserve">
-    <value>Sao chép các tệp đường đi Praetorium W2W đi kèm từ thư mục dữ liệu MOGTOME vào thư mục đường đi AutoDuty.</value>
-  </data>
-  <data name="Config_ADSIsOptionalInAutoDutyModeMog" xml:space="preserve">
-    <value>ADS là tùy chọn trong chế độ AutoDuty; /mog inn cần ADS khi được yêu cầu rõ ràng.</value>
-  </data>
   <data name="Config_ADSModeNotes" xml:space="preserve">
     <value>Lưu ý chế độ ADS</value>
   </data>
-  <data name="Config_ADSModeDisablesAutoDutyImmediatelyAndAgain" xml:space="preserve">
-    <value>Chế độ ADS tắt AutoDuty ngay lập tức và lần nữa khi Bắt đầu. Vào hàng chờ dùng quyền điều khiển ADS cùng đăng ký trực tiếp qua Duty Finder.</value>
-  </data>
   <data name="Config_RepairInnLeaveSwitchToAdsNpcrepair" xml:space="preserve">
     <value>Sửa chữa/nhà trọ/rời phụ bản chuyển sang /ads npcrepair, /ads selfrepair, /ads enterinn và /ads leave.</value>
-  </data>
-  <data name="Config_TheCheckboxChangesTheDutyBackendADS" xml:space="preserve">
-    <value>Ô chọn thay đổi backend phụ bản. Chỉ cần ADS khi chọn chế độ ADS.</value>
   </data>
   <data name="Config_OK" xml:space="preserve">
     <value>[OK]</value>
@@ -226,21 +187,6 @@ Dalamud Settings &gt; Experimental &gt; Custom Plugin Repositories</value>
   <data name="Config_StepOf" xml:space="preserve">
     <value>Bước {0}/{1}: {2}</value>
   </data>
-  <data name="Config_ADSIsThePrimaryMOGTOMEBackendAutoDuty" xml:space="preserve">
-    <value>ADS là backend chính của MOGTOME. AutoDuty vẫn là lựa chọn thay thế. Lựa chọn này chỉ thay đổi backend đã lưu của MOGTOME.</value>
-  </data>
-  <data name="Config_ADSPrimaryBackend" xml:space="preserve">
-    <value>ADS (backend chính)</value>
-  </data>
-  <data name="Config_AutoDutyAlternativeBackend" xml:space="preserve">
-    <value>AutoDuty (backend thay thế)</value>
-  </data>
-  <data name="Config_ADSMustBeLoadedForThisSelection" xml:space="preserve">
-    <value>Phải tải ADS cho lựa chọn này.</value>
-  </data>
-  <data name="Config_AutoDutyAndTheSelectedPraetoriumPathMust" xml:space="preserve">
-    <value>Phải có AutoDuty và đường đi Praetorium đã chọn cho lựa chọn này.</value>
-  </data>
   <data name="Config_ChooseTheCombatProviderMOGTOMEShouldRequest" xml:space="preserve">
     <value>Chọn bộ xử lý chiến đấu mà MOGTOME yêu cầu cho backend đã chọn.</value>
   </data>
@@ -277,17 +223,8 @@ Dalamud Settings &gt; Experimental &gt; Custom Plugin Repositories</value>
   <data name="Config_Next" xml:space="preserve">
     <value>Tiếp</value>
   </data>
-  <data name="Config_ADSSelectedBackend" xml:space="preserve">
-    <value>ADS (backend đã chọn)</value>
-  </data>
-  <data name="Config_AutoDutyPlusSelectedPraetoriumPath" xml:space="preserve">
-    <value>AutoDuty cùng đường đi Praetorium đã chọn</value>
-  </data>
   <data name="Config_LoadADS" xml:space="preserve">
     <value>Tải ADS.</value>
-  </data>
-  <data name="Config_LoadAutoDutyAndInstallTheSelectedPraetorium" xml:space="preserve">
-    <value>Tải AutoDuty và cài đường đi Praetorium đã chọn.</value>
   </data>
   <data name="Config_LoadTheProviderSelectedInStepRSR" xml:space="preserve">
     <value>Tải bộ xử lý đã chọn ở bước 2; RSR cũng cần BMR hoặc VBM.</value>
@@ -301,17 +238,8 @@ Dalamud Settings &gt; Experimental &gt; Custom Plugin Repositories</value>
   <data name="Config_LoadYesAlreadyForDialogs" xml:space="preserve">
     <value>Tải YesAlready cho các hộp thoại.</value>
   </data>
-  <data name="Config_OperatorClickedOnlyCopiesMOGTOMESBundled" xml:space="preserve">
-    <value>Chỉ khi người dùng nhấp: sao chép tệp đi kèm MOGTOME vào thư mục đường đi AutoDuty.</value>
-  </data>
   <data name="Config_LifestreamAndTextAdvanceAreOptionalAndDo" xml:space="preserve">
     <value>Lifestream và TextAdvance là tùy chọn và không ảnh hưởng danh sách kiểm tra này.</value>
-  </data>
-  <data name="Config_ADSPrimary" xml:space="preserve">
-    <value>ADS (chính)</value>
-  </data>
-  <data name="Config_AutoDutyAlternative" xml:space="preserve">
-    <value>AutoDuty (thay thế)</value>
   </data>
   <data name="Config_Backend2" xml:space="preserve">
     <value>Backend: {0}</value>
@@ -410,19 +338,10 @@ Dalamud Settings &gt; Experimental &gt; Custom Plugin Repositories</value>
     <value>Độ trễ trở về lối vào (giây)</value>
   </data>
   <data name="Config_ReturnToEntranceDelayHelp" xml:space="preserve">
-    <value>Bắt đầu đếm khi phát hiện chết trong phụ bản đang hoạt động và tiếp tục khi hộp thoại trở về được thu nhỏ. Khi xác nhận cả đội bị hạ, bỏ qua độ trễ cho lần chết hiện tại, kể cả nếu thành viên khác hồi sinh trước. Sau độ trễ hoặc khi xác nhận cả đội bị hạ, hộp thoại Return hiển thị được chấp nhận ở lần cập nhật thường kế tiếp; hộp thoại thu nhỏ được mở lại và kiểm tra ở lần cập nhật sau. Mặc định: 60 giây; tối thiểu: 1. Áp dụng cho ADS và AutoDuty. Hồi sinh và di chuyển vào khu vực phong tỏa vẫn thực hiện ngay.</value>
+    <value>Bắt đầu đếm khi phát hiện chết trong phụ bản đang hoạt động và tiếp tục khi hộp thoại trở về được thu nhỏ. Khi xác nhận cả đội bị hạ, bỏ qua độ trễ cho lần chết hiện tại, kể cả nếu thành viên khác hồi sinh trước. Sau độ trễ hoặc khi xác nhận cả đội bị hạ, hộp thoại Return hiển thị được chấp nhận ở lần cập nhật thường kế tiếp; hộp thoại thu nhỏ được mở lại và kiểm tra ở lần cập nhật sau. Mặc định: 60 giây; tối thiểu: 1. Hồi sinh và di chuyển vào khu vực phong tỏa vẫn thực hiện ngay.</value>
   </data>
   <data name="Config_CurrentPraetoriumRunCountSetToFor" xml:space="preserve">
     <value>Số lượt Praetorium hiện tại. Đặt 0 cho lượt đầu tiên trong ngày.</value>
-  </data>
-  <data name="Config_PraetoriumAutoDutyPath" xml:space="preserve">
-    <value>Đường đi Praetorium AutoDuty</value>
-  </data>
-  <data name="Config_BundledWithMOGTOMEAndCopiedIntoAutoDuty" xml:space="preserve">
-    <value>Đi kèm MOGTOME và được sao chép vào thư mục đường đi AutoDuty khi bắt đầu/cài đặt. Mặc định: phecda.</value>
-  </data>
-  <data name="Config_ADSModeIgnoresAutoDutyPathSelection" xml:space="preserve">
-    <value>Chế độ ADS bỏ qua lựa chọn đường đi AutoDuty.</value>
   </data>
   <data name="Config_PraetoriumThreshold" xml:space="preserve">
     <value>Ngưỡng Praetorium</value>
@@ -532,9 +451,6 @@ Dalamud Settings &gt; Experimental &gt; Custom Plugin Repositories</value>
   <data name="Config_ADSRepairCommand" xml:space="preserve">
     <value>- Lệnh sửa chữa ADS: {0}</value>
   </data>
-  <data name="Config_AutoDutyModeRepairMETHODSelfNPCIs" xml:space="preserve">
-    <value>- Chế độ AutoDuty: PHƯƠNG THỨC sửa (tự/NPC) được đặt trong AutoDuty; trở về nhà trọ dùng /ads enterinn</value>
-  </data>
   <data name="Config_Status" xml:space="preserve">
     <value>Trạng thái:</value>
   </data>
@@ -567,9 +483,6 @@ Dalamud Settings &gt; Experimental &gt; Custom Plugin Repositories</value>
   </data>
   <data name="Config_ADSPraetoriumOnlyEveryParticipatingClientMust" xml:space="preserve">
     <value>Chỉ ADS/Praetorium. Mỗi client tham gia phải tự bật. MOGTOME quay lại ADS sau khi thành công hoặc gặp bất kỳ lỗi nào.</value>
-  </data>
-  <data name="Config_AvailableOnlyWhenADSIsTheSelected" xml:space="preserve">
-    <value>Chỉ có khi chọn ADS làm backend; tùy chọn đã lưu không hoạt động trong chế độ AutoDuty.</value>
   </data>
   <data name="Config_Debug" xml:space="preserve">
     <value>Debug</value>
@@ -651,19 +564,8 @@ Hữu ích khi chụp màn hình.</value>
   <data name="Main_MainWindowSettings" xml:space="preserve">
     <value>Cài đặt cửa sổ chính</value>
   </data>
-  <data name="Main_AIDutySolverADS" xml:space="preserve">
-    <value>AI Duty Solver (ADS)</value>
-  </data>
-  <data name="Main_DutyBackendSelectorEnablingADSImmediatelySends" xml:space="preserve">
-    <value>Bộ chọn backend phụ bản.
-Bật ADS sẽ gửi ngay /xldisableplugin AutoDuty.
-ADS là tùy chọn trong chế độ AutoDuty và chỉ dùng khi yêu cầu /mog inn.</value>
-  </data>
   <data name="Main_ADSDutyBackendActiveADSAlsoHandles" xml:space="preserve">
     <value>Backend phụ bản ADS đang hoạt động. ADS cũng xử lý vào nhà trọ.</value>
-  </data>
-  <data name="Main_AutoDutyDutyBackendActiveADSIsOptional" xml:space="preserve">
-    <value>Backend phụ bản AutoDuty đang hoạt động. ADS là tùy chọn cho /mog inn.</value>
   </data>
   <data name="Main_DutyInformation" xml:space="preserve">
     <value>Thông tin phụ bản</value>
@@ -694,72 +596,6 @@ ADS là tùy chọn trong chế độ AutoDuty và chỉ dùng khi yêu cầu /m
   </data>
   <data name="Main_DebugTools" xml:space="preserve">
     <value>Công cụ debug</value>
-  </data>
-  <data name="Main_FORCEPATHSELECTION" xml:space="preserve">
-    <value>ÉP CHỌN ĐƯỜNG ĐI</value>
-  </data>
-  <data name="Main_Result" xml:space="preserve">
-    <value>Kết quả: {0}</value>
-  </data>
-  <data name="Main_TESTPATHINDEX" xml:space="preserve">
-    <value>KIỂM TRA CHỈ MỤC ĐƯỜNG ĐI</value>
-  </data>
-  <data name="Main_LogADStructure" xml:space="preserve">
-    <value>Ghi cấu trúc AD</value>
-  </data>
-  <data name="Main_DumpAutoDutyPluginStructureToDalamudLog" xml:space="preserve">
-    <value>Ghi cấu trúc plugin AutoDuty vào log Dalamud để nghiên cứu.</value>
-  </data>
-  <data name="Main_LogConfig" xml:space="preserve">
-    <value>Ghi cấu hình</value>
-  </data>
-  <data name="Main_LogActions" xml:space="preserve">
-    <value>Ghi hành động</value>
-  </data>
-  <data name="Main_DumpAutoDutyActionsListCurrentlyEmptyBut" xml:space="preserve">
-    <value>Ghi danh sách hành động AutoDuty (hiện trống nhưng hiển thị cấu trúc).</value>
-  </data>
-  <data name="Main_LogManager" xml:space="preserve">
-    <value>Ghi bộ quản lý</value>
-  </data>
-  <data name="Main_DumpAutoDutyActionsManagerContainsActionsListWithCommand" xml:space="preserve">
-    <value>Ghi ActionsManager AutoDuty (chứa actionsList với định nghĩa lệnh).</value>
-  </data>
-  <data name="Main_ExplorePaths" xml:space="preserve">
-    <value>Khảo sát đường đi</value>
-  </data>
-  <data name="Main_ExploreDifferentLocationsForPathDataConfiguration" xml:space="preserve">
-    <value>Khảo sát các vị trí dữ liệu đường đi (Configuration, MainWindow, v.v.).</value>
-  </data>
-  <data name="Main_LogTuples" xml:space="preserve">
-    <value>Ghi tuple</value>
-  </data>
-  <data name="Main_IterateThroughActionsListAndLogEachTuple" xml:space="preserve">
-    <value>Duyệt actionsList và ghi nội dung từng tuple (định nghĩa lệnh).</value>
-  </data>
-  <data name="Main_PathSelections" xml:space="preserve">
-    <value>Lựa chọn đường đi</value>
-  </data>
-  <data name="Main_ExplorePathSelectionsByPathDictionaryTerritoryPathMappings" xml:space="preserve">
-    <value>Khảo sát từ điển PathSelectionsByPath (ánh xạ lãnh thổ → đường đi).</value>
-  </data>
-  <data name="Main_CheckCurrent" xml:space="preserve">
-    <value>Kiểm tra hiện tại</value>
-  </data>
-  <data name="Main_CheckWhatPathAutoDutyCurrentlyHasSelected" xml:space="preserve">
-    <value>Kiểm tra đường đi AutoDuty hiện đang chọn.</value>
-  </data>
-  <data name="Main_FindMethods" xml:space="preserve">
-    <value>Tìm phương thức</value>
-  </data>
-  <data name="Main_FindSaveApplyLoadMethodsInAutoDuty" xml:space="preserve">
-    <value>Tìm phương thức Save/Apply/Load trong AutoDuty.</value>
-  </data>
-  <data name="Main_ConfigFields" xml:space="preserve">
-    <value>Trường cấu hình</value>
-  </data>
-  <data name="Main_FindActualConfigFieldNamesForPath" xml:space="preserve">
-    <value>Tìm tên trường cấu hình thực tế cho lựa chọn đường đi.</value>
   </data>
   <data name="Main_CheckRepair" xml:space="preserve">
     <value>Kiểm tra sửa chữa</value>
@@ -796,9 +632,6 @@ ADS là tùy chọn trong chế độ AutoDuty và chỉ dùng khi yêu cầu /m
   </data>
   <data name="Main_QuestIDs" xml:space="preserve">
     <value>ID nhiệm vụ: {0}</value>
-  </data>
-  <data name="Main_ADSModeActiveAutoDutyReflectionPathDebug" xml:space="preserve">
-    <value>Chế độ ADS đang hoạt động. Công cụ debug phản chiếu/đường đi AutoDuty được ẩn.</value>
   </data>
   <data name="Main_LeaderRuntime" xml:space="preserve">
     <value>Trưởng đội (khi chạy): {0}</value>
@@ -1094,9 +927,6 @@ ADS là tùy chọn trong chế độ AutoDuty và chỉ dùng khi yêu cầu /m
   <data name="WarningText_DoNotRunDalamudFromTheSame" xml:space="preserve">
     <value>(2) Không chạy Dalamud nhiều lần từ cùng thư mục. Chạy nhiều client dễ gây lỗi.</value>
   </data>
-  <data name="WarningText_AUTODUTYRSRNavmeshSometimesWILLHaveRace" xml:space="preserve">
-    <value>AUTODUTY/RSR/navmesh đôi khi gặp race/deadlock và thoát về desktop có hoặc không có lỗi.</value>
-  </data>
   <data name="WarningText_YouWillNeedToUseMultiInstall" xml:space="preserve">
     <value>Bạn cần dùng nhiều thư mục cài đặt để giải quyết việc này.</value>
   </data>
@@ -1114,18 +944,6 @@ ADS là tùy chọn trong chế độ AutoDuty và chỉ dùng khi yêu cầu /m
   </data>
   <data name="WarningText_NowForSomeTipsAndTricksFor" xml:space="preserve">
     <value>Giờ là vài mẹo cho MOGTOME.</value>
-  </data>
-  <data name="WarningText_IfYouAreSelfRepairingSetRepair" xml:space="preserve">
-    <value>1. Nếu tự sửa, đặt tỷ lệ sửa cao trong plugin backend đã chọn.</value>
-  </data>
-  <data name="WarningText_AutoDutyRepairIsStillWeirdSometimesADS" xml:space="preserve">
-    <value>Sửa chữa AutoDuty đôi khi vẫn bất thường. Chế độ ADS dùng lệnh sửa riêng và cần thử nghiệm.</value>
-  </data>
-  <data name="WarningText_MakeAnAutoDutyProfileJustForThis" xml:space="preserve">
-    <value>2. Tạo hồ sơ AutoDuty riêng cho mục đích này và chọn trước khi nhấn bắt đầu nếu chế độ ADS TẮT.</value>
-  </data>
-  <data name="WarningText_MOGTOMEChangesSomeSettingsSoThisKeeps" xml:space="preserve">
-    <value>MOGTOME thay đổi một số cài đặt nên cách này giữ an toàn cho hồ sơ lên cấp và các hồ sơ khác.</value>
   </data>
   <data name="WarningText_JoinTheAutoPartyDiscordHttpsDiscordGg" xml:space="preserve">
     <value>3. Tham gia Discord AutoParty -&gt; https://discord.gg/KyfyAzG6</value>
@@ -1169,9 +987,6 @@ ADS là tùy chọn trong chế độ AutoDuty và chỉ dùng khi yêu cầu /m
   <data name="Engine_PreparingADS" xml:space="preserve">
     <value>Đang chuẩn bị ADS...</value>
   </data>
-  <data name="Engine_PreparingAutoDuty" xml:space="preserve">
-    <value>Đang chuẩn bị AutoDuty...</value>
-  </data>
   <data name="Engine_ResumingInsideDuty" xml:space="preserve">
     <value>Đang tiếp tục trong phụ bản...</value>
   </data>
@@ -1211,9 +1026,6 @@ ADS là tùy chọn trong chế độ AutoDuty và chỉ dùng khi yêu cầu /m
   <data name="Engine_WaitingForLeader" xml:space="preserve">
     <value>Chờ trưởng đội - #{0} ({1})</value>
   </data>
-  <data name="Engine_WaitingForLeader2" xml:space="preserve">
-    <value>Chờ trưởng đội - #{0}</value>
-  </data>
   <data name="Engine_DelayedRequeueInProgress" xml:space="preserve">
     <value>Đang đăng ký lại có trì hoãn...</value>
   </data>
@@ -1235,23 +1047,14 @@ ADS là tùy chọn trong chế độ AutoDuty và chỉ dùng khi yêu cầu /m
   <data name="Engine_QueueingRegistered" xml:space="preserve">
     <value>Đang đăng ký hàng chờ: {0} (đã đăng ký, {1})</value>
   </data>
-  <data name="Engine_QueueingRegistered2" xml:space="preserve">
-    <value>Đang đăng ký hàng chờ: {0} (đã đăng ký)</value>
-  </data>
   <data name="Engine_QueueingContentsFinderRetryCooldownS" xml:space="preserve">
     <value>Đang đăng ký hàng chờ: {0} (hồi chiêu thử lại ContentsFinder {1:F0}s, {2})</value>
   </data>
   <data name="Engine_QueueingWaitingForQueueRegistrationS" xml:space="preserve">
     <value>Đang đăng ký hàng chờ: {0} (chờ đăng ký {1:F0}/{2:F0}s, {3})</value>
   </data>
-  <data name="Engine_QueueingWaitingForQueueRegistrationS2" xml:space="preserve">
-    <value>Đang đăng ký hàng chờ: {0} (chờ đăng ký {1:F0}/{2:F0}s)</value>
-  </data>
   <data name="Engine_QueueingWaiting" xml:space="preserve">
     <value>Đang đăng ký hàng chờ: {0} (đang chờ, {1})</value>
-  </data>
-  <data name="Engine_QueueingWaiting2" xml:space="preserve">
-    <value>Đang đăng ký hàng chờ: {0} (đang chờ...)</value>
   </data>
   <data name="Engine_LeaveBlocked" xml:space="preserve">
     <value>{0} - rời bị chặn ({1})</value>
@@ -1280,14 +1083,8 @@ ADS là tùy chọn trong chế độ AutoDuty và chỉ dùng khi yêu cầu /m
   <data name="Engine_ContentsFinderQueueCooldownS" xml:space="preserve">
     <value>Hồi chiêu hàng chờ ContentsFinder: {0} ({1:F0}s, {2})</value>
   </data>
-  <data name="Engine_ContentsFinderQueueCooldownS2" xml:space="preserve">
-    <value>Hồi chiêu hàng chờ ContentsFinder: {0} ({1:F0}s)</value>
-  </data>
   <data name="Engine_Value" xml:space="preserve">
     <value>{0}: {1} ({2} / {3})</value>
-  </data>
-  <data name="Engine_Value2" xml:space="preserve">
-    <value>{0}: {1}</value>
   </data>
   <data name="Engine_WaitingForPeopleVisible" xml:space="preserve">
     <value>chờ tổ đội có {1}–4 người (hiển thị {0})</value>
@@ -1318,9 +1115,6 @@ ADS là tùy chọn trong chế độ AutoDuty và chỉ dùng khi yêu cầu /m
   </data>
   <data name="Engine_LeaveRequestedViaADSAttemptWaitingFor" xml:space="preserve">
     <value>Đã yêu cầu rời qua ADS (lần #{0}) - chờ chuyển khu</value>
-  </data>
-  <data name="Engine_LeaveRequestedAttemptWaitingForZoneOut" xml:space="preserve">
-    <value>Đã yêu cầu rời (lần #{0}) - chờ chuyển khu</value>
   </data>
   <data name="Engine_PluginUnloadedOrReloaded" xml:space="preserve">
     <value>Plugin đã gỡ khỏi bộ nhớ hoặc tải lại.</value>
@@ -1379,9 +1173,6 @@ ADS là tùy chọn trong chế độ AutoDuty và chỉ dùng khi yêu cầu /m
   <data name="Startup_HandoffRetryBackoffUntil" xml:space="preserve">
     <value>lùi lần thử chuyển giao đến {0:HH:mm:ss}</value>
   </data>
-  <data name="Startup_AdStartWasNotHandled" xml:space="preserve">
-    <value>/ad start không được xử lý</value>
-  </data>
   <data name="Startup_ADSStartDutyFromInsideAccepted" xml:space="preserve">
     <value>ADS.StartDutyFromInside được chấp nhận</value>
   </data>
@@ -1408,9 +1199,6 @@ ADS là tùy chọn trong chế độ AutoDuty và chỉ dùng khi yêu cầu /m
   </data>
   <data name="Startup_RestartingReadinessDelayWithSRetryBackoff" xml:space="preserve">
     <value>{0}; bắt đầu lại độ trễ sẵn sàng với thời gian lùi thử lại 5s</value>
-  </data>
-  <data name="Automation_AutoDutyPreparationFailed" xml:space="preserve">
-    <value>Chuẩn bị AutoDuty thất bại: {0}</value>
   </data>
   <data name="Automation_QueueLeader" xml:space="preserve">
     <value>Trưởng đội hàng chờ</value>
@@ -1466,12 +1254,6 @@ ADS là tùy chọn trong chế độ AutoDuty và chỉ dùng khi yêu cầu /m
   <data name="Automation_ADSMissing" xml:space="preserve">
     <value>Thiếu ADS</value>
   </data>
-  <data name="Automation_ADSInnReady" xml:space="preserve">
-    <value>Nhà trọ ADS sẵn sàng</value>
-  </data>
-  <data name="Automation_Value" xml:space="preserve">
-    <value>{0} / {1}</value>
-  </data>
   <data name="Engine_ManualStop" xml:space="preserve">
     <value>Dừng thủ công.</value>
   </data>
@@ -1526,18 +1308,6 @@ ADS là tùy chọn trong chế độ AutoDuty và chỉ dùng khi yêu cầu /m
   <data name="Rotation_CouldNotEnableUsing" xml:space="preserve">
     <value>Không thể bật {0} bằng {1}.</value>
   </data>
-  <data name="Path_NotAttempted" xml:space="preserve">
-    <value>Chưa thử</value>
-  </data>
-  <data name="Path_FAILEDAutoDutyPluginNotFoundOrNot" xml:space="preserve">
-    <value>THẤT BẠI: Không tìm thấy hoặc chưa tải plugin AutoDuty</value>
-  </data>
-  <data name="Path_OKTerritoryPathSelectionSavedAndVerified" xml:space="preserve">
-    <value>OK: Territory={0}, Path={1} ({2}); lựa chọn đã lưu và xác minh</value>
-  </data>
-  <data name="Path_FAILED" xml:space="preserve">
-    <value>THẤT BẠI: {0}</value>
-  </data>
   <data name="Conflict_StartupWasStoppedBeforeBossModCleanup" xml:space="preserve">
     <value>Khởi động đã dừng trước khi dọn BossMod.</value>
   </data>
@@ -1577,12 +1347,6 @@ MOGTOME vẫn chạy. Nhấp cửa sổ cảnh báo một lần để đóng, ho
     <value>{0}
 
 Dùng nút trên cửa sổ cảnh báo để thử tắt lại, hoặc đóng cảnh báo và tiếp tục.</value>
-  </data>
-  <data name="Conflict_WasEnabledAndHasBeenAutoDisabled2" xml:space="preserve">
-    <value>{0} đã bật và được tự tắt cho chế độ ADS.</value>
-  </data>
-  <data name="Conflict_IsStillEnabledADSModeExpects" xml:space="preserve">
-    <value>{0} vẫn bật. Chế độ ADS cần {1}.</value>
   </data>
   <data name="Blocker_WaitingForMatchingDutyIdentity" xml:space="preserve">
     <value>chờ định danh phụ bản phù hợp</value>
@@ -1653,23 +1417,6 @@ Dùng nút trên cửa sổ cảnh báo để thử tắt lại, hoặc đóng c
   <data name="Config_SelectedID" xml:space="preserve">
     <value>  Đã chọn: {0} {1} (ID: {2})</value>
   </data>
-  <data name="Main_ForceAutoDutyToSelectModeLoopingDuty" xml:space="preserve">
-    <value>Ép AutoDuty chọn:
-Mode: Looping
-Duty Mode: Regular
-Duty: The Praetorium (1044)
-Path: {0}
-
-Ghi toàn bộ cấu trúc AutoDuty vào log Dalamud.</value>
-  </data>
-  <data name="Main_TestPathIndexDiscoveryMethodsComparesDictionaryPaths" xml:space="preserve">
-    <value>Kiểm tra cách tìm chỉ mục đường đi.
-So sánh DictionaryPaths với PathSelectionsByPath.
-Ghi kết quả vào log Dalamud.</value>
-  </data>
-  <data name="Main_DumpAutoDutyConfigurationStructureToDalamudLog" xml:space="preserve">
-    <value>Ghi cấu trúc Configuration AutoDuty vào log Dalamud.</value>
-  </data>
   <data name="Plugin_ScrollDownToTheDumpsterFireChannel" xml:space="preserve">
     <value>Cuộn xuống kênh &quot;The Dumpster Fire&quot; để báo vấn đề và góp ý riêng cho plugin.</value>
   </data>
@@ -1694,17 +1441,11 @@ Ghi kết quả vào log Dalamud.</value>
   <data name="Warning_TwistOfFayteConflict" xml:space="preserve">
     <value>Xung đột Twist of Fayte</value>
   </data>
-  <data name="Warning_AutoDutyConflict" xml:space="preserve">
-    <value>Xung đột AutoDuty</value>
-  </data>
   <data name="Warning_PluginConflict" xml:space="preserve">
     <value>Xung đột plugin</value>
   </data>
   <data name="Warning_DisableTwistOfFayte" xml:space="preserve">
     <value>Tắt TwistOfFayte</value>
-  </data>
-  <data name="Warning_DisableAutoDuty" xml:space="preserve">
-    <value>Tắt AutoDuty</value>
   </data>
   <data name="Chat_MOGTOMEStoppedAndClearedPendingStartAnd" xml:space="preserve">
     <value>[MOGTOME] Đã dừng và xóa trạng thái Bắt đầu đang chờ cùng dừng sau lượt tiếp.</value>
@@ -1763,20 +1504,8 @@ Ghi kết quả vào log Dalamud.</value>
   <data name="Chat_MOGTOMEWarningFailedToSendContinuingStartup" xml:space="preserve">
     <value>[MOGTOME] Cảnh báo: không gửi được {0}; tiếp tục khởi động.</value>
   </data>
-  <data name="DutyAutomationService_AIDutySolverADSExperimentalModeIs" xml:space="preserve">
-    <value>Đã bật chế độ thử nghiệm AI Duty Solver (ADS), nhưng ADS chưa tải.</value>
-  </data>
-  <data name="DutyAutomationService_AutoDutyIsStillInitializingOrFaultedRetry" xml:space="preserve">
-    <value>AutoDuty vẫn khởi tạo hoặc lỗi; thử lại MOGTOME sau khi đăng nhập ổn định</value>
-  </data>
-  <data name="DutyAutomationService_BundledPraetoriumPathsCouldNotBeInstalled" xml:space="preserve">
-    <value>Không thể cài đường đi Praetorium đi kèm vào AutoDuty.</value>
-  </data>
   <data name="DutyAutomationService_ADSDidNotHandleAdsEnterinnAfter" xml:space="preserve">
     <value>ADS không xử lý /ads enterinn sau sửa chữa. Đảm bảo ADS đã cài và tải.</value>
-  </data>
-  <data name="Chat_MOGTOMEAutoDutyPreparationFailed" xml:space="preserve">
-    <value>[MOGTOME] Chuẩn bị AutoDuty thất bại: {0}</value>
   </data>
   <data name="Chat_MOGTOMEPraetoriumCallbackTest" xml:space="preserve">
     <value>[MOGTOME] Kiểm tra callback Praetorium: {0}</value>
@@ -2354,10 +2083,6 @@ Ghi kết quả vào log Dalamud.</value>
   <data name="This log has reached Dalamud&apos;s 100 MiB limit. Logging may have stopped, so recent activity may be missing and this log may not help troubleshoot your current issue." xml:space="preserve"><value>Nhật ký này đã đạt giới hạn 100 MiB của Dalamud. Việc ghi có thể đã dừng; hoạt động gần đây có thể bị thiếu nên nhật ký có thể không giúp chẩn đoán vấn đề hiện tại.</value></data>
   <data name="Open Export Folder" xml:space="preserve"><value>Mở thư mục xuất</value></data>
   <data name="Main_TeamLeader" xml:space="preserve"><value>Trưởng nhóm</value></data>
-  <data name="Warning_AutoDutyDisabled" xml:space="preserve"><value>AutoDuty đã tắt</value></data>
-  <data name="Warning_AutoDutyMiniGuidance" xml:space="preserve"><value>{0}
-
-Dùng /ads mini để bật hoặc tắt AutoDuty thủ công.</value></data>
   <data name="Open XA Slave log tools" xml:space="preserve"><value>Mở công cụ nhật ký XA Slave</value></data>
   <data name="Opens XA Slave's Utility &gt; XA Mods panel, which contains Dalamud Log Cleaner." xml:space="preserve"><value>Mở bảng Utility &gt; XA Mods của XA Slave, chứa Dalamud Log Cleaner.</value></data>
   <data name="XA Slave log tools could not be opened." xml:space="preserve"><value>Không thể mở công cụ nhật ký XA Slave.</value></data>
@@ -2407,7 +2132,6 @@ Mở kho để cập nhật số lượng đã ghi.</value></data>
   <data name="Engine_TomestoneTotalUnavailable" xml:space="preserve"><value>Không đọc được tổng tomestone hiện tại. Đã dừng; hãy bắt đầu lại khi dữ liệu túi và đổi vật phẩm sẵn sàng.</value></data>
   <data name="Engine_TomestoneTargetReached" xml:space="preserve"><value>Đã đạt mục tiêu tomestone: {0}/{1} đang có ({2}).</value></data>
   <data name="Plugin_XaDatabaseFarmingWarning" xml:space="preserve"><value>XA Database chưa được tải. Có thể tiếp tục farm; số lượng đã ghi trong kho không khả dụng. Hãy tải trước khi mua.</value></data>
-  <data name="Automation_AutoDutyNotReady" xml:space="preserve"><value>AutoDuty chưa sẵn sàng: {0}</value></data>
   <data name="Auto" xml:space="preserve"><value>Tự động</value></data>
   <data name="Picker" xml:space="preserve"><value>Bộ chọn</value></data>
   <data name="Default" xml:space="preserve"><value>Mặc định</value></data>

@@ -1,3 +1,8 @@
+2026-12-27 - 4.5.0.1 - ADS duty runs and GMC detection
+
+- **Removed AutoDuty support.** Load AI Duty Solver (ADS) before starting a duty. MogTome now uses ADS even if your saved setup selected AutoDuty. You no longer need a Praetorium path file.
+- **Fixed God Mod Companion detection.** Setup and Start now recognize GMC's bundled combat backend, including on systems that use a decimal comma. MogTome also restores your original combat distance using GMC's number format.
+
 2026-12-26 - 4.5.0.0 - Compact status and warning dialogs
 
 - **Updated Status.** Run controls follow the live state. Duty and party details sit above tomestone balances, with Shop beside the balances and secondary actions under More.

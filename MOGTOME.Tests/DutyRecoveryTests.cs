@@ -967,12 +967,10 @@ public sealed class DutyRecoveryTests
     [InlineData(ClientLanguage.Japanese)]
     public void DutyLimitAndPenaltyStopOwnedRegistrationWithoutRetryOrCompletion(ClientLanguage client)
     {
-        foreach (var ads in new[] { false, true })
         foreach (var row in new uint[] { 4394, 7567 })
         {
             var evaluator = new LocalizationTests.SheetEvaluator(client);
             using var run = new Run(clientLanguage: client, evaluator: evaluator);
-            run.Config.UseAdsExperimental = ads;
             run.Config.QuitCommand = "/quit-test";
             run.State.IsPartyLeader = true;
             var message = evaluator.Text(row);
@@ -1337,19 +1335,16 @@ public sealed class DutyRecoveryTests
     }
 
     [Fact]
-    public void StopContinuesCleanupAfterBackendExceptionAndInvalidatesLeaveCallbacks()
+    public void StopContinuesCleanupAfterBackendException()
     {
         using var run = new Run();
         run.Enter(100);
         run.YesAlready.Pause();
         Assert.True(run.Rotation.EnableRotation());
         run.State.QueuePausedForRepair = true;
-        var staleActionRan = false;
-        Invoke(run.Engine, "QueueLeaveAction", "test stale callback", (Action)(() => staleActionRan = true));
         run.ThrowOnCommand = "/ads stop";
         run.Engine.Stop();
         run.Pump();
-        Assert.False(staleActionRan);
         Assert.False(run.YesAlready.IsPaused);
         Assert.False(run.State.QueuePausedForRepair);
         Assert.False(run.Engine.IsRunning);
@@ -2028,7 +2023,7 @@ public sealed class DutyRecoveryTests
             }
             return true;
         });
-        var conflicts = new ConflictPluginService(selected.Log, commands, name =>
+        var conflicts = new ConflictPluginService(selected.Log, commands, run.BossMod, name =>
         {
             if (name != "GodMod") return competing.LoadState;
             var observed = selected.LoadState;
@@ -2051,6 +2046,48 @@ public sealed class DutyRecoveryTests
         Assert.Equal(new[] { "/xldisableplugintemp BossModReborn", "/xldisableplugintemp GodMod", "/xlenableplugintemp GodMod" }, run.Commands);
         Assert.True(selected.Loaded);
         Assert.False(competing.Loaded);
+    }
+
+    [Theory]
+    [InlineData("fr-FR", false)]
+    [InlineData("fr-FR", true)]
+    [InlineData("en-US", false)]
+    [InlineData("en-US", true)]
+    public async Task BundledGmcUsesTheLiveBackendForReadinessStartupAndCleanup(string culture, bool alias)
+    {
+        var previous = CultureInfo.CurrentCulture;
+        try
+        {
+            CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo(culture);
+            var native = new NativeBossModProvider(CombatProvider.Bmr, "Original", plannerHost: true);
+            using var run = new Run(native) { GmcLoaded = true, BundledGmc = true, GmcAlias = alias };
+            Assert.True(run.BossMod.HasUsableAutomationHost());
+            var conflicts = new ConflictPluginService(native.Log, Fake<ICommandManager>(), run.BossMod);
+            var start = await conflicts.EnsureBossModReadyAsync(() => true);
+            Assert.True(start.Ready);
+            Assert.Equal("BMRVariantLoader", start.NativeHost);
+            Assert.True(run.BossMod.ResolveReadyHost(CombatProvider.Bmr, out var provider, start.NativeHost));
+            Assert.True(run.BossMod.BeginOwnedBossModSettings(provider, "account", "character", run.Config));
+            Assert.True(run.BossMod.ApplyOwnedPreferredDistance(native.SendCommand, 1.5));
+            Assert.True(run.BossMod.BeginOwnedBossModCleanup());
+            Assert.True(run.BossMod.ClearActivePreset());
+            Assert.Equal(7.5, native.Distance);
+            Assert.Contains("Configuration 7.5", native.Writes);
+            run.Config.AdditionalSettings["UseAdsExperimental"] = JsonSerializer.SerializeToElement(false);
+            Assert.True(run.Automation.GetSubsystemHealthy());
+            Assert.Empty(DutyAutomationService.MissingDutyDependencies(run.BossMod, allowHostCleanup: true));
+            run.AdsLoaded = false;
+            Assert.Equal("ADS", DutyAutomationService.MissingDutyDependencies(run.BossMod, allowHostCleanup: true));
+            Assert.Empty(GameHelpers.MissingAutomationDependencies(run.BossMod));
+            run.Engine.Start();
+            Assert.False(run.Engine.IsRunning);
+            Assert.Empty(run.Commands);
+            Assert.Equal("Startup_ADSIsNotLoaded", run.Engine.StopReason?.Key);
+            run.GmcSuiteReady = false;
+            Assert.False(run.BossMod.HasUsableAutomationHost());
+            Assert.False((await conflicts.EnsureBossModReadyAsync(() => true)).Ready);
+        }
+        finally { CultureInfo.CurrentCulture = previous; }
     }
 
     [Theory]
@@ -3162,7 +3199,7 @@ public sealed class DutyRecoveryTests
         Assert.True(run.Rotation.Initialize());
         Assert.True(run.Rotation.EnableRotation());
         run.Enter(45);
-        Set(run.Engine, "autoDutyStartedInDuty", true);
+        Set(run.Engine, "dutyStartupConfirmed", true);
         var startTime = run.State.DutyStartTime;
         native.Writes.Clear();
         run.Commands.Clear();
@@ -3171,7 +3208,7 @@ public sealed class DutyRecoveryTests
         run.Rotation.UpdateDutyRotationHealth(1044, true, false, false, "committed selection");
         Assert.Equal(new[] { "Next" }, native.Active);
         Assert.Empty(run.Commands);
-        Assert.True((bool)Get(run.Engine, "autoDutyStartedInDuty")!);
+        Assert.True((bool)Get(run.Engine, "dutyStartupConfirmed")!);
         Assert.Equal(EngineState.InDuty, run.Engine.CurrentState);
         Assert.Equal(startTime, run.State.DutyStartTime);
         var writes = native.Writes.ToArray();
@@ -3555,7 +3592,7 @@ public sealed class DutyRecoveryTests
 
     private sealed class Run : IDisposable
     {
-        internal readonly Configuration Config = new() { UseAdsExperimental = true, CombatProvider = CombatProvider.Wrath,
+        internal readonly Configuration Config = new() { CombatProvider = CombatProvider.Wrath,
             EnableDetailedTracking = true, BailoutTimeout = 100, LastDailyDecuReset = DateTime.UtcNow };
         internal readonly DutyState State = new();
         internal readonly List<string> Commands = [];
@@ -3571,7 +3608,9 @@ public sealed class DutyRecoveryTests
         internal ulong CurrentContentId;
         internal bool XaDatabaseLoaded = true;
         internal bool BoundByDuty56;
+        internal bool AdsLoaded = true;
         internal bool GmcLoaded;
+        internal bool BundledGmc, GmcAlias;
         internal bool GmcSuiteReady = true;
         internal NativeBossModProvider? ReplacementAutomationHost;
         internal uint Territory;
@@ -3629,7 +3668,7 @@ public sealed class DutyRecoveryTests
                 Fake<IExposedPlugin>((member, _) => member.Name switch
                 {
                     "get_InternalName" or "get_Name" => name,
-                    "get_IsLoaded" => name == "BMRVariantLoader" ? GmcLoaded : name != "XADatabase" || XaDatabaseLoaded,
+                    "get_IsLoaded" => name == "BMRVariantLoader" ? GmcLoaded : name == "ADS" ? AdsLoaded : name != "XADatabase" || XaDatabaseLoaded,
                     _ => Default(member.ReturnType),
                 })).ToArray();
             var pi = Fake<IDalamudPluginInterface>((method, args) =>
@@ -3649,10 +3688,28 @@ public sealed class DutyRecoveryTests
                 var currentHost = ReplacementAutomationHost ?? automationHost;
                 if (method.Name == "get_InstalledPlugins")
                 {
+                    if (BundledGmc)
+                    {
+                        if (!GmcAlias) return dependencies;
+                        return dependencies.Append(Fake<IExposedPlugin>((prop, _) => prop.Name switch
+                        {
+                            "get_InternalName" => "BossModReborn",
+                            "get_Name" => "Boss Mod Reborn (GMC)",
+                            "get_IsLoaded" => true,
+                            _ => Default(prop.ReturnType)
+                        })).ToArray();
+                    }
                     var hosts = automationHost.Interface.InstalledPlugins;
                     if (ReplacementAutomationHost is not null) hosts = hosts.Concat(ReplacementAutomationHost.Interface.InstalledPlugins);
                     return hosts.Concat(dependencies).ToArray();
                 }
+                if (method.Name == "GetIpcSubscriber" && Equals(args![0], "BMRVariantLoader.Suite.GetBundledBackend.v1"))
+                    return NativeBossModProvider.Proxy(method.ReturnType, (call, _) => call.Name switch
+                    {
+                        "get_HasFunction" => BundledGmc,
+                        "InvokeFunc" when GmcSuiteReady => currentHost.Instance,
+                        _ => null
+                    });
                 if (method.Name == "GetIpcSubscriber" && Equals(args![0], "BMRVariantLoader.Suite.IsReady.v1"))
                     return NativeBossModProvider.Proxy(method.ReturnType, (call, _) => call.Name == "InvokeFunc" && GmcSuiteReady);
                 if (method.Name == "GetIpcSubscriber" && args![0] is string nativeName && nativeName.StartsWith("BossMod", StringComparison.Ordinal))
@@ -3709,16 +3766,15 @@ public sealed class DutyRecoveryTests
             Manager = manager;
             var deaths = new DeathTrackingService(log, framework, objects, party, player, condition, client);
             History = new RunHistoryService(log, Config, State, player, manager, null!, deaths);
-            var autoDuty = new AutoDutyIPC(log, command, History);
             BossMod = new BossModIPC(pi, log, command);
-            Automation = new DutyAutomationService(log, manager, autoDuty, null!, new ConflictPluginService(log, command), command, History, BossMod);
+            Automation = new DutyAutomationService(log, manager, command, History, BossMod);
             Queue = new DutyQueueService(log, State, Automation, condition, manager);
             Rotation = new RotationService(log, manager, BossMod, State);
             YesAlready = new YesAlreadyIPC(log);
             var dialog = new DialogHandlerService(log, YesAlready, command, Fake<IGameGui>(), manager);
             var tracker = new DutyTrackerService(log, Config, State, manager, History);
             Engine = new MogtomeEngine(log, Config, State, tracker, Queue, null!, null!, null!, Rotation, null!, null!,
-                dialog, Automation, null!, null!, History, deaths, autoDuty, YesAlready, null!, condition, client, command, () => { });
+                dialog, Automation, new ConflictPluginService(log, command, BossMod), History, deaths, YesAlready, null!, condition, client, command, () => { });
         }
 
         internal void Enter(int seconds, uint territory = 1044)
@@ -3748,7 +3804,7 @@ public sealed class DutyRecoveryTests
                     interactionVbmPauseActive = interactionHeld(),
                 }), () => throw new InvalidOperationException("owned backend must not restart"), () => DateTime.UtcNow);
             Rotation.SetAdsDutyIpcService(ipc);
-            return (new DutyStartupService(ipc, () => true, () => throw new InvalidOperationException("unexpected AutoDuty start"),
+            return (new DutyStartupService(ipc,
                 () => Rotation.EnableRotationOncePerDuty("test duty startup"), () => Rotation.Failure,
                 _ => throw new InvalidOperationException("unexpected backend command"), () => 7190, _ => { }, _ => { },
                 Rotation.InvalidateCombatActivation, () => Rotation.IsVbmActivationDeferred), ipc);
@@ -4101,6 +4157,7 @@ public sealed class DutyRecoveryTests
         }
         internal readonly NativeWorld World = new();
         private readonly object wrapper;
+        internal object Instance => wrapper.GetType().GetField("instance")!.GetValue(wrapper)!;
         private readonly Type pluginType;
         private readonly object database;
         internal readonly NativeRotationManager Rotation;
@@ -4579,9 +4636,9 @@ public sealed class DutyRecoveryTests
                 if ((bool)values[1]!)
                 {
                     Writes.Add("Configuration " + arguments[2]);
-                    Distance = double.Parse(arguments[2], CultureInfo.CurrentCulture);
+                    Distance = double.Parse(arguments[2], plannerHost ? CultureInfo.InvariantCulture : CultureInfo.CurrentCulture);
                 }
-                return new List<string> { Distance.ToString("R", CultureInfo.CurrentCulture) };
+                return new List<string> { Distance.ToString("R", plannerHost ? CultureInfo.InvariantCulture : CultureInfo.CurrentCulture) };
             }
             Writes.Add(channel + (values?.FirstOrDefault() is string literalName ? " " + literalName : string.Empty));
             if (channel == "BossMod.AI.SetPreset")

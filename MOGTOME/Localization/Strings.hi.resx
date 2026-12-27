@@ -33,18 +33,6 @@
   <data name="Config_Advanced" xml:space="preserve">
     <value>उन्नत</value>
   </data>
-  <data name="Config_BackendMode" xml:space="preserve">
-    <value>बैकएंड मोड</value>
-  </data>
-  <data name="Config_UseADSPrimaryBackend" xml:space="preserve">
-    <value>ADS का उपयोग करें (मुख्य बैकएंड)</value>
-  </data>
-  <data name="Config_ADSHandlesDutyAutomationAndInnReturn" xml:space="preserve">
-    <value>ADS ड्यूटी ऑटोमेशन और इन लौटना संभालता है। AutoDuty एक वैकल्पिक बैकएंड है।</value>
-  </data>
-  <data name="Config_AutoDutyIsTheAlternativeDutyBackendADS" xml:space="preserve">
-    <value>AutoDuty वैकल्पिक ड्यूटी बैकएंड है। ADS केवल ADS मोड चुनने या /mog inn अनुरोध करने पर आवश्यक है।</value>
-  </data>
   <data name="Config_RequiredPlugins" xml:space="preserve">
     <value>आवश्यक प्लगइन</value>
   </data>
@@ -105,9 +93,6 @@
   <data name="Config_MOGTOMERunsXaSkipcutscenesOnBeforeEvery" xml:space="preserve">
     <value>MOGTOME हर मैन्युअल प्रारंभ से पहले /xa skipcutscenes on चलाता है।</value>
   </data>
-  <data name="Config_OptionalEnablesMogInnDelegation" xml:space="preserve">
-    <value>वैकल्पिक। /mog inn कार्य सौंपना सक्षम करता है।</value>
-  </data>
   <data name="Config_OptionalPlugins" xml:space="preserve">
     <value>वैकल्पिक प्लगइन</value>
   </data>
@@ -138,35 +123,11 @@
   <data name="Config_ConflictingPlugins" xml:space="preserve">
     <value>टकराव वाले प्लगइन</value>
   </data>
-  <data name="Config_AutoDutyPath" xml:space="preserve">
-    <value>AutoDuty पथ</value>
-  </data>
-  <data name="Config_PraetoriumPathINSTALLED" xml:space="preserve">
-    <value>Praetorium पथ: इंस्टॉल है ({0})</value>
-  </data>
-  <data name="Config_PraetoriumPathNOTFOUND" xml:space="preserve">
-    <value>Praetorium पथ: नहीं मिला ({0})</value>
-  </data>
-  <data name="Config_InstallBundledPraetoriumPaths" xml:space="preserve">
-    <value>पैकेज किए गए Praetorium पथ इंस्टॉल करें</value>
-  </data>
-  <data name="Config_ThisCopiesTheBundledW2WPraetoriumPath" xml:space="preserve">
-    <value>यह MOGTOME के data फ़ोल्डर से पैकेज की गई W2W Praetorium पथ फ़ाइलें AutoDuty के paths फ़ोल्डर में कॉपी करता है।</value>
-  </data>
-  <data name="Config_ADSIsOptionalInAutoDutyModeMog" xml:space="preserve">
-    <value>AutoDuty मोड में ADS वैकल्पिक है; स्पष्ट रूप से माँगे जाने पर /mog inn को ADS चाहिए।</value>
-  </data>
   <data name="Config_ADSModeNotes" xml:space="preserve">
     <value>ADS मोड संबंधी जानकारी</value>
   </data>
-  <data name="Config_ADSModeDisablesAutoDutyImmediatelyAndAgain" xml:space="preserve">
-    <value>ADS मोड AutoDuty को तुरंत और Start पर फिर बंद करता है। कतार ADS नियंत्रण और सीधे ड्यूटी फ़ाइंडर पंजीकरण का उपयोग करती है।</value>
-  </data>
   <data name="Config_RepairInnLeaveSwitchToAdsNpcrepair" xml:space="preserve">
     <value>मरम्मत/इन/बाहर निकलना क्रमशः /ads npcrepair, /ads selfrepair, /ads enterinn और /ads leave का उपयोग करते हैं।</value>
-  </data>
-  <data name="Config_TheCheckboxChangesTheDutyBackendADS" xml:space="preserve">
-    <value>यह चेकबॉक्स ड्यूटी बैकएंड बदलता है। ADS केवल ADS मोड चुने रहने पर आवश्यक है।</value>
   </data>
   <data name="Config_OK" xml:space="preserve">
     <value>[OK]</value>
@@ -226,21 +187,6 @@ Dalamud Settings &gt; Experimental &gt; Custom Plugin Repositories</value>
   <data name="Config_StepOf" xml:space="preserve">
     <value>चरण {0}/{1}: {2}</value>
   </data>
-  <data name="Config_ADSIsThePrimaryMOGTOMEBackendAutoDuty" xml:space="preserve">
-    <value>ADS मुख्य MOGTOME बैकएंड है। AutoDuty विकल्प बना रहता है। यह चयन केवल MOGTOME का सहेजा हुआ बैकएंड विकल्प बदलता है।</value>
-  </data>
-  <data name="Config_ADSPrimaryBackend" xml:space="preserve">
-    <value>ADS (मुख्य बैकएंड)</value>
-  </data>
-  <data name="Config_AutoDutyAlternativeBackend" xml:space="preserve">
-    <value>AutoDuty (वैकल्पिक बैकएंड)</value>
-  </data>
-  <data name="Config_ADSMustBeLoadedForThisSelection" xml:space="preserve">
-    <value>इस चयन के लिए ADS लोड होना चाहिए।</value>
-  </data>
-  <data name="Config_AutoDutyAndTheSelectedPraetoriumPathMust" xml:space="preserve">
-    <value>इस चयन के लिए AutoDuty और चुना गया Praetorium पथ उपलब्ध होने चाहिए।</value>
-  </data>
   <data name="Config_ChooseTheCombatProviderMOGTOMEShouldRequest" xml:space="preserve">
     <value>चुने हुए बैकएंड के लिए MOGTOME द्वारा माँगा जाने वाला कॉम्बैट प्रदाता चुनें।</value>
   </data>
@@ -277,17 +223,8 @@ Dalamud Settings &gt; Experimental &gt; Custom Plugin Repositories</value>
   <data name="Config_Next" xml:space="preserve">
     <value>अगला</value>
   </data>
-  <data name="Config_ADSSelectedBackend" xml:space="preserve">
-    <value>ADS (चुना हुआ बैकएंड)</value>
-  </data>
-  <data name="Config_AutoDutyPlusSelectedPraetoriumPath" xml:space="preserve">
-    <value>AutoDuty और चुना हुआ Praetorium पथ</value>
-  </data>
   <data name="Config_LoadADS" xml:space="preserve">
     <value>ADS लोड करें।</value>
-  </data>
-  <data name="Config_LoadAutoDutyAndInstallTheSelectedPraetorium" xml:space="preserve">
-    <value>AutoDuty लोड करें और चुना हुआ Praetorium पथ इंस्टॉल करें।</value>
   </data>
   <data name="Config_LoadTheProviderSelectedInStepRSR" xml:space="preserve">
     <value>चरण 2 में चुना प्रदाता लोड करें; RSR को BMR या VBM भी चाहिए।</value>
@@ -301,17 +238,8 @@ Dalamud Settings &gt; Experimental &gt; Custom Plugin Repositories</value>
   <data name="Config_LoadYesAlreadyForDialogs" xml:space="preserve">
     <value>संवादों के लिए YesAlready लोड करें।</value>
   </data>
-  <data name="Config_OperatorClickedOnlyCopiesMOGTOMESBundled" xml:space="preserve">
-    <value>केवल ऑपरेटर के क्लिक पर: MOGTOME की पैकेज की गई फ़ाइलें AutoDuty के paths फ़ोल्डर में कॉपी करता है।</value>
-  </data>
   <data name="Config_LifestreamAndTextAdvanceAreOptionalAndDo" xml:space="preserve">
     <value>Lifestream और TextAdvance वैकल्पिक हैं और इस सूची को प्रभावित नहीं करते।</value>
-  </data>
-  <data name="Config_ADSPrimary" xml:space="preserve">
-    <value>ADS (मुख्य)</value>
-  </data>
-  <data name="Config_AutoDutyAlternative" xml:space="preserve">
-    <value>AutoDuty (वैकल्पिक)</value>
   </data>
   <data name="Config_Backend2" xml:space="preserve">
     <value>बैकएंड: {0}</value>
@@ -410,19 +338,10 @@ Dalamud Settings &gt; Experimental &gt; Custom Plugin Repositories</value>
     <value>प्रवेश पर लौटने की देरी (सेकंड)</value>
   </data>
   <data name="Config_ReturnToEntranceDelayHelp" xml:space="preserve">
-    <value>सक्रिय ड्यूटी में मृत्यु मिलने पर देरी शुरू होती है और वापसी संकेत छोटा किए रहने पर भी चलती है। पूरी पार्टी के वाइप की पुष्टि वर्तमान मृत्यु की देरी छोड़ देती है, भले ही कोई दूसरा सदस्य पहले जीवित हो जाए। देरी या पुष्टि किए गए वाइप के बाद दिखाई देने वाले Return संकेत अगले सामान्य अपडेट पर स्वीकार होते हैं; छोटे किए गए संकेत फिर खुलते हैं और उसके बाद के अपडेट पर जाँचे जाते हैं। डिफ़ॉल्ट: 60 सेकंड; न्यूनतम: 1। ADS और AutoDuty पर लागू होता है। पुनर्जीवन और बंद क्षेत्र में जाना तुरंत होता है।</value>
+    <value>सक्रिय ड्यूटी में मृत्यु मिलने पर देरी शुरू होती है और वापसी संकेत छोटा किए रहने पर भी चलती है। पूरी पार्टी के वाइप की पुष्टि वर्तमान मृत्यु की देरी छोड़ देती है, भले ही कोई दूसरा सदस्य पहले जीवित हो जाए। देरी या पुष्टि किए गए वाइप के बाद दिखाई देने वाले Return संकेत अगले सामान्य अपडेट पर स्वीकार होते हैं; छोटे किए गए संकेत फिर खुलते हैं और उसके बाद के अपडेट पर जाँचे जाते हैं। डिफ़ॉल्ट: 60 सेकंड; न्यूनतम: 1। पुनर्जीवन और बंद क्षेत्र में जाना तुरंत होता है।</value>
   </data>
   <data name="Config_CurrentPraetoriumRunCountSetToFor" xml:space="preserve">
     <value>वर्तमान Praetorium रन की संख्या। दिन के पहले रन के लिए 0 करें।</value>
-  </data>
-  <data name="Config_PraetoriumAutoDutyPath" xml:space="preserve">
-    <value>Praetorium AutoDuty पथ</value>
-  </data>
-  <data name="Config_BundledWithMOGTOMEAndCopiedIntoAutoDuty" xml:space="preserve">
-    <value>MOGTOME के साथ आता है और शुरू/इंस्टॉल होने पर AutoDuty के paths फ़ोल्डर में कॉपी होता है। डिफ़ॉल्ट: phecda।</value>
-  </data>
-  <data name="Config_ADSModeIgnoresAutoDutyPathSelection" xml:space="preserve">
-    <value>ADS मोड AutoDuty पथ चयन का उपयोग नहीं करता।</value>
   </data>
   <data name="Config_PraetoriumThreshold" xml:space="preserve">
     <value>Praetorium सीमा</value>
@@ -532,9 +451,6 @@ Dalamud Settings &gt; Experimental &gt; Custom Plugin Repositories</value>
   <data name="Config_ADSRepairCommand" xml:space="preserve">
     <value>- ADS मरम्मत कमांड: {0}</value>
   </data>
-  <data name="Config_AutoDutyModeRepairMETHODSelfNPCIs" xml:space="preserve">
-    <value>- AutoDuty मोड: मरम्मत का तरीका (स्वयं/NPC) AutoDuty सेटिंग में तय है; इन लौटना /ads enterinn उपयोग करता है</value>
-  </data>
   <data name="Config_Status" xml:space="preserve">
     <value>स्थिति:</value>
   </data>
@@ -567,9 +483,6 @@ Dalamud Settings &gt; Experimental &gt; Custom Plugin Repositories</value>
   </data>
   <data name="Config_ADSPraetoriumOnlyEveryParticipatingClientMust" xml:space="preserve">
     <value>केवल ADS/Praetorium। भाग लेने वाले हर क्लाइंट को इसे स्थानीय रूप से चुनना होगा। सफलता या किसी भी विफलता के बाद MOGTOME फिर ADS पर लौटता है।</value>
-  </data>
-  <data name="Config_AvailableOnlyWhenADSIsTheSelected" xml:space="preserve">
-    <value>केवल ADS बैकएंड चुने होने पर उपलब्ध; AutoDuty मोड में सहेजा विकल्प निष्क्रिय रहता है।</value>
   </data>
   <data name="Config_Debug" xml:space="preserve">
     <value>डिबग</value>
@@ -651,19 +564,8 @@ Dalamud Settings &gt; Experimental &gt; Custom Plugin Repositories</value>
   <data name="Main_MainWindowSettings" xml:space="preserve">
     <value>मुख्य विंडो सेटिंग</value>
   </data>
-  <data name="Main_AIDutySolverADS" xml:space="preserve">
-    <value>AI Duty Solver (ADS)</value>
-  </data>
-  <data name="Main_DutyBackendSelectorEnablingADSImmediatelySends" xml:space="preserve">
-    <value>ड्यूटी बैकएंड चयन।
-ADS सक्षम करने पर तुरंत /xldisableplugin AutoDuty चलता है।
-AutoDuty मोड में ADS वैकल्पिक है और केवल /mog inn माँगने पर उपयोग होता है।</value>
-  </data>
   <data name="Main_ADSDutyBackendActiveADSAlsoHandles" xml:space="preserve">
     <value>ADS ड्यूटी बैकएंड सक्रिय है। ADS इन प्रवेश भी संभालता है।</value>
-  </data>
-  <data name="Main_AutoDutyDutyBackendActiveADSIsOptional" xml:space="preserve">
-    <value>AutoDuty ड्यूटी बैकएंड सक्रिय है। /mog inn के लिए ADS वैकल्पिक है।</value>
   </data>
   <data name="Main_DutyInformation" xml:space="preserve">
     <value>ड्यूटी जानकारी</value>
@@ -694,72 +596,6 @@ AutoDuty मोड में ADS वैकल्पिक है और के�
   </data>
   <data name="Main_DebugTools" xml:space="preserve">
     <value>डिबग उपकरण</value>
-  </data>
-  <data name="Main_FORCEPATHSELECTION" xml:space="preserve">
-    <value>पथ चयन बाध्य करें</value>
-  </data>
-  <data name="Main_Result" xml:space="preserve">
-    <value>परिणाम: {0}</value>
-  </data>
-  <data name="Main_TESTPATHINDEX" xml:space="preserve">
-    <value>पथ इंडेक्स जाँचें</value>
-  </data>
-  <data name="Main_LogADStructure" xml:space="preserve">
-    <value>AD संरचना लॉग करें</value>
-  </data>
-  <data name="Main_DumpAutoDutyPluginStructureToDalamudLog" xml:space="preserve">
-    <value>अनुसंधान के लिए AutoDuty प्लगइन संरचना Dalamud लॉग में लिखें।</value>
-  </data>
-  <data name="Main_LogConfig" xml:space="preserve">
-    <value>कॉन्फ़िगरेशन लॉग करें</value>
-  </data>
-  <data name="Main_LogActions" xml:space="preserve">
-    <value>क्रियाएँ लॉग करें</value>
-  </data>
-  <data name="Main_DumpAutoDutyActionsListCurrentlyEmptyBut" xml:space="preserve">
-    <value>AutoDuty Actions सूची लिखें (अभी खाली है, लेकिन संरचना दिखाती है)।</value>
-  </data>
-  <data name="Main_LogManager" xml:space="preserve">
-    <value>मैनेजर लॉग करें</value>
-  </data>
-  <data name="Main_DumpAutoDutyActionsManagerContainsActionsListWithCommand" xml:space="preserve">
-    <value>AutoDuty ActionsManager लिखें (कमांड परिभाषाओं वाली actionsList शामिल है)।</value>
-  </data>
-  <data name="Main_ExplorePaths" xml:space="preserve">
-    <value>पथों की जाँच करें</value>
-  </data>
-  <data name="Main_ExploreDifferentLocationsForPathDataConfiguration" xml:space="preserve">
-    <value>पथ डेटा की अलग जगहों की जाँच करें (Configuration, MainWindow आदि)।</value>
-  </data>
-  <data name="Main_LogTuples" xml:space="preserve">
-    <value>टपल लॉग करें</value>
-  </data>
-  <data name="Main_IterateThroughActionsListAndLogEachTuple" xml:space="preserve">
-    <value>actionsList की हर टपल की सामग्री (कमांड परिभाषाएँ) लॉग करें।</value>
-  </data>
-  <data name="Main_PathSelections" xml:space="preserve">
-    <value>पथ चयन</value>
-  </data>
-  <data name="Main_ExplorePathSelectionsByPathDictionaryTerritoryPathMappings" xml:space="preserve">
-    <value>PathSelectionsByPath डिक्शनरी की जाँच करें (क्षेत्र → पथ मैपिंग)।</value>
-  </data>
-  <data name="Main_CheckCurrent" xml:space="preserve">
-    <value>वर्तमान जाँचें</value>
-  </data>
-  <data name="Main_CheckWhatPathAutoDutyCurrentlyHasSelected" xml:space="preserve">
-    <value>AutoDuty में अभी चुना पथ जाँचें।</value>
-  </data>
-  <data name="Main_FindMethods" xml:space="preserve">
-    <value>मेथड खोजें</value>
-  </data>
-  <data name="Main_FindSaveApplyLoadMethodsInAutoDuty" xml:space="preserve">
-    <value>AutoDuty में Save/Apply/Load मेथड खोजें।</value>
-  </data>
-  <data name="Main_ConfigFields" xml:space="preserve">
-    <value>कॉन्फ़िगरेशन फ़ील्ड</value>
-  </data>
-  <data name="Main_FindActualConfigFieldNamesForPath" xml:space="preserve">
-    <value>पथ चयन के वास्तविक कॉन्फ़िगरेशन फ़ील्ड नाम खोजें।</value>
   </data>
   <data name="Main_CheckRepair" xml:space="preserve">
     <value>मरम्मत जाँचें</value>
@@ -796,9 +632,6 @@ AutoDuty मोड में ADS वैकल्पिक है और के�
   </data>
   <data name="Main_QuestIDs" xml:space="preserve">
     <value>क्वेस्ट ID: {0}</value>
-  </data>
-  <data name="Main_ADSModeActiveAutoDutyReflectionPathDebug" xml:space="preserve">
-    <value>ADS मोड सक्रिय है। AutoDuty reflection/पथ डिबग उपकरण छिपे हैं।</value>
   </data>
   <data name="Main_LeaderRuntime" xml:space="preserve">
     <value>लीडर (रनटाइम): {0}</value>
@@ -1094,9 +927,6 @@ AutoDuty मोड में ADS वैकल्पिक है और के�
   <data name="WarningText_DoNotRunDalamudFromTheSame" xml:space="preserve">
     <value>(2) एक ही फ़ोल्डर से Dalamud कई बार न चलाएँ। कई क्लाइंट चलाने पर इससे क्रैश हो सकते हैं।</value>
   </data>
-  <data name="WarningText_AUTODUTYRSRNavmeshSometimesWILLHaveRace" xml:space="preserve">
-    <value>AutoDuty/RSR/navmesh में कभी-कभी race/deadlock और त्रुटि के साथ या बिना CTD हो सकता है।</value>
-  </data>
   <data name="WarningText_YouWillNeedToUseMultiInstall" xml:space="preserve">
     <value>इसे हल करने के लिए अलग-अलग इंस्टॉल फ़ोल्डर उपयोग करने होंगे।</value>
   </data>
@@ -1114,18 +944,6 @@ AutoDuty मोड में ADS वैकल्पिक है और के�
   </data>
   <data name="WarningText_NowForSomeTipsAndTricksFor" xml:space="preserve">
     <value>अब MOGTOME के लिए कुछ सुझाव।</value>
-  </data>
-  <data name="WarningText_IfYouAreSelfRepairingSetRepair" xml:space="preserve">
-    <value>1. स्वयं मरम्मत करते हों तो चुने हुए बैकएंड प्लगइन में मरम्मत % ऊँचा रखें।</value>
-  </data>
-  <data name="WarningText_AutoDutyRepairIsStillWeirdSometimesADS" xml:space="preserve">
-    <value>AutoDuty की मरम्मत कभी-कभी अजीब रहती है। ADS मोड अपने मरम्मत कमांड उपयोग करता है और उसे परीक्षण चाहिए।</value>
-  </data>
-  <data name="WarningText_MakeAnAutoDutyProfileJustForThis" xml:space="preserve">
-    <value>2. ADS मोड बंद होने पर इस काम के लिए अलग AutoDuty प्रोफ़ाइल बनाएँ और शुरू करने से पहले उसे चुनें।</value>
-  </data>
-  <data name="WarningText_MOGTOMEChangesSomeSettingsSoThisKeeps" xml:space="preserve">
-    <value>MOGTOME कुछ सेटिंग बदलता है; इससे आपके leveling आदि के प्रोफ़ाइल सुरक्षित रहते हैं।</value>
   </data>
   <data name="WarningText_JoinTheAutoPartyDiscordHttpsDiscordGg" xml:space="preserve">
     <value>3. AutoParty Discord से जुड़ें -&gt; https://discord.gg/KyfyAzG6</value>
@@ -1169,9 +987,6 @@ AutoDuty मोड में ADS वैकल्पिक है और के�
   <data name="Engine_PreparingADS" xml:space="preserve">
     <value>ADS तैयार हो रहा है...</value>
   </data>
-  <data name="Engine_PreparingAutoDuty" xml:space="preserve">
-    <value>AutoDuty तैयार हो रहा है...</value>
-  </data>
   <data name="Engine_ResumingInsideDuty" xml:space="preserve">
     <value>ड्यूटी के भीतर फिर जारी हो रहा है...</value>
   </data>
@@ -1211,9 +1026,6 @@ AutoDuty मोड में ADS वैकल्पिक है और के�
   <data name="Engine_WaitingForLeader" xml:space="preserve">
     <value>लीडर की प्रतीक्षा — #{0} ({1})</value>
   </data>
-  <data name="Engine_WaitingForLeader2" xml:space="preserve">
-    <value>लीडर की प्रतीक्षा — #{0}</value>
-  </data>
   <data name="Engine_DelayedRequeueInProgress" xml:space="preserve">
     <value>देरी के बाद फिर कतार लग रही है...</value>
   </data>
@@ -1235,23 +1047,14 @@ AutoDuty मोड में ADS वैकल्पिक है और के�
   <data name="Engine_QueueingRegistered" xml:space="preserve">
     <value>कतार: {0} (पंजीकृत, {1})</value>
   </data>
-  <data name="Engine_QueueingRegistered2" xml:space="preserve">
-    <value>कतार: {0} (पंजीकृत)</value>
-  </data>
   <data name="Engine_QueueingContentsFinderRetryCooldownS" xml:space="preserve">
     <value>कतार: {0} (ContentsFinder फिर कोशिश की देरी {1:F0}सेकंड, {2})</value>
   </data>
   <data name="Engine_QueueingWaitingForQueueRegistrationS" xml:space="preserve">
     <value>कतार: {0} (कतार पंजीकरण की प्रतीक्षा {1:F0}/{2:F0}सेकंड, {3})</value>
   </data>
-  <data name="Engine_QueueingWaitingForQueueRegistrationS2" xml:space="preserve">
-    <value>कतार: {0} (कतार पंजीकरण की प्रतीक्षा {1:F0}/{2:F0}सेकंड)</value>
-  </data>
   <data name="Engine_QueueingWaiting" xml:space="preserve">
     <value>कतार: {0} (प्रतीक्षा, {1})</value>
-  </data>
-  <data name="Engine_QueueingWaiting2" xml:space="preserve">
-    <value>कतार: {0} (प्रतीक्षा...)</value>
   </data>
   <data name="Engine_LeaveBlocked" xml:space="preserve">
     <value>{0} — निकलना रुका ({1})</value>
@@ -1280,14 +1083,8 @@ AutoDuty मोड में ADS वैकल्पिक है और के�
   <data name="Engine_ContentsFinderQueueCooldownS" xml:space="preserve">
     <value>ContentsFinder कतार की देरी: {0} ({1:F0}सेकंड, {2})</value>
   </data>
-  <data name="Engine_ContentsFinderQueueCooldownS2" xml:space="preserve">
-    <value>ContentsFinder कतार की देरी: {0} ({1:F0}सेकंड)</value>
-  </data>
   <data name="Engine_Value" xml:space="preserve">
     <value>{0}: {1} ({2} / {3})</value>
-  </data>
-  <data name="Engine_Value2" xml:space="preserve">
-    <value>{0}: {1}</value>
   </data>
   <data name="Engine_WaitingForPeopleVisible" xml:space="preserve">
     <value>पार्टी आकार {1}–4 की प्रतीक्षा (दिखाई दे रहे {0})</value>
@@ -1318,9 +1115,6 @@ AutoDuty मोड में ADS वैकल्पिक है और के�
   </data>
   <data name="Engine_LeaveRequestedViaADSAttemptWaitingFor" xml:space="preserve">
     <value>ADS से निकलने का अनुरोध हुआ (कोशिश #{0}) — क्षेत्र से बाहर जाने की प्रतीक्षा</value>
-  </data>
-  <data name="Engine_LeaveRequestedAttemptWaitingForZoneOut" xml:space="preserve">
-    <value>निकलने का अनुरोध हुआ (कोशिश #{0}) — क्षेत्र से बाहर जाने की प्रतीक्षा</value>
   </data>
   <data name="Engine_PluginUnloadedOrReloaded" xml:space="preserve">
     <value>प्लगइन अनलोड या फिर लोड हुआ।</value>
@@ -1379,9 +1173,6 @@ AutoDuty मोड में ADS वैकल्पिक है और के�
   <data name="Startup_HandoffRetryBackoffUntil" xml:space="preserve">
     <value>फिर कार्य सौंपने की देरी {0:HH:mm:ss} तक</value>
   </data>
-  <data name="Startup_AdStartWasNotHandled" xml:space="preserve">
-    <value>/ad start संभाला नहीं गया</value>
-  </data>
   <data name="Startup_ADSStartDutyFromInsideAccepted" xml:space="preserve">
     <value>ADS.StartDutyFromInside स्वीकार हुआ</value>
   </data>
@@ -1408,9 +1199,6 @@ AutoDuty मोड में ADS वैकल्पिक है और के�
   </data>
   <data name="Startup_RestartingReadinessDelayWithSRetryBackoff" xml:space="preserve">
     <value>{0}; 5 सेकंड की पुनः कोशिश देरी के साथ तैयारी अवधि फिर शुरू</value>
-  </data>
-  <data name="Automation_AutoDutyPreparationFailed" xml:space="preserve">
-    <value>AutoDuty तैयारी विफल: {0}</value>
   </data>
   <data name="Automation_QueueLeader" xml:space="preserve">
     <value>कतार लीडर</value>
@@ -1466,12 +1254,6 @@ AutoDuty मोड में ADS वैकल्पिक है और के�
   <data name="Automation_ADSMissing" xml:space="preserve">
     <value>ADS अनुपलब्ध</value>
   </data>
-  <data name="Automation_ADSInnReady" xml:space="preserve">
-    <value>ADS इन के लिए तैयार</value>
-  </data>
-  <data name="Automation_Value" xml:space="preserve">
-    <value>{0} / {1}</value>
-  </data>
   <data name="Engine_ManualStop" xml:space="preserve">
     <value>मैनुअल रोक।</value>
   </data>
@@ -1526,18 +1308,6 @@ AutoDuty मोड में ADS वैकल्पिक है और के�
   <data name="Rotation_CouldNotEnableUsing" xml:space="preserve">
     <value>{1} का उपयोग करके {0} चालू नहीं किया जा सका।</value>
   </data>
-  <data name="Path_NotAttempted" xml:space="preserve">
-    <value>प्रयास नहीं किया गया</value>
-  </data>
-  <data name="Path_FAILEDAutoDutyPluginNotFoundOrNot" xml:space="preserve">
-    <value>विफल: AutoDuty प्लगइन नहीं मिला या लोड नहीं है</value>
-  </data>
-  <data name="Path_OKTerritoryPathSelectionSavedAndVerified" xml:space="preserve">
-    <value>ठीक: Territory={0}, Path={1} ({2}); चयन सहेजा और सत्यापित किया गया</value>
-  </data>
-  <data name="Path_FAILED" xml:space="preserve">
-    <value>विफल: {0}</value>
-  </data>
   <data name="Conflict_StartupWasStoppedBeforeBossModCleanup" xml:space="preserve">
     <value>BossMod की सफ़ाई से पहले स्टार्ट रोक दिया गया।</value>
   </data>
@@ -1577,12 +1347,6 @@ MOGTOME चलता रहा। चेतावनी हटाने के �
     <value>{0}
 
 उसे फिर से बंद करने का प्रयास करने के लिए चेतावनी विंडो का बटन इस्तेमाल करें, या चेतावनी हटाकर जारी रखें।</value>
-  </data>
-  <data name="Conflict_WasEnabledAndHasBeenAutoDisabled2" xml:space="preserve">
-    <value>{0} चालू था और ADS मोड के लिए अपने आप बंद कर दिया गया।</value>
-  </data>
-  <data name="Conflict_IsStillEnabledADSModeExpects" xml:space="preserve">
-    <value>{0} अभी भी चालू है। ADS मोड को {1} अपेक्षित है।</value>
   </data>
   <data name="Blocker_WaitingForMatchingDutyIdentity" xml:space="preserve">
     <value>मेल खाती ड्यूटी पहचान की प्रतीक्षा</value>
@@ -1653,23 +1417,6 @@ MOGTOME चलता रहा। चेतावनी हटाने के �
   <data name="Config_SelectedID" xml:space="preserve">
     <value>  चयनित: {0} {1} (ID: {2})</value>
   </data>
-  <data name="Main_ForceAutoDutyToSelectModeLoopingDuty" xml:space="preserve">
-    <value>AutoDuty को यह चुनने के लिए बाध्य करें:
-Mode: Looping
-Duty Mode: Regular
-Duty: The Praetorium (1044)
-Path: {0}
-
-AutoDuty की पूरी संरचना Dalamud लॉग में दर्ज करता है।</value>
-  </data>
-  <data name="Main_TestPathIndexDiscoveryMethodsComparesDictionaryPaths" xml:space="preserve">
-    <value>पाथ इंडेक्स खोजने की विधियाँ जाँचें।
-DictionaryPaths और PathSelectionsByPath की तुलना करता है।
-परिणाम Dalamud लॉग में दर्ज होते हैं।</value>
-  </data>
-  <data name="Main_DumpAutoDutyConfigurationStructureToDalamudLog" xml:space="preserve">
-    <value>AutoDuty Configuration की संरचना Dalamud लॉग में डंप करें।</value>
-  </data>
   <data name="Plugin_ScrollDownToTheDumpsterFireChannel" xml:space="preserve">
     <value>प्लगइन से जुड़ी समस्याओं और सुझावों के लिए नीचे "The Dumpster Fire" चैनल तक स्क्रॉल करें।</value>
   </data>
@@ -1694,17 +1441,11 @@ DictionaryPaths और PathSelectionsByPath की तुलना करता 
   <data name="Warning_TwistOfFayteConflict" xml:space="preserve">
     <value>Twist of Fayte टकराव</value>
   </data>
-  <data name="Warning_AutoDutyConflict" xml:space="preserve">
-    <value>AutoDuty टकराव</value>
-  </data>
   <data name="Warning_PluginConflict" xml:space="preserve">
     <value>प्लगइन टकराव</value>
   </data>
   <data name="Warning_DisableTwistOfFayte" xml:space="preserve">
     <value>TwistOfFayte बंद करें</value>
-  </data>
-  <data name="Warning_DisableAutoDuty" xml:space="preserve">
-    <value>AutoDuty बंद करें</value>
   </data>
   <data name="Chat_MOGTOMEStoppedAndClearedPendingStartAnd" xml:space="preserve">
     <value>[MOGTOME] रोक दिया गया और लंबित Start तथा अगले रन के बाद रोकने की स्थिति साफ़ कर दी गई।</value>
@@ -1763,20 +1504,8 @@ DictionaryPaths और PathSelectionsByPath की तुलना करता 
   <data name="Chat_MOGTOMEWarningFailedToSendContinuingStartup" xml:space="preserve">
     <value>[MOGTOME] चेतावनी: {0} भेजना विफल; स्टार्ट जारी है।</value>
   </data>
-  <data name="DutyAutomationService_AIDutySolverADSExperimentalModeIs" xml:space="preserve">
-    <value>AI Duty Solver (ADS) का प्रायोगिक मोड चालू है, लेकिन ADS लोड नहीं है।</value>
-  </data>
-  <data name="DutyAutomationService_AutoDutyIsStillInitializingOrFaultedRetry" xml:space="preserve">
-    <value>AutoDuty अभी शुरू हो रहा है या त्रुटि में है; लॉगिन स्थिर होने के बाद MOGTOME फिर आज़माएँ</value>
-  </data>
-  <data name="DutyAutomationService_BundledPraetoriumPathsCouldNotBeInstalled" xml:space="preserve">
-    <value>बंडल किए गए Praetorium पाथ AutoDuty में स्थापित नहीं किए जा सके।</value>
-  </data>
   <data name="DutyAutomationService_ADSDidNotHandleAdsEnterinnAfter" xml:space="preserve">
     <value>रिपेयर के बाद ADS ने /ads enterinn को नहीं संभाला। सुनिश्चित करें कि ADS स्थापित और लोड है।</value>
-  </data>
-  <data name="Chat_MOGTOMEAutoDutyPreparationFailed" xml:space="preserve">
-    <value>[MOGTOME] AutoDuty की तैयारी विफल: {0}</value>
   </data>
   <data name="Chat_MOGTOMEPraetoriumCallbackTest" xml:space="preserve">
     <value>[MOGTOME] Praetorium कॉलबैक परीक्षण: {0}</value>
@@ -2370,10 +2099,6 @@ DictionaryPaths और PathSelectionsByPath की तुलना करता 
   <data name="This log has reached Dalamud&apos;s 100 MiB limit. Logging may have stopped, so recent activity may be missing and this log may not help troubleshoot your current issue." xml:space="preserve"><value>यह लॉग Dalamud की 100 MiB सीमा पर पहुँच गया है। लॉग लिखना रुक गया हो सकता है; हाल की गतिविधि गायब हो सकती है और यह लॉग वर्तमान समस्या की जाँच में उपयोगी नहीं हो सकता।</value></data>
   <data name="Open Export Folder" xml:space="preserve"><value>निर्यात फ़ोल्डर खोलें</value></data>
   <data name="Main_TeamLeader" xml:space="preserve"><value>पार्टी लीडर</value></data>
-  <data name="Warning_AutoDutyDisabled" xml:space="preserve"><value>AutoDuty बंद है</value></data>
-  <data name="Warning_AutoDutyMiniGuidance" xml:space="preserve"><value>{0}
-
-AutoDuty को मैन्युअल रूप से चालू या बंद करने के लिए /ads mini का उपयोग करें।</value></data>
   <data name="Open XA Slave log tools" xml:space="preserve"><value>XA Slave के लॉग उपकरण खोलें</value></data>
   <data name="Opens XA Slave's Utility &gt; XA Mods panel, which contains Dalamud Log Cleaner." xml:space="preserve"><value>XA Slave का Utility &gt; XA Mods पैनल खोलता है, जिसमें Dalamud Log Cleaner है।</value></data>
   <data name="XA Slave log tools could not be opened." xml:space="preserve"><value>XA Slave के लॉग उपकरण नहीं खोले जा सके।</value></data>
@@ -2423,7 +2148,6 @@ Retainer और अन्य भंडारण: {3}
   <data name="Engine_TomestoneTotalUnavailable" xml:space="preserve"><value>मौजूदा tomestone की कुल मात्रा उपलब्ध नहीं है। फ़ार्मिंग रोक दी गई; सामान और विनिमय डेटा तैयार होने पर फिर शुरू करें।</value></data>
   <data name="Engine_TomestoneTargetReached" xml:space="preserve"><value>Tomestone लक्ष्य पूरा: कुल {0}/{1} ({2})।</value></data>
   <data name="Plugin_XaDatabaseFarmingWarning" xml:space="preserve"><value>XA Database लोड नहीं है। फार्मिंग जारी रह सकती है; दर्ज किए गए भंडारण की गिनती उपलब्ध नहीं है। खरीदारी से पहले इसे लोड करें।</value></data>
-  <data name="Automation_AutoDutyNotReady" xml:space="preserve"><value>AutoDuty तैयार नहीं है: {0}</value></data>
   <data name="Auto" xml:space="preserve"><value>स्वचालित</value></data>
   <data name="Picker" xml:space="preserve"><value>चयनकर्ता</value></data>
   <data name="Default" xml:space="preserve"><value>डिफ़ॉल्ट</value></data>

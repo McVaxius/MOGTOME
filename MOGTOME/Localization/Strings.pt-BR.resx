@@ -33,18 +33,6 @@
   <data name="Config_Advanced" xml:space="preserve">
     <value>Avançado</value>
   </data>
-  <data name="Config_BackendMode" xml:space="preserve">
-    <value>Modo do backend</value>
-  </data>
-  <data name="Config_UseADSPrimaryBackend" xml:space="preserve">
-    <value>Usar ADS (backend principal)</value>
-  </data>
-  <data name="Config_ADSHandlesDutyAutomationAndInnReturn" xml:space="preserve">
-    <value>ADS cuida da automação de instâncias e do retorno à pousada. AutoDuty é um backend alternativo.</value>
-  </data>
-  <data name="Config_AutoDutyIsTheAlternativeDutyBackendADS" xml:space="preserve">
-    <value>AutoDuty é o backend alternativo de instâncias. ADS só é necessário quando o modo ADS é selecionado ou /mog inn é solicitado.</value>
-  </data>
   <data name="Config_RequiredPlugins" xml:space="preserve">
     <value>Plugins necessários</value>
   </data>
@@ -105,9 +93,6 @@
   <data name="Config_MOGTOMERunsXaSkipcutscenesOnBeforeEvery" xml:space="preserve">
     <value>MOGTOME executa /xa skipcutscenes on antes de cada início manual.</value>
   </data>
-  <data name="Config_OptionalEnablesMogInnDelegation" xml:space="preserve">
-    <value>Opcional. Permite delegar /mog inn.</value>
-  </data>
   <data name="Config_OptionalPlugins" xml:space="preserve">
     <value>Plugins opcionais</value>
   </data>
@@ -138,35 +123,11 @@
   <data name="Config_ConflictingPlugins" xml:space="preserve">
     <value>Plugins conflitantes</value>
   </data>
-  <data name="Config_AutoDutyPath" xml:space="preserve">
-    <value>Caminho AutoDuty</value>
-  </data>
-  <data name="Config_PraetoriumPathINSTALLED" xml:space="preserve">
-    <value>Caminho Praetorium: INSTALADO ({0})</value>
-  </data>
-  <data name="Config_PraetoriumPathNOTFOUND" xml:space="preserve">
-    <value>Caminho Praetorium: NÃO ENCONTRADO ({0})</value>
-  </data>
-  <data name="Config_InstallBundledPraetoriumPaths" xml:space="preserve">
-    <value>Instalar caminhos Praetorium incluídos</value>
-  </data>
-  <data name="Config_ThisCopiesTheBundledW2WPraetoriumPath" xml:space="preserve">
-    <value>Copia os arquivos do caminho W2W Praetorium incluídos na pasta de dados do MOGTOME para a pasta de caminhos do AutoDuty.</value>
-  </data>
-  <data name="Config_ADSIsOptionalInAutoDutyModeMog" xml:space="preserve">
-    <value>ADS é opcional no modo AutoDuty; /mog inn precisa do ADS quando solicitado explicitamente.</value>
-  </data>
   <data name="Config_ADSModeNotes" xml:space="preserve">
     <value>Notas do modo ADS</value>
   </data>
-  <data name="Config_ADSModeDisablesAutoDutyImmediatelyAndAgain" xml:space="preserve">
-    <value>O modo ADS desativa AutoDuty imediatamente e novamente ao Iniciar. A fila usa a posse do ADS junto com registro direto no Duty Finder.</value>
-  </data>
   <data name="Config_RepairInnLeaveSwitchToAdsNpcrepair" xml:space="preserve">
     <value>Reparo/pousada/saída passam a usar /ads npcrepair, /ads selfrepair, /ads enterinn e /ads leave.</value>
-  </data>
-  <data name="Config_TheCheckboxChangesTheDutyBackendADS" xml:space="preserve">
-    <value>A caixa altera o backend de instâncias. ADS só é necessário enquanto o modo ADS está selecionado.</value>
   </data>
   <data name="Config_OK" xml:space="preserve">
     <value>[OK]</value>
@@ -226,21 +187,6 @@ Dalamud Settings &gt; Experimental &gt; Custom Plugin Repositories</value>
   <data name="Config_StepOf" xml:space="preserve">
     <value>Etapa {0} de {1}: {2}</value>
   </data>
-  <data name="Config_ADSIsThePrimaryMOGTOMEBackendAutoDuty" xml:space="preserve">
-    <value>ADS é o backend principal do MOGTOME. AutoDuty continua como alternativa. Esta escolha só altera o backend salvo pelo MOGTOME.</value>
-  </data>
-  <data name="Config_ADSPrimaryBackend" xml:space="preserve">
-    <value>ADS (backend principal)</value>
-  </data>
-  <data name="Config_AutoDutyAlternativeBackend" xml:space="preserve">
-    <value>AutoDuty (backend alternativo)</value>
-  </data>
-  <data name="Config_ADSMustBeLoadedForThisSelection" xml:space="preserve">
-    <value>ADS precisa estar carregado para esta seleção.</value>
-  </data>
-  <data name="Config_AutoDutyAndTheSelectedPraetoriumPathMust" xml:space="preserve">
-    <value>AutoDuty e o caminho Praetorium selecionado precisam estar disponíveis para esta seleção.</value>
-  </data>
   <data name="Config_ChooseTheCombatProviderMOGTOMEShouldRequest" xml:space="preserve">
     <value>Escolha o provedor de combate que o MOGTOME deve solicitar para o backend selecionado.</value>
   </data>
@@ -277,17 +223,8 @@ Dalamud Settings &gt; Experimental &gt; Custom Plugin Repositories</value>
   <data name="Config_Next" xml:space="preserve">
     <value>Avançar</value>
   </data>
-  <data name="Config_ADSSelectedBackend" xml:space="preserve">
-    <value>ADS (backend selecionado)</value>
-  </data>
-  <data name="Config_AutoDutyPlusSelectedPraetoriumPath" xml:space="preserve">
-    <value>AutoDuty e caminho Praetorium selecionado</value>
-  </data>
   <data name="Config_LoadADS" xml:space="preserve">
     <value>Carregue ADS.</value>
-  </data>
-  <data name="Config_LoadAutoDutyAndInstallTheSelectedPraetorium" xml:space="preserve">
-    <value>Carregue AutoDuty e instale o caminho Praetorium selecionado.</value>
   </data>
   <data name="Config_LoadTheProviderSelectedInStepRSR" xml:space="preserve">
     <value>Carregue o provedor selecionado na etapa 2; RSR também exige BMR ou VBM.</value>
@@ -301,17 +238,8 @@ Dalamud Settings &gt; Experimental &gt; Custom Plugin Repositories</value>
   <data name="Config_LoadYesAlreadyForDialogs" xml:space="preserve">
     <value>Carregue YesAlready para diálogos.</value>
   </data>
-  <data name="Config_OperatorClickedOnlyCopiesMOGTOMESBundled" xml:space="preserve">
-    <value>Somente por clique do operador: copia os arquivos incluídos do MOGTOME para a pasta de caminhos do AutoDuty.</value>
-  </data>
   <data name="Config_LifestreamAndTextAdvanceAreOptionalAndDo" xml:space="preserve">
     <value>Lifestream e TextAdvance são opcionais e não afetam esta lista de requisitos.</value>
-  </data>
-  <data name="Config_ADSPrimary" xml:space="preserve">
-    <value>ADS (principal)</value>
-  </data>
-  <data name="Config_AutoDutyAlternative" xml:space="preserve">
-    <value>AutoDuty (alternativo)</value>
   </data>
   <data name="Config_Backend2" xml:space="preserve">
     <value>Backend: {0}</value>
@@ -410,19 +338,10 @@ Dalamud Settings &gt; Experimental &gt; Custom Plugin Repositories</value>
     <value>Atraso para retornar à entrada (segundos)</value>
   </data>
   <data name="Config_ReturnToEntranceDelayHelp" xml:space="preserve">
-    <value>O atraso começa ao detectar morte em uma instância ativa e continua com o aviso de retorno minimizado. Morte confirmada de todo o grupo pula o atraso para esta morte, mesmo que outro membro reviva primeiro. Após o atraso ou essa confirmação, avisos de Return visíveis são aceitos na próxima atualização normal; avisos minimizados são reabertos e verificados na atualização seguinte. Padrão: 60 segundos; mínimo: 1. Vale para ADS e AutoDuty. Ressurreições e mudanças para áreas seladas continuam imediatas.</value>
+    <value>O atraso começa ao detectar morte em uma instância ativa e continua com o aviso de retorno minimizado. Morte confirmada de todo o grupo pula o atraso para esta morte, mesmo que outro membro reviva primeiro. Após o atraso ou essa confirmação, avisos de Return visíveis são aceitos na próxima atualização normal; avisos minimizados são reabertos e verificados na atualização seguinte. Padrão: 60 segundos; mínimo: 1. Ressurreições e mudanças para áreas seladas continuam imediatas.</value>
   </data>
   <data name="Config_CurrentPraetoriumRunCountSetToFor" xml:space="preserve">
     <value>Contagem atual de tentativas Praetorium. Use 0 para a primeira tentativa do dia.</value>
-  </data>
-  <data name="Config_PraetoriumAutoDutyPath" xml:space="preserve">
-    <value>Caminho Praetorium AutoDuty</value>
-  </data>
-  <data name="Config_BundledWithMOGTOMEAndCopiedIntoAutoDuty" xml:space="preserve">
-    <value>Incluído no MOGTOME e copiado para a pasta de caminhos do AutoDuty ao iniciar/instalar. Padrão: phecda.</value>
-  </data>
-  <data name="Config_ADSModeIgnoresAutoDutyPathSelection" xml:space="preserve">
-    <value>O modo ADS ignora a seleção de caminho AutoDuty.</value>
   </data>
   <data name="Config_PraetoriumThreshold" xml:space="preserve">
     <value>Limite de troca Praetorium</value>
@@ -532,9 +451,6 @@ Dalamud Settings &gt; Experimental &gt; Custom Plugin Repositories</value>
   <data name="Config_ADSRepairCommand" xml:space="preserve">
     <value>- Comando de reparo ADS: {0}</value>
   </data>
-  <data name="Config_AutoDutyModeRepairMETHODSelfNPCIs" xml:space="preserve">
-    <value>- Modo AutoDuty: o MÉTODO de reparo (próprio/NPC) é configurado nas opções do AutoDuty; o retorno à pousada usa /ads enterinn</value>
-  </data>
   <data name="Config_Status" xml:space="preserve">
     <value>Estado:</value>
   </data>
@@ -567,9 +483,6 @@ Dalamud Settings &gt; Experimental &gt; Custom Plugin Repositories</value>
   </data>
   <data name="Config_ADSPraetoriumOnlyEveryParticipatingClientMust" xml:space="preserve">
     <value>Apenas ADS/Praetorium. Cada cliente participante deve aderir localmente. MOGTOME retorna ao ADS após sucesso ou qualquer falha.</value>
-  </data>
-  <data name="Config_AvailableOnlyWhenADSIsTheSelected" xml:space="preserve">
-    <value>Disponível apenas com ADS como backend selecionado; a opção salva fica inativa no modo AutoDuty.</value>
   </data>
   <data name="Config_Debug" xml:space="preserve">
     <value>Depuração</value>
@@ -651,19 +564,8 @@ contagem conhecida para continuar acompanhando corretamente o dia.</value>
   <data name="Main_MainWindowSettings" xml:space="preserve">
     <value>Opções da janela principal</value>
   </data>
-  <data name="Main_AIDutySolverADS" xml:space="preserve">
-    <value>AI Duty Solver (ADS)</value>
-  </data>
-  <data name="Main_DutyBackendSelectorEnablingADSImmediatelySends" xml:space="preserve">
-    <value>Seletor do backend de instâncias.
-Ativar ADS envia /xldisableplugin AutoDuty imediatamente.
-ADS é opcional no modo AutoDuty e só é usado ao solicitar /mog inn.</value>
-  </data>
   <data name="Main_ADSDutyBackendActiveADSAlsoHandles" xml:space="preserve">
     <value>Backend de instâncias ADS ativo. ADS também cuida da entrada na pousada.</value>
-  </data>
-  <data name="Main_AutoDutyDutyBackendActiveADSIsOptional" xml:space="preserve">
-    <value>Backend de instâncias AutoDuty ativo. ADS é opcional para /mog inn.</value>
   </data>
   <data name="Main_DutyInformation" xml:space="preserve">
     <value>Informações da instância</value>
@@ -694,72 +596,6 @@ ADS é opcional no modo AutoDuty e só é usado ao solicitar /mog inn.</value>
   </data>
   <data name="Main_DebugTools" xml:space="preserve">
     <value>Ferramentas de depuração</value>
-  </data>
-  <data name="Main_FORCEPATHSELECTION" xml:space="preserve">
-    <value>FORÇAR SELEÇÃO DE CAMINHO</value>
-  </data>
-  <data name="Main_Result" xml:space="preserve">
-    <value>Resultado: {0}</value>
-  </data>
-  <data name="Main_TESTPATHINDEX" xml:space="preserve">
-    <value>TESTAR ÍNDICE DE CAMINHO</value>
-  </data>
-  <data name="Main_LogADStructure" xml:space="preserve">
-    <value>Registrar estrutura AD</value>
-  </data>
-  <data name="Main_DumpAutoDutyPluginStructureToDalamudLog" xml:space="preserve">
-    <value>Registrar a estrutura do plugin AutoDuty no log Dalamud para pesquisa.</value>
-  </data>
-  <data name="Main_LogConfig" xml:space="preserve">
-    <value>Registrar configuração</value>
-  </data>
-  <data name="Main_LogActions" xml:space="preserve">
-    <value>Registrar ações</value>
-  </data>
-  <data name="Main_DumpAutoDutyActionsListCurrentlyEmptyBut" xml:space="preserve">
-    <value>Registrar a lista Actions do AutoDuty (atualmente vazia, mas mostra a estrutura).</value>
-  </data>
-  <data name="Main_LogManager" xml:space="preserve">
-    <value>Registrar gerenciador</value>
-  </data>
-  <data name="Main_DumpAutoDutyActionsManagerContainsActionsListWithCommand" xml:space="preserve">
-    <value>Registrar o ActionsManager do AutoDuty (contém actionsList com definições de comandos).</value>
-  </data>
-  <data name="Main_ExplorePaths" xml:space="preserve">
-    <value>Explorar caminhos</value>
-  </data>
-  <data name="Main_ExploreDifferentLocationsForPathDataConfiguration" xml:space="preserve">
-    <value>Explorar locais diferentes para dados de caminhos (Configuration, MainWindow etc.).</value>
-  </data>
-  <data name="Main_LogTuples" xml:space="preserve">
-    <value>Registrar tuplas</value>
-  </data>
-  <data name="Main_IterateThroughActionsListAndLogEachTuple" xml:space="preserve">
-    <value>Percorrer actionsList e registrar o conteúdo de cada tupla (definições de comandos).</value>
-  </data>
-  <data name="Main_PathSelections" xml:space="preserve">
-    <value>Seleções de caminho</value>
-  </data>
-  <data name="Main_ExplorePathSelectionsByPathDictionaryTerritoryPathMappings" xml:space="preserve">
-    <value>Explorar o dicionário PathSelectionsByPath (mapeamentos de território → caminho).</value>
-  </data>
-  <data name="Main_CheckCurrent" xml:space="preserve">
-    <value>Verificar atual</value>
-  </data>
-  <data name="Main_CheckWhatPathAutoDutyCurrentlyHasSelected" xml:space="preserve">
-    <value>Verificar qual caminho o AutoDuty selecionou atualmente.</value>
-  </data>
-  <data name="Main_FindMethods" xml:space="preserve">
-    <value>Encontrar métodos</value>
-  </data>
-  <data name="Main_FindSaveApplyLoadMethodsInAutoDuty" xml:space="preserve">
-    <value>Encontrar métodos Save/Apply/Load no AutoDuty.</value>
-  </data>
-  <data name="Main_ConfigFields" xml:space="preserve">
-    <value>Campos da configuração</value>
-  </data>
-  <data name="Main_FindActualConfigFieldNamesForPath" xml:space="preserve">
-    <value>Encontrar os nomes reais dos campos de configuração para selecionar caminhos.</value>
   </data>
   <data name="Main_CheckRepair" xml:space="preserve">
     <value>Verificar reparo</value>
@@ -796,9 +632,6 @@ ADS é opcional no modo AutoDuty e só é usado ao solicitar /mog inn.</value>
   </data>
   <data name="Main_QuestIDs" xml:space="preserve">
     <value>IDs de missão: {0}</value>
-  </data>
-  <data name="Main_ADSModeActiveAutoDutyReflectionPathDebug" xml:space="preserve">
-    <value>Modo ADS ativo. Ferramentas de depuração de reflexão/caminhos AutoDuty estão ocultas.</value>
   </data>
   <data name="Main_LeaderRuntime" xml:space="preserve">
     <value>Líder (em execução): {0}</value>
@@ -1094,9 +927,6 @@ ADS é opcional no modo AutoDuty e só é usado ao solicitar /mog inn.</value>
   <data name="WarningText_DoNotRunDalamudFromTheSame" xml:space="preserve">
     <value>(2) Não execute Dalamud várias vezes a partir da mesma pasta. Isso causa falhas ao usar vários clientes</value>
   </data>
-  <data name="WarningText_AUTODUTYRSRNavmeshSometimesWILLHaveRace" xml:space="preserve">
-    <value>AUTODUTY/RSR/navmesh às vezes PODEM ter condições de corrida/deadlock e fechar com ou sem erro.</value>
-  </data>
   <data name="WarningText_YouWillNeedToUseMultiInstall" xml:space="preserve">
     <value>Para resolver, você precisará usar várias pastas de instalação</value>
   </data>
@@ -1114,18 +944,6 @@ ADS é opcional no modo AutoDuty e só é usado ao solicitar /mog inn.</value>
   </data>
   <data name="WarningText_NowForSomeTipsAndTricksFor" xml:space="preserve">
     <value>Agora, algumas dicas para MOGTOME.</value>
-  </data>
-  <data name="WarningText_IfYouAreSelfRepairingSetRepair" xml:space="preserve">
-    <value>1. Se usar reparo próprio, configure um percentual alto de reparo no backend selecionado.</value>
-  </data>
-  <data name="WarningText_AutoDutyRepairIsStillWeirdSometimesADS" xml:space="preserve">
-    <value>O reparo AutoDuty ainda é estranho às vezes. O modo ADS usa seus próprios comandos de reparo e precisa de testes.</value>
-  </data>
-  <data name="WarningText_MakeAnAutoDutyProfileJustForThis" xml:space="preserve">
-    <value>2. Crie um perfil AutoDuty só para isso e selecione-o antes de iniciar quando o modo ADS estiver DESATIVADO.</value>
-  </data>
-  <data name="WarningText_MOGTOMEChangesSomeSettingsSoThisKeeps" xml:space="preserve">
-    <value>MOGTOME altera algumas opções, então isso protege seus perfis de nivelamento etc.</value>
   </data>
   <data name="WarningText_JoinTheAutoPartyDiscordHttpsDiscordGg" xml:space="preserve">
     <value>3. Entre no Discord AutoParty -&gt; https://discord.gg/KyfyAzG6</value>
@@ -1169,9 +987,6 @@ ADS é opcional no modo AutoDuty e só é usado ao solicitar /mog inn.</value>
   <data name="Engine_PreparingADS" xml:space="preserve">
     <value>Preparando ADS...</value>
   </data>
-  <data name="Engine_PreparingAutoDuty" xml:space="preserve">
-    <value>Preparando AutoDuty...</value>
-  </data>
   <data name="Engine_ResumingInsideDuty" xml:space="preserve">
     <value>Retomando dentro da instância...</value>
   </data>
@@ -1211,9 +1026,6 @@ ADS é opcional no modo AutoDuty e só é usado ao solicitar /mog inn.</value>
   <data name="Engine_WaitingForLeader" xml:space="preserve">
     <value>Aguardando líder - #{0} ({1})</value>
   </data>
-  <data name="Engine_WaitingForLeader2" xml:space="preserve">
-    <value>Aguardando líder - #{0}</value>
-  </data>
   <data name="Engine_DelayedRequeueInProgress" xml:space="preserve">
     <value>Nova fila com atraso em andamento...</value>
   </data>
@@ -1235,23 +1047,14 @@ ADS é opcional no modo AutoDuty e só é usado ao solicitar /mog inn.</value>
   <data name="Engine_QueueingRegistered" xml:space="preserve">
     <value>Na fila: {0} (registrado, {1})</value>
   </data>
-  <data name="Engine_QueueingRegistered2" xml:space="preserve">
-    <value>Na fila: {0} (registrado)</value>
-  </data>
   <data name="Engine_QueueingContentsFinderRetryCooldownS" xml:space="preserve">
     <value>Na fila: {0} (espera de nova tentativa ContentsFinder {1:F0}s, {2})</value>
   </data>
   <data name="Engine_QueueingWaitingForQueueRegistrationS" xml:space="preserve">
     <value>Na fila: {0} (aguardando registro {1:F0}/{2:F0}s, {3})</value>
   </data>
-  <data name="Engine_QueueingWaitingForQueueRegistrationS2" xml:space="preserve">
-    <value>Na fila: {0} (aguardando registro {1:F0}/{2:F0}s)</value>
-  </data>
   <data name="Engine_QueueingWaiting" xml:space="preserve">
     <value>Na fila: {0} (aguardando, {1})</value>
-  </data>
-  <data name="Engine_QueueingWaiting2" xml:space="preserve">
-    <value>Na fila: {0} (aguardando...)</value>
   </data>
   <data name="Engine_LeaveBlocked" xml:space="preserve">
     <value>{0} - saída bloqueada ({1})</value>
@@ -1280,14 +1083,8 @@ ADS é opcional no modo AutoDuty e só é usado ao solicitar /mog inn.</value>
   <data name="Engine_ContentsFinderQueueCooldownS" xml:space="preserve">
     <value>Espera de fila ContentsFinder: {0} ({1:F0}s, {2})</value>
   </data>
-  <data name="Engine_ContentsFinderQueueCooldownS2" xml:space="preserve">
-    <value>Espera de fila ContentsFinder: {0} ({1:F0}s)</value>
-  </data>
   <data name="Engine_Value" xml:space="preserve">
     <value>{0}: {1} ({2} / {3})</value>
-  </data>
-  <data name="Engine_Value2" xml:space="preserve">
-    <value>{0}: {1}</value>
   </data>
   <data name="Engine_WaitingForPeopleVisible" xml:space="preserve">
     <value>aguardando grupo com {1}–4 membros (visíveis: {0})</value>
@@ -1318,9 +1115,6 @@ ADS é opcional no modo AutoDuty e só é usado ao solicitar /mog inn.</value>
   </data>
   <data name="Engine_LeaveRequestedViaADSAttemptWaitingFor" xml:space="preserve">
     <value>Saída solicitada via ADS (tentativa #{0}) - aguardando mudança de área</value>
-  </data>
-  <data name="Engine_LeaveRequestedAttemptWaitingForZoneOut" xml:space="preserve">
-    <value>Saída solicitada (tentativa #{0}) - aguardando mudança de área</value>
   </data>
   <data name="Engine_PluginUnloadedOrReloaded" xml:space="preserve">
     <value>Plugin descarregado ou recarregado.</value>
@@ -1379,9 +1173,6 @@ ADS é opcional no modo AutoDuty e só é usado ao solicitar /mog inn.</value>
   <data name="Startup_HandoffRetryBackoffUntil" xml:space="preserve">
     <value>intervalo entre tentativas de transferência até {0:HH:mm:ss}</value>
   </data>
-  <data name="Startup_AdStartWasNotHandled" xml:space="preserve">
-    <value>/ad start não foi atendido</value>
-  </data>
   <data name="Startup_ADSStartDutyFromInsideAccepted" xml:space="preserve">
     <value>ADS.StartDutyFromInside aceito</value>
   </data>
@@ -1408,9 +1199,6 @@ ADS é opcional no modo AutoDuty e só é usado ao solicitar /mog inn.</value>
   </data>
   <data name="Startup_RestartingReadinessDelayWithSRetryBackoff" xml:space="preserve">
     <value>{0}; reiniciando atraso de prontidão com intervalo de 5s entre tentativas</value>
-  </data>
-  <data name="Automation_AutoDutyPreparationFailed" xml:space="preserve">
-    <value>Falha na preparação AutoDuty: {0}</value>
   </data>
   <data name="Automation_QueueLeader" xml:space="preserve">
     <value>Líder da fila</value>
@@ -1466,12 +1254,6 @@ ADS é opcional no modo AutoDuty e só é usado ao solicitar /mog inn.</value>
   <data name="Automation_ADSMissing" xml:space="preserve">
     <value>ADS ausente</value>
   </data>
-  <data name="Automation_ADSInnReady" xml:space="preserve">
-    <value>Pousada ADS pronta</value>
-  </data>
-  <data name="Automation_Value" xml:space="preserve">
-    <value>{0} / {1}</value>
-  </data>
   <data name="Engine_ManualStop" xml:space="preserve">
     <value>Parada manual.</value>
   </data>
@@ -1526,18 +1308,6 @@ ADS é opcional no modo AutoDuty e só é usado ao solicitar /mog inn.</value>
   <data name="Rotation_CouldNotEnableUsing" xml:space="preserve">
     <value>Não foi possível ativar {0} usando {1}.</value>
   </data>
-  <data name="Path_NotAttempted" xml:space="preserve">
-    <value>Não tentado</value>
-  </data>
-  <data name="Path_FAILEDAutoDutyPluginNotFoundOrNot" xml:space="preserve">
-    <value>FALHOU: Plugin AutoDuty não encontrado ou não carregado</value>
-  </data>
-  <data name="Path_OKTerritoryPathSelectionSavedAndVerified" xml:space="preserve">
-    <value>OK: Território={0}, Caminho={1} ({2}); seleção salva e verificada</value>
-  </data>
-  <data name="Path_FAILED" xml:space="preserve">
-    <value>FALHOU: {0}</value>
-  </data>
   <data name="Conflict_StartupWasStoppedBeforeBossModCleanup" xml:space="preserve">
     <value>A inicialização foi interrompida antes da limpeza BossMod.</value>
   </data>
@@ -1577,12 +1347,6 @@ MOGTOME continuou executando. Clique uma vez na janela de aviso para fechá-la o
     <value>{0}
 
 Use o botão da janela de aviso para tentar desativar novamente ou feche o aviso e continue.</value>
-  </data>
-  <data name="Conflict_WasEnabledAndHasBeenAutoDisabled2" xml:space="preserve">
-    <value>{0} estava ativado e foi desativado automaticamente para o modo ADS.</value>
-  </data>
-  <data name="Conflict_IsStillEnabledADSModeExpects" xml:space="preserve">
-    <value>{0} continua ativado. O modo ADS espera {1}.</value>
   </data>
   <data name="Blocker_WaitingForMatchingDutyIdentity" xml:space="preserve">
     <value>aguardando identidade correspondente da instância</value>
@@ -1653,23 +1417,6 @@ Use o botão da janela de aviso para tentar desativar novamente ou feche o aviso
   <data name="Config_SelectedID" xml:space="preserve">
     <value>  Selecionado: {0} {1} (ID: {2})</value>
   </data>
-  <data name="Main_ForceAutoDutyToSelectModeLoopingDuty" xml:space="preserve">
-    <value>Forçar AutoDuty a selecionar:
-Mode: Looping
-Duty Mode: Regular
-Duty: The Praetorium (1044)
-Path: {0}
-
-Registra a estrutura completa AutoDuty no log Dalamud.</value>
-  </data>
-  <data name="Main_TestPathIndexDiscoveryMethodsComparesDictionaryPaths" xml:space="preserve">
-    <value>Testar métodos de descoberta de índices de caminho.
-Compara DictionaryPaths com PathSelectionsByPath.
-Resultados registrados no log Dalamud.</value>
-  </data>
-  <data name="Main_DumpAutoDutyConfigurationStructureToDalamudLog" xml:space="preserve">
-    <value>Registrar a estrutura Configuration do AutoDuty no log Dalamud.</value>
-  </data>
   <data name="Plugin_ScrollDownToTheDumpsterFireChannel" xml:space="preserve">
     <value>Role até o canal &quot;The Dumpster Fire&quot; para discutir problemas e sugestões específicos de plugins.</value>
   </data>
@@ -1694,17 +1441,11 @@ Resultados registrados no log Dalamud.</value>
   <data name="Warning_TwistOfFayteConflict" xml:space="preserve">
     <value>Conflito Twist of Fayte</value>
   </data>
-  <data name="Warning_AutoDutyConflict" xml:space="preserve">
-    <value>Conflito AutoDuty</value>
-  </data>
   <data name="Warning_PluginConflict" xml:space="preserve">
     <value>Conflito de plugin</value>
   </data>
   <data name="Warning_DisableTwistOfFayte" xml:space="preserve">
     <value>Desativar TwistOfFayte</value>
-  </data>
-  <data name="Warning_DisableAutoDuty" xml:space="preserve">
-    <value>Desativar AutoDuty</value>
   </data>
   <data name="Chat_MOGTOMEStoppedAndClearedPendingStartAnd" xml:space="preserve">
     <value>[MOGTOME] Parado; início pendente e estado de parada após a próxima foram limpos.</value>
@@ -1763,20 +1504,8 @@ Resultados registrados no log Dalamud.</value>
   <data name="Chat_MOGTOMEWarningFailedToSendContinuingStartup" xml:space="preserve">
     <value>[MOGTOME] Aviso: falha ao enviar {0}; continuando inicialização.</value>
   </data>
-  <data name="DutyAutomationService_AIDutySolverADSExperimentalModeIs" xml:space="preserve">
-    <value>O modo experimental AI Duty Solver (ADS) está ativado, mas ADS não está carregado.</value>
-  </data>
-  <data name="DutyAutomationService_AutoDutyIsStillInitializingOrFaultedRetry" xml:space="preserve">
-    <value>AutoDuty ainda está inicializando ou falhou; tente MOGTOME novamente após estabilizar o login</value>
-  </data>
-  <data name="DutyAutomationService_BundledPraetoriumPathsCouldNotBeInstalled" xml:space="preserve">
-    <value>Não foi possível instalar os caminhos Praetorium incluídos no AutoDuty.</value>
-  </data>
   <data name="DutyAutomationService_ADSDidNotHandleAdsEnterinnAfter" xml:space="preserve">
     <value>ADS não atendeu /ads enterinn após o reparo. Verifique se ADS está instalado e carregado.</value>
-  </data>
-  <data name="Chat_MOGTOMEAutoDutyPreparationFailed" xml:space="preserve">
-    <value>[MOGTOME] Falha na preparação AutoDuty: {0}</value>
   </data>
   <data name="Chat_MOGTOMEPraetoriumCallbackTest" xml:space="preserve">
     <value>[MOGTOME] Teste de callback Praetorium: {0}</value>
@@ -2354,10 +2083,6 @@ Resultados registrados no log Dalamud.</value>
   <data name="This log has reached Dalamud&apos;s 100 MiB limit. Logging may have stopped, so recent activity may be missing and this log may not help troubleshoot your current issue." xml:space="preserve"><value>Este log atingiu o limite de 100 MiB do Dalamud. O registro pode ter parado; atividades recentes podem estar ausentes e o log pode não ajudar a diagnosticar o problema atual.</value></data>
   <data name="Open Export Folder" xml:space="preserve"><value>Abra a pasta de exportação</value></data>
   <data name="Main_TeamLeader" xml:space="preserve"><value>Líder do grupo</value></data>
-  <data name="Warning_AutoDutyDisabled" xml:space="preserve"><value>AutoDuty desativado</value></data>
-  <data name="Warning_AutoDutyMiniGuidance" xml:space="preserve"><value>{0}
-
-Use /ads mini para ativar ou desativar AutoDuty manualmente.</value></data>
   <data name="Open XA Slave log tools" xml:space="preserve"><value>Abrir ferramentas de log do XA Slave</value></data>
   <data name="Opens XA Slave's Utility &gt; XA Mods panel, which contains Dalamud Log Cleaner." xml:space="preserve"><value>Abre o painel Utility &gt; XA Mods do XA Slave, que contém o Dalamud Log Cleaner.</value></data>
   <data name="XA Slave log tools could not be opened." xml:space="preserve"><value>Não foi possível abrir as ferramentas de log do XA Slave.</value></data>
@@ -2407,7 +2132,6 @@ Abra os depósitos para atualizar as quantidades registradas.</value></data>
   <data name="Engine_TomestoneTotalUnavailable" xml:space="preserve"><value>Total de tomestones atuais indisponível. Automação parada; inicie novamente quando os dados de inventário e troca estiverem prontos.</value></data>
   <data name="Engine_TomestoneTargetReached" xml:space="preserve"><value>Meta de tomestones atingida: {0}/{1} possuídos ({2}).</value></data>
   <data name="Plugin_XaDatabaseFarmingWarning" xml:space="preserve"><value>XA Database não está carregado. O farm pode continuar; as quantidades registradas no armazenamento estão indisponíveis. Carregue antes de comprar.</value></data>
-  <data name="Automation_AutoDutyNotReady" xml:space="preserve"><value>AutoDuty não está pronto: {0}</value></data>
   <data name="Auto" xml:space="preserve"><value>Automático</value></data>
   <data name="Picker" xml:space="preserve"><value>Seletor</value></data>
   <data name="Default" xml:space="preserve"><value>Padrão</value></data>

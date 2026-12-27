@@ -215,7 +215,7 @@ public sealed class MogtomeDadIpcService : IDisposable
     private bool IsReadyForStart() => plugin.Engine != null && ReadMissingDependencies(allowHostCleanup: true).Length == 0;
 
     private string ReadMissingDependencies(bool allowHostCleanup)
-        => GameHelpers.MissingAutomationDependencies(plugin.BossModIPC, requireDatabase: false, allowHostCleanup: allowHostCleanup);
+        => DutyAutomationService.MissingDutyDependencies(plugin.BossModIPC, allowHostCleanup);
 
     private void PublishIfChanged(bool force = false)
     {

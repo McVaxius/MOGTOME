@@ -33,18 +33,6 @@
   <data name="Config_Advanced" xml:space="preserve">
     <value>高级</value>
   </data>
-  <data name="Config_BackendMode" xml:space="preserve">
-    <value>后端模式</value>
-  </data>
-  <data name="Config_UseADSPrimaryBackend" xml:space="preserve">
-    <value>使用 ADS（主要后端）</value>
-  </data>
-  <data name="Config_ADSHandlesDutyAutomationAndInnReturn" xml:space="preserve">
-    <value>ADS 负责自动执行任务和返回旅馆。AutoDuty 是备选后端。</value>
-  </data>
-  <data name="Config_AutoDutyIsTheAlternativeDutyBackendADS" xml:space="preserve">
-    <value>AutoDuty 是备选任务后端。只有选择 ADS 模式或请求 /mog inn 时才需要 ADS。</value>
-  </data>
   <data name="Config_RequiredPlugins" xml:space="preserve">
     <value>必需插件</value>
   </data>
@@ -105,9 +93,6 @@
   <data name="Config_MOGTOMERunsXaSkipcutscenesOnBeforeEvery" xml:space="preserve">
     <value>MOGTOME 在每次手动启动前运行 /xa skipcutscenes on。</value>
   </data>
-  <data name="Config_OptionalEnablesMogInnDelegation" xml:space="preserve">
-    <value>可选。允许委托执行 /mog inn。</value>
-  </data>
   <data name="Config_OptionalPlugins" xml:space="preserve">
     <value>可选插件</value>
   </data>
@@ -138,35 +123,11 @@
   <data name="Config_ConflictingPlugins" xml:space="preserve">
     <value>冲突插件</value>
   </data>
-  <data name="Config_AutoDutyPath" xml:space="preserve">
-    <value>AutoDuty 路径</value>
-  </data>
-  <data name="Config_PraetoriumPathINSTALLED" xml:space="preserve">
-    <value>Praetorium 路径：已安装（{0}）</value>
-  </data>
-  <data name="Config_PraetoriumPathNOTFOUND" xml:space="preserve">
-    <value>Praetorium 路径：未找到（{0}）</value>
-  </data>
-  <data name="Config_InstallBundledPraetoriumPaths" xml:space="preserve">
-    <value>安装内置 Praetorium 路径</value>
-  </data>
-  <data name="Config_ThisCopiesTheBundledW2WPraetoriumPath" xml:space="preserve">
-    <value>将 MOGTOME 数据文件夹中的内置 W2W Praetorium 路径文件复制到 AutoDuty 路径文件夹。</value>
-  </data>
-  <data name="Config_ADSIsOptionalInAutoDutyModeMog" xml:space="preserve">
-    <value>AutoDuty 模式下 ADS 可选；明确请求 /mog inn 时需要 ADS。</value>
-  </data>
   <data name="Config_ADSModeNotes" xml:space="preserve">
     <value>ADS 模式说明</value>
   </data>
-  <data name="Config_ADSModeDisablesAutoDutyImmediatelyAndAgain" xml:space="preserve">
-    <value>ADS 模式会立即禁用 AutoDuty，并在启动时再次禁用。排队使用 ADS 控制和直接注册任务查找器。</value>
-  </data>
   <data name="Config_RepairInnLeaveSwitchToAdsNpcrepair" xml:space="preserve">
     <value>修理、旅馆和离开改为使用 /ads npcrepair、/ads selfrepair、/ads enterinn 和 /ads leave。</value>
-  </data>
-  <data name="Config_TheCheckboxChangesTheDutyBackendADS" xml:space="preserve">
-    <value>此复选框更改任务后端。只有选择 ADS 模式时才需要 ADS。</value>
   </data>
   <data name="Config_OK" xml:space="preserve">
     <value>[OK]</value>
@@ -226,21 +187,6 @@ Dalamud Settings &gt; Experimental &gt; Custom Plugin Repositories</value>
   <data name="Config_StepOf" xml:space="preserve">
     <value>第 {0}/{1} 步：{2}</value>
   </data>
-  <data name="Config_ADSIsThePrimaryMOGTOMEBackendAutoDuty" xml:space="preserve">
-    <value>ADS 是 MOGTOME 的主要后端，AutoDuty 仍是备选。此选择只更改 MOGTOME 保存的后端设置。</value>
-  </data>
-  <data name="Config_ADSPrimaryBackend" xml:space="preserve">
-    <value>ADS（主要后端）</value>
-  </data>
-  <data name="Config_AutoDutyAlternativeBackend" xml:space="preserve">
-    <value>AutoDuty（备选后端）</value>
-  </data>
-  <data name="Config_ADSMustBeLoadedForThisSelection" xml:space="preserve">
-    <value>此选择需要已加载的 ADS。</value>
-  </data>
-  <data name="Config_AutoDutyAndTheSelectedPraetoriumPathMust" xml:space="preserve">
-    <value>此选择需要 AutoDuty 和选定的 Praetorium 路径。</value>
-  </data>
   <data name="Config_ChooseTheCombatProviderMOGTOMEShouldRequest" xml:space="preserve">
     <value>选择 MOGTOME 为所选后端使用的战斗提供者。</value>
   </data>
@@ -277,17 +223,8 @@ Dalamud Settings &gt; Experimental &gt; Custom Plugin Repositories</value>
   <data name="Config_Next" xml:space="preserve">
     <value>下一步</value>
   </data>
-  <data name="Config_ADSSelectedBackend" xml:space="preserve">
-    <value>ADS（选定后端）</value>
-  </data>
-  <data name="Config_AutoDutyPlusSelectedPraetoriumPath" xml:space="preserve">
-    <value>AutoDuty 与选定的 Praetorium 路径</value>
-  </data>
   <data name="Config_LoadADS" xml:space="preserve">
     <value>加载 ADS。</value>
-  </data>
-  <data name="Config_LoadAutoDutyAndInstallTheSelectedPraetorium" xml:space="preserve">
-    <value>加载 AutoDuty 并安装选定的 Praetorium 路径。</value>
   </data>
   <data name="Config_LoadTheProviderSelectedInStepRSR" xml:space="preserve">
     <value>加载第 2 步选择的提供者；RSR 还需要 BMR 或 VBM。</value>
@@ -301,17 +238,8 @@ Dalamud Settings &gt; Experimental &gt; Custom Plugin Repositories</value>
   <data name="Config_LoadYesAlreadyForDialogs" xml:space="preserve">
     <value>加载 YesAlready 以处理对话框。</value>
   </data>
-  <data name="Config_OperatorClickedOnlyCopiesMOGTOMESBundled" xml:space="preserve">
-    <value>仅在操作员点击时执行：将 MOGTOME 内置文件复制到 AutoDuty 路径文件夹。</value>
-  </data>
   <data name="Config_LifestreamAndTextAdvanceAreOptionalAndDo" xml:space="preserve">
     <value>Lifestream 和 TextAdvance 均可选，不影响这些检查。</value>
-  </data>
-  <data name="Config_ADSPrimary" xml:space="preserve">
-    <value>ADS（主要）</value>
-  </data>
-  <data name="Config_AutoDutyAlternative" xml:space="preserve">
-    <value>AutoDuty（备选）</value>
   </data>
   <data name="Config_Backend2" xml:space="preserve">
     <value>后端：{0}</value>
@@ -410,19 +338,10 @@ Dalamud Settings &gt; Experimental &gt; Custom Plugin Repositories</value>
     <value>返回入口延迟（秒）</value>
   </data>
   <data name="Config_ReturnToEntranceDelayHelp" xml:space="preserve">
-    <value>在活动任务中检测到死亡后开始计时，即使返回提示已最小化也会继续。确认全队团灭后会跳过当前死亡的延迟，即使其他成员先复活。延迟结束或确认团灭后，可见的 Return 提示会在下次正常更新时接受；最小化的提示会重新打开，并在随后一次更新时检查。默认：60 秒；最小：1 秒。适用于 ADS 和 AutoDuty。复活及移动到封锁区域仍立即处理。</value>
+    <value>在活动任务中检测到死亡后开始计时，即使返回提示已最小化也会继续。确认全队团灭后会跳过当前死亡的延迟，即使其他成员先复活。延迟结束或确认团灭后，可见的 Return 提示会在下次正常更新时接受；最小化的提示会重新打开，并在随后一次更新时检查。默认：60 秒；最小：1 秒。复活及移动到封锁区域仍立即处理。</value>
   </data>
   <data name="Config_CurrentPraetoriumRunCountSetToFor" xml:space="preserve">
     <value>当前 Praetorium 完成次数。当天首次运行请设为 0。</value>
-  </data>
-  <data name="Config_PraetoriumAutoDutyPath" xml:space="preserve">
-    <value>Praetorium AutoDuty 路径</value>
-  </data>
-  <data name="Config_BundledWithMOGTOMEAndCopiedIntoAutoDuty" xml:space="preserve">
-    <value>随 MOGTOME 提供，在启动或安装时复制到 AutoDuty 路径文件夹。默认：phecda。</value>
-  </data>
-  <data name="Config_ADSModeIgnoresAutoDutyPathSelection" xml:space="preserve">
-    <value>ADS 模式忽略 AutoDuty 路径选择。</value>
   </data>
   <data name="Config_PraetoriumThreshold" xml:space="preserve">
     <value>Praetorium 切换阈值</value>
@@ -532,9 +451,6 @@ Dalamud Settings &gt; Experimental &gt; Custom Plugin Repositories</value>
   <data name="Config_ADSRepairCommand" xml:space="preserve">
     <value>- ADS 修理命令：{0}</value>
   </data>
-  <data name="Config_AutoDutyModeRepairMETHODSelfNPCIs" xml:space="preserve">
-    <value>- AutoDuty 模式：修理方式（自行/NPC）在 AutoDuty 设置中配置；返回旅馆使用 /ads enterinn</value>
-  </data>
   <data name="Config_Status" xml:space="preserve">
     <value>状态：</value>
   </data>
@@ -567,9 +483,6 @@ Dalamud Settings &gt; Experimental &gt; Custom Plugin Repositories</value>
   </data>
   <data name="Config_ADSPraetoriumOnlyEveryParticipatingClientMust" xml:space="preserve">
     <value>仅限 ADS/Praetorium。每个参与客户端必须在本地启用。成功或任何失败后 MOGTOME 都会交回 ADS。</value>
-  </data>
-  <data name="Config_AvailableOnlyWhenADSIsTheSelected" xml:space="preserve">
-    <value>仅在选择 ADS 后端时可用；保存的选项在 AutoDuty 模式下不生效。</value>
   </data>
   <data name="Config_Debug" xml:space="preserve">
     <value>调试</value>
@@ -651,19 +564,8 @@ Dalamud Settings &gt; Experimental &gt; Custom Plugin Repositories</value>
   <data name="Main_MainWindowSettings" xml:space="preserve">
     <value>主窗口设置</value>
   </data>
-  <data name="Main_AIDutySolverADS" xml:space="preserve">
-    <value>AI Duty Solver (ADS)</value>
-  </data>
-  <data name="Main_DutyBackendSelectorEnablingADSImmediatelySends" xml:space="preserve">
-    <value>任务后端选择。
-启用 ADS 会立即发送 /xldisableplugin AutoDuty。
-AutoDuty 模式下 ADS 可选，仅在请求 /mog inn 时使用。</value>
-  </data>
   <data name="Main_ADSDutyBackendActiveADSAlsoHandles" xml:space="preserve">
     <value>ADS 任务后端已启用。ADS 也负责进入旅馆。</value>
-  </data>
-  <data name="Main_AutoDutyDutyBackendActiveADSIsOptional" xml:space="preserve">
-    <value>AutoDuty 任务后端已启用。/mog inn 可选择使用 ADS。</value>
   </data>
   <data name="Main_DutyInformation" xml:space="preserve">
     <value>任务信息</value>
@@ -694,72 +596,6 @@ AutoDuty 模式下 ADS 可选，仅在请求 /mog inn 时使用。</value>
   </data>
   <data name="Main_DebugTools" xml:space="preserve">
     <value>调试工具</value>
-  </data>
-  <data name="Main_FORCEPATHSELECTION" xml:space="preserve">
-    <value>强制选择路径</value>
-  </data>
-  <data name="Main_Result" xml:space="preserve">
-    <value>结果：{0}</value>
-  </data>
-  <data name="Main_TESTPATHINDEX" xml:space="preserve">
-    <value>测试路径索引</value>
-  </data>
-  <data name="Main_LogADStructure" xml:space="preserve">
-    <value>记录 AD 结构</value>
-  </data>
-  <data name="Main_DumpAutoDutyPluginStructureToDalamudLog" xml:space="preserve">
-    <value>将 AutoDuty 插件结构写入 Dalamud 日志以供研究。</value>
-  </data>
-  <data name="Main_LogConfig" xml:space="preserve">
-    <value>记录设置</value>
-  </data>
-  <data name="Main_LogActions" xml:space="preserve">
-    <value>记录动作</value>
-  </data>
-  <data name="Main_DumpAutoDutyActionsListCurrentlyEmptyBut" xml:space="preserve">
-    <value>记录 AutoDuty Actions 列表（当前为空，但会显示结构）。</value>
-  </data>
-  <data name="Main_LogManager" xml:space="preserve">
-    <value>记录管理器</value>
-  </data>
-  <data name="Main_DumpAutoDutyActionsManagerContainsActionsListWithCommand" xml:space="preserve">
-    <value>记录 AutoDuty ActionsManager（包含带命令定义的 actionsList）。</value>
-  </data>
-  <data name="Main_ExplorePaths" xml:space="preserve">
-    <value>探索路径</value>
-  </data>
-  <data name="Main_ExploreDifferentLocationsForPathDataConfiguration" xml:space="preserve">
-    <value>探索路径数据的不同位置（Configuration、MainWindow 等）。</value>
-  </data>
-  <data name="Main_LogTuples" xml:space="preserve">
-    <value>记录元组</value>
-  </data>
-  <data name="Main_IterateThroughActionsListAndLogEachTuple" xml:space="preserve">
-    <value>遍历 actionsList 并记录每个元组的内容（命令定义）。</value>
-  </data>
-  <data name="Main_PathSelections" xml:space="preserve">
-    <value>路径选择</value>
-  </data>
-  <data name="Main_ExplorePathSelectionsByPathDictionaryTerritoryPathMappings" xml:space="preserve">
-    <value>探索 PathSelectionsByPath 字典（区域 → 路径）。</value>
-  </data>
-  <data name="Main_CheckCurrent" xml:space="preserve">
-    <value>检查当前选择</value>
-  </data>
-  <data name="Main_CheckWhatPathAutoDutyCurrentlyHasSelected" xml:space="preserve">
-    <value>检查 AutoDuty 当前选择的路径。</value>
-  </data>
-  <data name="Main_FindMethods" xml:space="preserve">
-    <value>查找方法</value>
-  </data>
-  <data name="Main_FindSaveApplyLoadMethodsInAutoDuty" xml:space="preserve">
-    <value>查找 AutoDuty 中的 Save/Apply/Load 方法。</value>
-  </data>
-  <data name="Main_ConfigFields" xml:space="preserve">
-    <value>设置字段</value>
-  </data>
-  <data name="Main_FindActualConfigFieldNamesForPath" xml:space="preserve">
-    <value>查找路径选择的实际设置字段名称。</value>
   </data>
   <data name="Main_CheckRepair" xml:space="preserve">
     <value>检查修理</value>
@@ -796,9 +632,6 @@ AutoDuty 模式下 ADS 可选，仅在请求 /mog inn 时使用。</value>
   </data>
   <data name="Main_QuestIDs" xml:space="preserve">
     <value>任务 ID：{0}</value>
-  </data>
-  <data name="Main_ADSModeActiveAutoDutyReflectionPathDebug" xml:space="preserve">
-    <value>ADS 模式已启用。AutoDuty 反射与路径调试工具已隐藏。</value>
   </data>
   <data name="Main_LeaderRuntime" xml:space="preserve">
     <value>队长（运行时）：{0}</value>
@@ -1094,9 +927,6 @@ AutoDuty 模式下 ADS 可选，仅在请求 /mog inn 时使用。</value>
   <data name="WarningText_DoNotRunDalamudFromTheSame" xml:space="preserve">
     <value>(2) 不要从同一个文件夹多次运行 Dalamud。多客户端运行时可能崩溃。</value>
   </data>
-  <data name="WarningText_AUTODUTYRSRNavmeshSometimesWILLHaveRace" xml:space="preserve">
-    <value>AUTODUTY/RSR/navmesh 有时会发生竞争或死锁，并在有或没有错误提示的情况下退出游戏。</value>
-  </data>
   <data name="WarningText_YouWillNeedToUseMultiInstall" xml:space="preserve">
     <value>需要使用多个独立安装文件夹来解决此问题。</value>
   </data>
@@ -1114,18 +944,6 @@ AutoDuty 模式下 ADS 可选，仅在请求 /mog inn 时使用。</value>
   </data>
   <data name="WarningText_NowForSomeTipsAndTricksFor" xml:space="preserve">
     <value>接下来是 MOGTOME 使用技巧。</value>
-  </data>
-  <data name="WarningText_IfYouAreSelfRepairingSetRepair" xml:space="preserve">
-    <value>1. 如果自行修理，请在选定的后端插件中设置较高的修理百分比。</value>
-  </data>
-  <data name="WarningText_AutoDutyRepairIsStillWeirdSometimesADS" xml:space="preserve">
-    <value>AutoDuty 修理有时仍然不正常。ADS 模式使用自己的修理命令，需要测试。</value>
-  </data>
-  <data name="WarningText_MakeAnAutoDutyProfileJustForThis" xml:space="preserve">
-    <value>2. 为此用途单独创建 AutoDuty 配置，并在 ADS 模式关闭时启动前选择它。</value>
-  </data>
-  <data name="WarningText_MOGTOMEChangesSomeSettingsSoThisKeeps" xml:space="preserve">
-    <value>MOGTOME 会更改一些设置，独立配置可以保护你的练级等配置。</value>
   </data>
   <data name="WarningText_JoinTheAutoPartyDiscordHttpsDiscordGg" xml:space="preserve">
     <value>3. 加入 AutoParty Discord -&gt; https://discord.gg/KyfyAzG6</value>
@@ -1169,9 +987,6 @@ AutoDuty 模式下 ADS 可选，仅在请求 /mog inn 时使用。</value>
   <data name="Engine_PreparingADS" xml:space="preserve">
     <value>准备 ADS...</value>
   </data>
-  <data name="Engine_PreparingAutoDuty" xml:space="preserve">
-    <value>准备 AutoDuty...</value>
-  </data>
   <data name="Engine_ResumingInsideDuty" xml:space="preserve">
     <value>在任务内恢复...</value>
   </data>
@@ -1211,9 +1026,6 @@ AutoDuty 模式下 ADS 可选，仅在请求 /mog inn 时使用。</value>
   <data name="Engine_WaitingForLeader" xml:space="preserve">
     <value>等待队长 — #{0}（{1}）</value>
   </data>
-  <data name="Engine_WaitingForLeader2" xml:space="preserve">
-    <value>等待队长 — #{0}</value>
-  </data>
   <data name="Engine_DelayedRequeueInProgress" xml:space="preserve">
     <value>延迟重新排队中...</value>
   </data>
@@ -1235,23 +1047,14 @@ AutoDuty 模式下 ADS 可选，仅在请求 /mog inn 时使用。</value>
   <data name="Engine_QueueingRegistered" xml:space="preserve">
     <value>排队：{0}（已注册，{1}）</value>
   </data>
-  <data name="Engine_QueueingRegistered2" xml:space="preserve">
-    <value>排队：{0}（已注册）</value>
-  </data>
   <data name="Engine_QueueingContentsFinderRetryCooldownS" xml:space="preserve">
     <value>排队：{0}（ContentsFinder 重试冷却 {1:F0}秒，{2}）</value>
   </data>
   <data name="Engine_QueueingWaitingForQueueRegistrationS" xml:space="preserve">
     <value>排队：{0}（等待注册 {1:F0}/{2:F0}秒，{3}）</value>
   </data>
-  <data name="Engine_QueueingWaitingForQueueRegistrationS2" xml:space="preserve">
-    <value>排队：{0}（等待注册 {1:F0}/{2:F0}秒）</value>
-  </data>
   <data name="Engine_QueueingWaiting" xml:space="preserve">
     <value>排队：{0}（等待中，{1}）</value>
-  </data>
-  <data name="Engine_QueueingWaiting2" xml:space="preserve">
-    <value>排队：{0}（等待中...）</value>
   </data>
   <data name="Engine_LeaveBlocked" xml:space="preserve">
     <value>{0} — 离开被阻止（{1}）</value>
@@ -1280,14 +1083,8 @@ AutoDuty 模式下 ADS 可选，仅在请求 /mog inn 时使用。</value>
   <data name="Engine_ContentsFinderQueueCooldownS" xml:space="preserve">
     <value>ContentsFinder 排队冷却：{0}（{1:F0}秒，{2}）</value>
   </data>
-  <data name="Engine_ContentsFinderQueueCooldownS2" xml:space="preserve">
-    <value>ContentsFinder 排队冷却：{0}（{1:F0}秒）</value>
-  </data>
   <data name="Engine_Value" xml:space="preserve">
     <value>{0}：{1}（{2} / {3}）</value>
-  </data>
-  <data name="Engine_Value2" xml:space="preserve">
-    <value>{0}：{1}</value>
   </data>
   <data name="Engine_WaitingForPeopleVisible" xml:space="preserve">
     <value>等待小队人数达到 {1}–4（可见 {0}）</value>
@@ -1318,9 +1115,6 @@ AutoDuty 模式下 ADS 可选，仅在请求 /mog inn 时使用。</value>
   </data>
   <data name="Engine_LeaveRequestedViaADSAttemptWaitingFor" xml:space="preserve">
     <value>通过 ADS 请求离开（尝试 #{0}）— 等待切换区域</value>
-  </data>
-  <data name="Engine_LeaveRequestedAttemptWaitingForZoneOut" xml:space="preserve">
-    <value>已请求离开（尝试 #{0}）— 等待切换区域</value>
   </data>
   <data name="Engine_PluginUnloadedOrReloaded" xml:space="preserve">
     <value>插件已卸载或重新加载。</value>
@@ -1379,9 +1173,6 @@ AutoDuty 模式下 ADS 可选，仅在请求 /mog inn 时使用。</value>
   <data name="Startup_HandoffRetryBackoffUntil" xml:space="preserve">
     <value>控制移交重试等待至 {0:HH:mm:ss}</value>
   </data>
-  <data name="Startup_AdStartWasNotHandled" xml:space="preserve">
-    <value>/ad start 未被处理</value>
-  </data>
   <data name="Startup_ADSStartDutyFromInsideAccepted" xml:space="preserve">
     <value>ADS.StartDutyFromInside 已接受</value>
   </data>
@@ -1408,9 +1199,6 @@ AutoDuty 模式下 ADS 可选，仅在请求 /mog inn 时使用。</value>
   </data>
   <data name="Startup_RestartingReadinessDelayWithSRetryBackoff" xml:space="preserve">
     <value>{0}；重新开始就绪延迟，并等待5秒重试</value>
-  </data>
-  <data name="Automation_AutoDutyPreparationFailed" xml:space="preserve">
-    <value>AutoDuty 准备失败：{0}</value>
   </data>
   <data name="Automation_QueueLeader" xml:space="preserve">
     <value>排队队长</value>
@@ -1466,12 +1254,6 @@ AutoDuty 模式下 ADS 可选，仅在请求 /mog inn 时使用。</value>
   <data name="Automation_ADSMissing" xml:space="preserve">
     <value>缺少 ADS</value>
   </data>
-  <data name="Automation_ADSInnReady" xml:space="preserve">
-    <value>ADS 旅馆就绪</value>
-  </data>
-  <data name="Automation_Value" xml:space="preserve">
-    <value>{0} / {1}</value>
-  </data>
   <data name="Engine_ManualStop" xml:space="preserve">
     <value>手动停止。</value>
   </data>
@@ -1526,18 +1308,6 @@ AutoDuty 模式下 ADS 可选，仅在请求 /mog inn 时使用。</value>
   <data name="Rotation_CouldNotEnableUsing" xml:space="preserve">
     <value>无法通过 {1} 启用 {0}。</value>
   </data>
-  <data name="Path_NotAttempted" xml:space="preserve">
-    <value>尚未尝试</value>
-  </data>
-  <data name="Path_FAILEDAutoDutyPluginNotFoundOrNot" xml:space="preserve">
-    <value>失败：未找到或未加载 AutoDuty 插件</value>
-  </data>
-  <data name="Path_OKTerritoryPathSelectionSavedAndVerified" xml:space="preserve">
-    <value>OK: Territory={0}, Path={1} ({2}); 选择已保存并验证</value>
-  </data>
-  <data name="Path_FAILED" xml:space="preserve">
-    <value>失败：{0}</value>
-  </data>
   <data name="Conflict_StartupWasStoppedBeforeBossModCleanup" xml:space="preserve">
     <value>BossMod 清理前启动已停止。</value>
   </data>
@@ -1577,12 +1347,6 @@ MOGTOME 继续运行。点击一次警告窗口可关闭；如果插件再次启
     <value>{0}
 
 使用警告窗口按钮再次尝试禁用，或关闭警告后继续。</value>
-  </data>
-  <data name="Conflict_WasEnabledAndHasBeenAutoDisabled2" xml:space="preserve">
-    <value>{0} 已启用，现已为 ADS 模式自动禁用。</value>
-  </data>
-  <data name="Conflict_IsStillEnabledADSModeExpects" xml:space="preserve">
-    <value>{0} 仍已启用。ADS 模式要求 {1}。</value>
   </data>
   <data name="Blocker_WaitingForMatchingDutyIdentity" xml:space="preserve">
     <value>等待匹配的任务标识</value>
@@ -1653,23 +1417,6 @@ MOGTOME 继续运行。点击一次警告窗口可关闭；如果插件再次启
   <data name="Config_SelectedID" xml:space="preserve">
     <value>  已选择：{0} {1}（ID: {2}）</value>
   </data>
-  <data name="Main_ForceAutoDutyToSelectModeLoopingDuty" xml:space="preserve">
-    <value>强制 AutoDuty 选择：
-Mode: Looping
-Duty Mode: Regular
-Duty: The Praetorium (1044)
-Path: {0}
-
-将完整 AutoDuty 结构写入 Dalamud 日志。</value>
-  </data>
-  <data name="Main_TestPathIndexDiscoveryMethodsComparesDictionaryPaths" xml:space="preserve">
-    <value>测试路径索引查找方法。
-比较 DictionaryPaths 与 PathSelectionsByPath。
-结果写入 Dalamud 日志。</value>
-  </data>
-  <data name="Main_DumpAutoDutyConfigurationStructureToDalamudLog" xml:space="preserve">
-    <value>将 AutoDuty Configuration 结构写入 Dalamud 日志。</value>
-  </data>
   <data name="Plugin_ScrollDownToTheDumpsterFireChannel" xml:space="preserve">
     <value>请滚动到 "The Dumpster Fire" 频道反馈插件相关问题和建议。</value>
   </data>
@@ -1694,17 +1441,11 @@ Path: {0}
   <data name="Warning_TwistOfFayteConflict" xml:space="preserve">
     <value>Twist of Fayte 冲突</value>
   </data>
-  <data name="Warning_AutoDutyConflict" xml:space="preserve">
-    <value>AutoDuty 冲突</value>
-  </data>
   <data name="Warning_PluginConflict" xml:space="preserve">
     <value>插件冲突</value>
   </data>
   <data name="Warning_DisableTwistOfFayte" xml:space="preserve">
     <value>禁用 TwistOfFayte</value>
-  </data>
-  <data name="Warning_DisableAutoDuty" xml:space="preserve">
-    <value>禁用 AutoDuty</value>
   </data>
   <data name="Chat_MOGTOMEStoppedAndClearedPendingStartAnd" xml:space="preserve">
     <value>[MOGTOME] 已停止并清除待启动及下次成功后停止状态。</value>
@@ -1763,20 +1504,8 @@ Path: {0}
   <data name="Chat_MOGTOMEWarningFailedToSendContinuingStartup" xml:space="preserve">
     <value>[MOGTOME] 警告：发送 {0} 失败；继续启动。</value>
   </data>
-  <data name="DutyAutomationService_AIDutySolverADSExperimentalModeIs" xml:space="preserve">
-    <value>AI Duty Solver（ADS）实验模式已启用，但 ADS 未加载。</value>
-  </data>
-  <data name="DutyAutomationService_AutoDutyIsStillInitializingOrFaultedRetry" xml:space="preserve">
-    <value>AutoDuty 仍在初始化或处于故障状态；请在登录稳定后重试 MOGTOME</value>
-  </data>
-  <data name="DutyAutomationService_BundledPraetoriumPathsCouldNotBeInstalled" xml:space="preserve">
-    <value>无法将内置 Praetorium 路径安装到 AutoDuty。</value>
-  </data>
   <data name="DutyAutomationService_ADSDidNotHandleAdsEnterinnAfter" xml:space="preserve">
     <value>修理后 ADS 未处理 /ads enterinn。请确认 ADS 已安装并加载。</value>
-  </data>
-  <data name="Chat_MOGTOMEAutoDutyPreparationFailed" xml:space="preserve">
-    <value>[MOGTOME] AutoDuty 准备失败：{0}</value>
   </data>
   <data name="Chat_MOGTOMEPraetoriumCallbackTest" xml:space="preserve">
     <value>[MOGTOME] Praetorium 回调测试：{0}</value>
@@ -2204,10 +1933,6 @@ Path: {0}
   <data name="This log has reached Dalamud&apos;s 100 MiB limit. Logging may have stopped, so recent activity may be missing and this log may not help troubleshoot your current issue." xml:space="preserve"><value>此日志已达到 Dalamud 的 100 MiB 上限。日志记录可能已停止，最近的活动可能缺失，因此可能无法帮助诊断当前问题。</value></data>
   <data name="Open Export Folder" xml:space="preserve"><value>打开导出文件夹</value></data>
   <data name="Main_TeamLeader" xml:space="preserve"><value>队长</value></data>
-  <data name="Warning_AutoDutyDisabled" xml:space="preserve"><value>AutoDuty 已禁用</value></data>
-  <data name="Warning_AutoDutyMiniGuidance" xml:space="preserve"><value>{0}
-
-使用 /ads mini 可手动启用或禁用 AutoDuty。</value></data>
   <data name="Open XA Slave log tools" xml:space="preserve"><value>打开XA Slave日志工具</value></data>
   <data name="Opens XA Slave's Utility &gt; XA Mods panel, which contains Dalamud Log Cleaner." xml:space="preserve"><value>打开XA Slave的Utility &gt; XA Mods面板，其中包含Dalamud Log Cleaner。</value></data>
   <data name="XA Slave log tools could not be opened." xml:space="preserve"><value>无法打开XA Slave日志工具。</value></data>
@@ -2257,7 +1982,6 @@ Path: {0}
   <data name="Engine_TomestoneTotalUnavailable" xml:space="preserve"><value>无法读取本期神石总量，已停止刷取。背包和兑换数据就绪后请重新开始。</value></data>
   <data name="Engine_TomestoneTargetReached" xml:space="preserve"><value>已达神石目标：持有 {0}/{1}（{2}）。</value></data>
   <data name="Plugin_XaDatabaseFarmingWarning" xml:space="preserve"><value>未加载 XA Database。仍可继续刷本，但无法使用已记录的仓储数量。购买前请先加载。</value></data>
-  <data name="Automation_AutoDutyNotReady" xml:space="preserve"><value>AutoDuty尚未就绪：{0}</value></data>
   <data name="Auto" xml:space="preserve"><value>自动</value></data>
   <data name="Picker" xml:space="preserve"><value>选色器</value></data>
   <data name="Default" xml:space="preserve"><value>默认</value></data>

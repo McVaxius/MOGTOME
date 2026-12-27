@@ -92,9 +92,6 @@ public class Configuration
     public int BailoutTimeout { get; set; } = 1200;
 
     // --- Dependency Check ---
-    public bool AutoDutyPathInstalled { get; set; } = false;
-    public string PraetoriumPathFileName { get; set; } = "(1044) The Praetorium - W2W 20250716 phecda.json";
-    public bool UseAdsExperimental { get; set; } = true; //default is now to use ADS for new users
     public bool ExperimentalFirstRoomSkip { get; set; } = false;
     public int SetupWizardCompletedVersion { get; set; } = 0;
 

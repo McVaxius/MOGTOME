@@ -27,18 +27,6 @@
   <data name="Config_Advanced" xml:space="preserve">
     <value>詳細設定</value>
   </data>
-  <data name="Config_BackendMode" xml:space="preserve">
-    <value>自動化モード</value>
-  </data>
-  <data name="Config_UseADSPrimaryBackend" xml:space="preserve">
-    <value>ADSを使用（標準）</value>
-  </data>
-  <data name="Config_ADSHandlesDutyAutomationAndInnReturn" xml:space="preserve">
-    <value>ADSがコンテンツの進行と宿屋への帰還を担当します。AutoDutyも選択できます。</value>
-  </data>
-  <data name="Config_AutoDutyIsTheAlternativeDutyBackendADS" xml:space="preserve">
-    <value>AutoDutyは代替の進行システムです。ADSモードまたは /mog inn の使用時のみADSが必要です。</value>
-  </data>
   <data name="Config_RequiredPlugins" xml:space="preserve">
     <value>必須プラグイン</value>
   </data>
@@ -99,9 +87,6 @@
   <data name="Config_MOGTOMERunsXaSkipcutscenesOnBeforeEvery" xml:space="preserve">
     <value>手動で開始するたびに /xa skipcutscenes on を実行します。</value>
   </data>
-  <data name="Config_OptionalEnablesMogInnDelegation" xml:space="preserve">
-    <value>任意。/mog inn の処理を委譲できます。</value>
-  </data>
   <data name="Config_OptionalPlugins" xml:space="preserve">
     <value>任意のプラグイン</value>
   </data>
@@ -132,35 +117,11 @@
   <data name="Config_ConflictingPlugins" xml:space="preserve">
     <value>競合するプラグイン</value>
   </data>
-  <data name="Config_AutoDutyPath" xml:space="preserve">
-    <value>AutoDuty経路</value>
-  </data>
-  <data name="Config_PraetoriumPathINSTALLED" xml:space="preserve">
-    <value>プラエトリウム経路：インストール済み（{0}）</value>
-  </data>
-  <data name="Config_PraetoriumPathNOTFOUND" xml:space="preserve">
-    <value>プラエトリウム経路：見つかりません（{0}）</value>
-  </data>
-  <data name="Config_InstallBundledPraetoriumPaths" xml:space="preserve">
-    <value>同梱のプラエトリウム経路をインストール</value>
-  </data>
-  <data name="Config_ThisCopiesTheBundledW2WPraetoriumPath" xml:space="preserve">
-    <value>MOGTOMEのdataフォルダーからAutoDutyのpathsフォルダーへ、同梱のW2Wプラエトリウム経路をコピーします。</value>
-  </data>
-  <data name="Config_ADSIsOptionalInAutoDutyModeMog" xml:space="preserve">
-    <value>AutoDutyモードではADSは任意ですが、/mog inn を使う場合はADSが必要です。</value>
-  </data>
   <data name="Config_ADSModeNotes" xml:space="preserve">
     <value>ADSモードの説明</value>
   </data>
-  <data name="Config_ADSModeDisablesAutoDutyImmediatelyAndAgain" xml:space="preserve">
-    <value>ADSモードはAutoDutyを即座に無効化し、開始時にも再度無効化します。申請にはADSの管理状態とコンテンツファインダーへの直接登録を使います。</value>
-  </data>
   <data name="Config_RepairInnLeaveSwitchToAdsNpcrepair" xml:space="preserve">
     <value>修理・宿屋・退出には /ads npcrepair、/ads selfrepair、/ads enterinn、/ads leave を使用します。</value>
-  </data>
-  <data name="Config_TheCheckboxChangesTheDutyBackendADS" xml:space="preserve">
-    <value>このチェック項目で進行システムを切り替えます。ADSモード選択時のみADSが必要です。</value>
   </data>
   <data name="Config_OK" xml:space="preserve">
     <value>[OK]</value>
@@ -220,21 +181,6 @@ Dalamud設定 &gt; 試験的機能 &gt; カスタムプラグインリポジト�
   <data name="Config_StepOf" xml:space="preserve">
     <value>手順 {0}/{1}：{2}</value>
   </data>
-  <data name="Config_ADSIsThePrimaryMOGTOMEBackendAutoDuty" xml:space="preserve">
-    <value>MOGTOMEの標準進行システムはADSです。AutoDutyも選べます。この選択ではMOGTOMEに保存される進行システムのみを変更します。</value>
-  </data>
-  <data name="Config_ADSPrimaryBackend" xml:space="preserve">
-    <value>ADS（標準）</value>
-  </data>
-  <data name="Config_AutoDutyAlternativeBackend" xml:space="preserve">
-    <value>AutoDuty（代替）</value>
-  </data>
-  <data name="Config_ADSMustBeLoadedForThisSelection" xml:space="preserve">
-    <value>この選択にはADSの読み込みが必要です。</value>
-  </data>
-  <data name="Config_AutoDutyAndTheSelectedPraetoriumPathMust" xml:space="preserve">
-    <value>AutoDutyと選択したプラエトリウム経路が必要です。</value>
-  </data>
   <data name="Config_ChooseTheCombatProviderMOGTOMEShouldRequest" xml:space="preserve">
     <value>選択した進行システムで使用する戦闘プラグインを選んでください。</value>
   </data>
@@ -271,17 +217,8 @@ Dalamud設定 &gt; 試験的機能 &gt; カスタムプラグインリポジト�
   <data name="Config_Next" xml:space="preserve">
     <value>次へ</value>
   </data>
-  <data name="Config_ADSSelectedBackend" xml:space="preserve">
-    <value>ADS（選択中）</value>
-  </data>
-  <data name="Config_AutoDutyPlusSelectedPraetoriumPath" xml:space="preserve">
-    <value>AutoDutyと選択したプラエトリウム経路</value>
-  </data>
   <data name="Config_LoadADS" xml:space="preserve">
     <value>ADSを読み込んでください。</value>
-  </data>
-  <data name="Config_LoadAutoDutyAndInstallTheSelectedPraetorium" xml:space="preserve">
-    <value>AutoDutyを読み込み、選択したプラエトリウム経路をインストールしてください。</value>
   </data>
   <data name="Config_LoadTheProviderSelectedInStepRSR" xml:space="preserve">
     <value>手順2で選択したプラグインを読み込んでください。RSRにはBMRまたはVBMも必要です。</value>
@@ -295,17 +232,8 @@ Dalamud設定 &gt; 試験的機能 &gt; カスタムプラグインリポジト�
   <data name="Config_LoadYesAlreadyForDialogs" xml:space="preserve">
     <value>ダイアログ処理用にYesAlreadyを読み込んでください。</value>
   </data>
-  <data name="Config_OperatorClickedOnlyCopiesMOGTOMESBundled" xml:space="preserve">
-    <value>クリック時のみ、MOGTOMEの同梱ファイルをAutoDutyのpathsフォルダーへコピーします。</value>
-  </data>
   <data name="Config_LifestreamAndTextAdvanceAreOptionalAndDo" xml:space="preserve">
     <value>LifestreamとTextAdvanceは任意で、この確認には影響しません。</value>
-  </data>
-  <data name="Config_ADSPrimary" xml:space="preserve">
-    <value>ADS（標準）</value>
-  </data>
-  <data name="Config_AutoDutyAlternative" xml:space="preserve">
-    <value>AutoDuty（代替）</value>
   </data>
   <data name="Config_Backend2" xml:space="preserve">
     <value>進行システム：{0}</value>
@@ -404,19 +332,10 @@ Dalamud設定 &gt; 試験的機能 &gt; カスタムプラグインリポジト�
     <value>入口への帰還待機時間（秒）</value>
   </data>
   <data name="Config_ReturnToEntranceDelayHelp" xml:space="preserve">
-    <value>コンテンツ攻略中に戦闘不能を検知すると待機を開始し、帰還確認を最小化していてもカウントを続けます。パーティ全員の戦闘不能が確認された場合、今回の戦闘不能中は待機時間を省略し、他のメンバーが先に蘇生しても待機しません。待機時間の経過後、または全滅の確認後、表示中の帰還確認は次の通常更新時に受諾します。最小化されている場合は再表示し、その次の更新時に内容を確認します。初期値：60秒、最小値：1秒。ADSとAutoDutyの両方に適用されます。蘇生の受諾と封鎖エリアへの移動は引き続き即時に行います。</value>
+    <value>コンテンツ攻略中に戦闘不能を検知すると待機を開始し、帰還確認を最小化していてもカウントを続けます。パーティ全員の戦闘不能が確認された場合、今回の戦闘不能中は待機時間を省略し、他のメンバーが先に蘇生しても待機しません。待機時間の経過後、または全滅の確認後、表示中の帰還確認は次の通常更新時に受諾します。最小化されている場合は再表示し、その次の更新時に内容を確認します。初期値：60秒、最小値：1秒。蘇生の受諾と封鎖エリアへの移動は引き続き即時に行います。</value>
   </data>
   <data name="Config_CurrentPraetoriumRunCountSetToFor" xml:space="preserve">
     <value>現在のプラエトリウム周回数です。その日の最初の周回は0に設定してください。</value>
-  </data>
-  <data name="Config_PraetoriumAutoDutyPath" xml:space="preserve">
-    <value>プラエトリウムのAutoDuty経路</value>
-  </data>
-  <data name="Config_BundledWithMOGTOMEAndCopiedIntoAutoDuty" xml:space="preserve">
-    <value>MOGTOMEに同梱され、開始・インストール時にAutoDutyのpathsフォルダーへコピーされます。初期値：phecda。</value>
-  </data>
-  <data name="Config_ADSModeIgnoresAutoDutyPathSelection" xml:space="preserve">
-    <value>ADSモードではAutoDutyの経路選択は使用しません。</value>
   </data>
   <data name="Config_PraetoriumThreshold" xml:space="preserve">
     <value>プラエトリウムの切替回数</value>
@@ -526,9 +445,6 @@ Dalamud設定 &gt; 試験的機能 &gt; カスタムプラグインリポジト�
   <data name="Config_ADSRepairCommand" xml:space="preserve">
     <value>- ADSの修理コマンド：{0}</value>
   </data>
-  <data name="Config_AutoDutyModeRepairMETHODSelfNPCIs" xml:space="preserve">
-    <value>- AutoDutyモード：修理方法（自分/NPC）はAutoDutyで設定します。宿屋への帰還は /ads enterinn を使用します</value>
-  </data>
   <data name="Config_Status" xml:space="preserve">
     <value>状態：</value>
   </data>
@@ -561,9 +477,6 @@ Dalamud設定 &gt; 試験的機能 &gt; カスタムプラグインリポジト�
   </data>
   <data name="Config_ADSPraetoriumOnlyEveryParticipatingClientMust" xml:space="preserve">
     <value>ADS・プラエトリウム専用です。参加する各クライアントで個別に有効化してください。成功・失敗にかかわらず処理後はADSへ引き継ぎます。</value>
-  </data>
-  <data name="Config_AvailableOnlyWhenADSIsTheSelected" xml:space="preserve">
-    <value>ADS選択時のみ利用できます。AutoDutyモードでは保存された設定は動作しません。</value>
   </data>
   <data name="Config_Debug" xml:space="preserve">
     <value>デバッグ</value>
@@ -645,19 +558,8 @@ Dalamud設定 &gt; 試験的機能 &gt; カスタムプラグインリポジト�
   <data name="Main_MainWindowSettings" xml:space="preserve">
     <value>メインウィンドウの設定</value>
   </data>
-  <data name="Main_AIDutySolverADS" xml:space="preserve">
-    <value>AI Duty Solver (ADS)</value>
-  </data>
-  <data name="Main_DutyBackendSelectorEnablingADSImmediatelySends" xml:space="preserve">
-    <value>進行システムを選びます。
-ADSを有効にすると即座に /xldisableplugin AutoDuty を送信します。
-AutoDutyモードではADSは任意で、/mog inn の使用時だけ使われます。</value>
-  </data>
   <data name="Main_ADSDutyBackendActiveADSAlsoHandles" xml:space="preserve">
     <value>ADSで進行中です。宿屋への入室もADSが担当します。</value>
-  </data>
-  <data name="Main_AutoDutyDutyBackendActiveADSIsOptional" xml:space="preserve">
-    <value>AutoDutyで進行中です。/mog inn 用のADSは任意です。</value>
   </data>
   <data name="Main_DutyInformation" xml:space="preserve">
     <value>コンテンツ情報</value>
@@ -688,72 +590,6 @@ AutoDutyモードではADSは任意で、/mog inn の使用時だけ使われま
   </data>
   <data name="Main_DebugTools" xml:space="preserve">
     <value>デバッグツール</value>
-  </data>
-  <data name="Main_FORCEPATHSELECTION" xml:space="preserve">
-    <value>経路選択を強制</value>
-  </data>
-  <data name="Main_Result" xml:space="preserve">
-    <value>結果：{0}</value>
-  </data>
-  <data name="Main_TESTPATHINDEX" xml:space="preserve">
-    <value>経路インデックスをテスト</value>
-  </data>
-  <data name="Main_LogADStructure" xml:space="preserve">
-    <value>AD構造をログ出力</value>
-  </data>
-  <data name="Main_DumpAutoDutyPluginStructureToDalamudLog" xml:space="preserve">
-    <value>調査用にAutoDutyの構造をDalamudログへ出力します。</value>
-  </data>
-  <data name="Main_LogConfig" xml:space="preserve">
-    <value>設定をログ出力</value>
-  </data>
-  <data name="Main_LogActions" xml:space="preserve">
-    <value>アクションをログ出力</value>
-  </data>
-  <data name="Main_DumpAutoDutyActionsListCurrentlyEmptyBut" xml:space="preserve">
-    <value>AutoDutyのActions一覧を出力します（現在は空ですが構造を確認できます）。</value>
-  </data>
-  <data name="Main_LogManager" xml:space="preserve">
-    <value>マネージャーをログ出力</value>
-  </data>
-  <data name="Main_DumpAutoDutyActionsManagerContainsActionsListWithCommand" xml:space="preserve">
-    <value>AutoDutyのActionsManagerを出力します（コマンド定義を含むactionsListを持ちます）。</value>
-  </data>
-  <data name="Main_ExplorePaths" xml:space="preserve">
-    <value>経路を調査</value>
-  </data>
-  <data name="Main_ExploreDifferentLocationsForPathDataConfiguration" xml:space="preserve">
-    <value>経路データの格納先を調べます（Configuration、MainWindowなど）。</value>
-  </data>
-  <data name="Main_LogTuples" xml:space="preserve">
-    <value>タプルをログ出力</value>
-  </data>
-  <data name="Main_IterateThroughActionsListAndLogEachTuple" xml:space="preserve">
-    <value>actionsListの各タプルの内容（コマンド定義）をログへ出力します。</value>
-  </data>
-  <data name="Main_PathSelections" xml:space="preserve">
-    <value>経路の選択状態</value>
-  </data>
-  <data name="Main_ExplorePathSelectionsByPathDictionaryTerritoryPathMappings" xml:space="preserve">
-    <value>PathSelectionsByPath（エリア→経路の対応）を調べます。</value>
-  </data>
-  <data name="Main_CheckCurrent" xml:space="preserve">
-    <value>現在の選択を確認</value>
-  </data>
-  <data name="Main_CheckWhatPathAutoDutyCurrentlyHasSelected" xml:space="preserve">
-    <value>AutoDutyが現在選択している経路を確認します。</value>
-  </data>
-  <data name="Main_FindMethods" xml:space="preserve">
-    <value>メソッドを検索</value>
-  </data>
-  <data name="Main_FindSaveApplyLoadMethodsInAutoDuty" xml:space="preserve">
-    <value>AutoDutyのSave/Apply/Loadメソッドを検索します。</value>
-  </data>
-  <data name="Main_ConfigFields" xml:space="preserve">
-    <value>設定フィールド</value>
-  </data>
-  <data name="Main_FindActualConfigFieldNamesForPath" xml:space="preserve">
-    <value>経路選択の設定フィールド名を確認します。</value>
   </data>
   <data name="Main_CheckRepair" xml:space="preserve">
     <value>修理状態を確認</value>
@@ -790,9 +626,6 @@ AutoDutyモードではADSは任意で、/mog inn の使用時だけ使われま
   </data>
   <data name="Main_QuestIDs" xml:space="preserve">
     <value>クエストID：{0}</value>
-  </data>
-  <data name="Main_ADSModeActiveAutoDutyReflectionPathDebug" xml:space="preserve">
-    <value>ADSモード有効。AutoDutyのリフレクション・経路デバッグツールは非表示です。</value>
   </data>
   <data name="Main_LeaderRuntime" xml:space="preserve">
     <value>リーダー（現在）：{0}</value>
@@ -1088,9 +921,6 @@ AutoDutyモードではADSは任意で、/mog inn の使用時だけ使われま
   <data name="WarningText_DoNotRunDalamudFromTheSame" xml:space="preserve">
     <value>(2) 同じフォルダーからDalamudを複数起動しないでください。複数クライアントでクラッシュしやすくなります。</value>
   </data>
-  <data name="WarningText_AUTODUTYRSRNavmeshSometimesWILLHaveRace" xml:space="preserve">
-    <value>AutoDuty・RSR・navmeshでは競合やデッドロックが起き、エラー表示の有無にかかわらずクライアントが終了する場合があります。</value>
-  </data>
   <data name="WarningText_YouWillNeedToUseMultiInstall" xml:space="preserve">
     <value>対処には別々のインストールフォルダーを使用してください。</value>
   </data>
@@ -1108,18 +938,6 @@ AutoDutyモードではADSは任意で、/mog inn の使用時だけ使われま
   </data>
   <data name="WarningText_NowForSomeTipsAndTricksFor" xml:space="preserve">
     <value>続いてMOGTOMEの使い方のヒントです。</value>
-  </data>
-  <data name="WarningText_IfYouAreSelfRepairingSetRepair" xml:space="preserve">
-    <value>1. 自分で修理する場合、選択した進行プラグインの修理割合を高めに設定してください。</value>
-  </data>
-  <data name="WarningText_AutoDutyRepairIsStillWeirdSometimesADS" xml:space="preserve">
-    <value>AutoDutyの修理は時々不安定です。ADSモードは独自の修理コマンドを使用し、検証が必要です。</value>
-  </data>
-  <data name="WarningText_MakeAnAutoDutyProfileJustForThis" xml:space="preserve">
-    <value>2. ADSモードを使わない場合は、専用のAutoDutyプロファイルを作成して開始前に選択してください。</value>
-  </data>
-  <data name="WarningText_MOGTOMEChangesSomeSettingsSoThisKeeps" xml:space="preserve">
-    <value>MOGTOMEは一部の設定を変更するため、レベリングなど他の用途のプロファイルを保護できます。</value>
   </data>
   <data name="WarningText_JoinTheAutoPartyDiscordHttpsDiscordGg" xml:space="preserve">
     <value>3. AutoPartyのDiscord： https://discord.gg/KyfyAzG6</value>
@@ -1163,9 +981,6 @@ AutoDutyモードではADSは任意で、/mog inn の使用時だけ使われま
   <data name="Engine_PreparingADS" xml:space="preserve">
     <value>ADSを準備中…</value>
   </data>
-  <data name="Engine_PreparingAutoDuty" xml:space="preserve">
-    <value>AutoDutyを準備中…</value>
-  </data>
   <data name="Engine_ResumingInsideDuty" xml:space="preserve">
     <value>コンテンツ内で再開中…</value>
   </data>
@@ -1205,9 +1020,6 @@ AutoDutyモードではADSは任意で、/mog inn の使用時だけ使われま
   <data name="Engine_WaitingForLeader" xml:space="preserve">
     <value>リーダー待機中：#{0}（{1}）</value>
   </data>
-  <data name="Engine_WaitingForLeader2" xml:space="preserve">
-    <value>リーダー待機中：#{0}</value>
-  </data>
   <data name="Engine_DelayedRequeueInProgress" xml:space="preserve">
     <value>時間を空けて再申請中…</value>
   </data>
@@ -1229,23 +1041,14 @@ AutoDutyモードではADSは任意で、/mog inn の使用時だけ使われま
   <data name="Engine_QueueingRegistered" xml:space="preserve">
     <value>申請中：{0}（登録済み、{1}）</value>
   </data>
-  <data name="Engine_QueueingRegistered2" xml:space="preserve">
-    <value>申請中：{0}（登録済み）</value>
-  </data>
   <data name="Engine_QueueingContentsFinderRetryCooldownS" xml:space="preserve">
     <value>申請中：{0}（ContentsFinder再試行まで{1:F0}秒、{2}）</value>
   </data>
   <data name="Engine_QueueingWaitingForQueueRegistrationS" xml:space="preserve">
     <value>申請中：{0}（登録待機 {1:F0}/{2:F0}秒、{3}）</value>
   </data>
-  <data name="Engine_QueueingWaitingForQueueRegistrationS2" xml:space="preserve">
-    <value>申請中：{0}（登録待機 {1:F0}/{2:F0}秒）</value>
-  </data>
   <data name="Engine_QueueingWaiting" xml:space="preserve">
     <value>申請中：{0}（待機中、{1}）</value>
-  </data>
-  <data name="Engine_QueueingWaiting2" xml:space="preserve">
-    <value>申請中：{0}（待機中…）</value>
   </data>
   <data name="Engine_LeaveBlocked" xml:space="preserve">
     <value>{0}：退出不可（{1}）</value>
@@ -1274,14 +1077,8 @@ AutoDutyモードではADSは任意で、/mog inn の使用時だけ使われま
   <data name="Engine_ContentsFinderQueueCooldownS" xml:space="preserve">
     <value>ContentsFinder申請待機：{0}（{1:F0}秒、{2}）</value>
   </data>
-  <data name="Engine_ContentsFinderQueueCooldownS2" xml:space="preserve">
-    <value>ContentsFinder申請待機：{0}（{1:F0}秒）</value>
-  </data>
   <data name="Engine_Value" xml:space="preserve">
     <value>{0}：{1}（{2} / {3}）</value>
-  </data>
-  <data name="Engine_Value2" xml:space="preserve">
-    <value>{0}：{1}</value>
   </data>
   <data name="Engine_WaitingForPeopleVisible" xml:space="preserve">
     <value>パーティ人数{1}～4人を待機中（表示 {0}人）</value>
@@ -1312,9 +1109,6 @@ AutoDutyモードではADSは任意で、/mog inn の使用時だけ使われま
   </data>
   <data name="Engine_LeaveRequestedViaADSAttemptWaitingFor" xml:space="preserve">
     <value>ADSで退出要求済み（試行 #{0}）：エリア移動を待機中</value>
-  </data>
-  <data name="Engine_LeaveRequestedAttemptWaitingForZoneOut" xml:space="preserve">
-    <value>退出要求済み（試行 #{0}）：エリア移動を待機中</value>
   </data>
   <data name="Engine_PluginUnloadedOrReloaded" xml:space="preserve">
     <value>プラグインが停止または再読み込みされました。</value>
@@ -1373,9 +1167,6 @@ AutoDutyモードではADSは任意で、/mog inn の使用時だけ使われま
   <data name="Startup_HandoffRetryBackoffUntil" xml:space="preserve">
     <value>引き継ぎ再試行は{0:HH:mm:ss}以降</value>
   </data>
-  <data name="Startup_AdStartWasNotHandled" xml:space="preserve">
-    <value>/ad start が処理されませんでした</value>
-  </data>
   <data name="Startup_ADSStartDutyFromInsideAccepted" xml:space="preserve">
     <value>ADS.StartDutyFromInsideを受理</value>
   </data>
@@ -1402,9 +1193,6 @@ AutoDutyモードではADSは任意で、/mog inn の使用時だけ使われま
   </data>
   <data name="Startup_RestartingReadinessDelayWithSRetryBackoff" xml:space="preserve">
     <value>{0}：準備待機をやり直し、5秒後に再試行</value>
-  </data>
-  <data name="Automation_AutoDutyPreparationFailed" xml:space="preserve">
-    <value>AutoDutyの準備に失敗：{0}</value>
   </data>
   <data name="Automation_QueueLeader" xml:space="preserve">
     <value>申請担当リーダー</value>
@@ -1460,12 +1248,6 @@ AutoDutyモードではADSは任意で、/mog inn の使用時だけ使われま
   <data name="Automation_ADSMissing" xml:space="preserve">
     <value>ADSがありません</value>
   </data>
-  <data name="Automation_ADSInnReady" xml:space="preserve">
-    <value>ADS宿屋機能が使用可能</value>
-  </data>
-  <data name="Automation_Value" xml:space="preserve">
-    <value>{0} / {1}</value>
-  </data>
   <data name="Engine_ManualStop" xml:space="preserve">
     <value>手動停止。</value>
   </data>
@@ -1520,18 +1302,6 @@ AutoDutyモードではADSは任意で、/mog inn の使用時だけ使われま
   <data name="Rotation_CouldNotEnableUsing" xml:space="preserve">
     <value>{1}で{0}を有効にできませんでした。</value>
   </data>
-  <data name="Path_NotAttempted" xml:space="preserve">
-    <value>未試行</value>
-  </data>
-  <data name="Path_FAILEDAutoDutyPluginNotFoundOrNot" xml:space="preserve">
-    <value>失敗：AutoDutyが見つからないか、読み込まれていません</value>
-  </data>
-  <data name="Path_OKTerritoryPathSelectionSavedAndVerified" xml:space="preserve">
-    <value>OK：エリア={0}、経路={1}（{2}）。選択を保存・確認済み</value>
-  </data>
-  <data name="Path_FAILED" xml:space="preserve">
-    <value>失敗：{0}</value>
-  </data>
   <data name="Conflict_StartupWasStoppedBeforeBossModCleanup" xml:space="preserve">
     <value>BossModの終了処理前に開始が停止されました。</value>
   </data>
@@ -1571,12 +1341,6 @@ MOGTOMEは実行を続けました。クリックで警告を閉じるか、プ�
     <value>{0}
 
 警告内のボタンで無効化を再試行するか、警告を閉じて続行してください。</value>
-  </data>
-  <data name="Conflict_WasEnabledAndHasBeenAutoDisabled2" xml:space="preserve">
-    <value>{0}が有効だったため、ADSモード用に自動で無効化しました。</value>
-  </data>
-  <data name="Conflict_IsStillEnabledADSModeExpects" xml:space="preserve">
-    <value>{0}はまだ有効です。ADSモードでは{1}が必要です。</value>
   </data>
   <data name="Blocker_WaitingForMatchingDutyIdentity" xml:space="preserve">
     <value>一致するコンテンツ情報を待機中</value>
@@ -1647,23 +1411,6 @@ MOGTOMEは実行を続けました。クリックで警告を閉じるか、プ�
   <data name="Config_SelectedID" xml:space="preserve">
     <value>  選択中：{0} {1}（ID：{2}）</value>
   </data>
-  <data name="Main_ForceAutoDutyToSelectModeLoopingDuty" xml:space="preserve">
-    <value>AutoDutyに次を強制選択します：
-Mode：Looping
-Duty Mode：Regular
-コンテンツ：The Praetorium（1044）
-経路：{0}
-
-AutoDutyの全構造をDalamudログへ出力します。</value>
-  </data>
-  <data name="Main_TestPathIndexDiscoveryMethodsComparesDictionaryPaths" xml:space="preserve">
-    <value>経路インデックスの検出方法をテストします。
-DictionaryPathsとPathSelectionsByPathを比較します。
-結果をDalamudログへ出力します。</value>
-  </data>
-  <data name="Main_DumpAutoDutyConfigurationStructureToDalamudLog" xml:space="preserve">
-    <value>AutoDutyのConfiguration構造をDalamudログへ出力します。</value>
-  </data>
   <data name="Plugin_ScrollDownToTheDumpsterFireChannel" xml:space="preserve">
     <value>プラグインの問題や提案は「The Dumpster Fire」チャンネルまでスクロールしてください。</value>
   </data>
@@ -1688,17 +1435,11 @@ DictionaryPathsとPathSelectionsByPathを比較します。
   <data name="Warning_TwistOfFayteConflict" xml:space="preserve">
     <value>Twist of Fayteとの競合</value>
   </data>
-  <data name="Warning_AutoDutyConflict" xml:space="preserve">
-    <value>AutoDutyとの競合</value>
-  </data>
   <data name="Warning_PluginConflict" xml:space="preserve">
     <value>プラグインの競合</value>
   </data>
   <data name="Warning_DisableTwistOfFayte" xml:space="preserve">
     <value>TwistOfFayteを無効化</value>
-  </data>
-  <data name="Warning_DisableAutoDuty" xml:space="preserve">
-    <value>AutoDutyを無効化</value>
   </data>
   <data name="Chat_MOGTOMEStoppedAndClearedPendingStartAnd" xml:space="preserve">
     <value>[MOGTOME] 停止し、開始予約と次の成功後の停止予約を解除しました。</value>
@@ -1757,20 +1498,8 @@ DictionaryPathsとPathSelectionsByPathを比較します。
   <data name="Chat_MOGTOMEWarningFailedToSendContinuingStartup" xml:space="preserve">
     <value>[MOGTOME] 注意：{0}の送信に失敗しました。開始を続行します。</value>
   </data>
-  <data name="DutyAutomationService_AIDutySolverADSExperimentalModeIs" xml:space="preserve">
-    <value>AI Duty Solver（ADS）の実験モードが有効ですが、ADSが読み込まれていません。</value>
-  </data>
-  <data name="DutyAutomationService_AutoDutyIsStillInitializingOrFaultedRetry" xml:space="preserve">
-    <value>AutoDutyは初期化中または異常状態です。ログイン後に安定してからMOGTOMEを再試行してください</value>
-  </data>
-  <data name="DutyAutomationService_BundledPraetoriumPathsCouldNotBeInstalled" xml:space="preserve">
-    <value>同梱のプラエトリウム経路をAutoDutyにインストールできませんでした。</value>
-  </data>
   <data name="DutyAutomationService_ADSDidNotHandleAdsEnterinnAfter" xml:space="preserve">
     <value>修理後にADSが /ads enterinn を処理しませんでした。ADSのインストールと読み込みを確認してください。</value>
-  </data>
-  <data name="Chat_MOGTOMEAutoDutyPreparationFailed" xml:space="preserve">
-    <value>[MOGTOME] AutoDutyの準備に失敗：{0}</value>
   </data>
   <data name="Chat_MOGTOMEPraetoriumCallbackTest" xml:space="preserve">
     <value>[MOGTOME] プラエトリウムのコールバックテスト：{0}</value>
@@ -2198,10 +1927,6 @@ DictionaryPathsとPathSelectionsByPathを比較します。
   <data name="This log has reached Dalamud&apos;s 100 MiB limit. Logging may have stopped, so recent activity may be missing and this log may not help troubleshoot your current issue." xml:space="preserve"><value>このログはDalamudの100 MiB上限に達しています。記録が停止し、最近の動作が含まれていない可能性があるため、現在の問題の調査に役立たない場合があります。</value></data>
   <data name="Open Export Folder" xml:space="preserve"><value>エクスポートフォルダーを開く</value></data>
   <data name="Main_TeamLeader" xml:space="preserve"><value>パーティリーダー</value></data>
-  <data name="Warning_AutoDutyDisabled" xml:space="preserve"><value>AutoDuty 無効</value></data>
-  <data name="Warning_AutoDutyMiniGuidance" xml:space="preserve"><value>{0}
-
-/ads mini から AutoDuty を手動で有効または無効にできます。</value></data>
   <data name="Open XA Slave log tools" xml:space="preserve"><value>XA Slaveのログツールを開く</value></data>
   <data name="Opens XA Slave's Utility &gt; XA Mods panel, which contains Dalamud Log Cleaner." xml:space="preserve"><value>Dalamud Log Cleanerを含むXA SlaveのUtility &gt; XA Modsパネルを開きます。</value></data>
   <data name="XA Slave log tools could not be opened." xml:space="preserve"><value>XA Slaveのログツールを開けませんでした。</value></data>
@@ -2251,7 +1976,6 @@ DictionaryPathsとPathSelectionsByPathを比較します。
   <data name="Engine_TomestoneTotalUnavailable" xml:space="preserve"><value>今回のトークン合計数を取得できないため周回を停止しました。所持品と交換情報が利用可能になってから再度開始してください。</value></data>
   <data name="Engine_TomestoneTargetReached" xml:space="preserve"><value>トークン目標達成：所持 {0}/{1}（{2}）。</value></data>
   <data name="Plugin_XaDatabaseFarmingWarning" xml:space="preserve"><value>XA Database が読み込まれていません。周回は続行できますが、記録済みの保管数は利用できません。購入前に読み込んでください。</value></data>
-  <data name="Automation_AutoDutyNotReady" xml:space="preserve"><value>AutoDutyの準備ができていません：{0}</value></data>
   <data name="Auto" xml:space="preserve"><value>自動</value></data>
   <data name="Picker" xml:space="preserve"><value>ピッカー</value></data>
   <data name="Default" xml:space="preserve"><value>既定</value></data>

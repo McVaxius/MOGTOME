@@ -42,11 +42,9 @@ public class MogtomeEngine
     private readonly StuckDetectionService stuckDetection;
     private readonly DialogHandlerService dialogHandler;
     private readonly DutyAutomationService dutyAutomationService;
-    private readonly AutoDutyPathService autoDutyPath;
     private readonly ConflictPluginService conflictPluginService;
     private readonly RunHistoryService runHistoryService; // NEW
     private readonly DeathTrackingService deathTrackingService;
-    private readonly AutoDutyIPC autoDutyIPC;
     private readonly YesAlreadyIPC yesAlreadyIPC;
     private readonly ICondition condition;
     private readonly IClientState clientState;
@@ -59,7 +57,6 @@ public class MogtomeEngine
     private bool firstRoomSkipAttempted;
     private bool confirmedDutyExitPending;
     private int sessionId;
-    private int leaveOperationId;
     private bool bailoutExitPending;
     private bool logoutObserved;
 
@@ -76,7 +73,7 @@ public class MogtomeEngine
     private DateTime lastTick = DateTime.MinValue;
     private int outsideDutyTicks = 0;
     private const float LoopInterval = 2.0f;
-    private bool autoDutyStartedInDuty = false;
+    private bool dutyStartupConfirmed = false;
     private DateTime dutyEnteredUtc = DateTime.MinValue;
 
     // Duty exit tracking
@@ -149,9 +146,9 @@ public class MogtomeEngine
         RotationService rotationService, BossHandlerService bossHandler,
         StuckDetectionService stuckDetection, DialogHandlerService dialogHandler,
         DutyAutomationService dutyAutomationService,
-        AutoDutyPathService autoDutyPath, ConflictPluginService conflictPluginService, RunHistoryService runHistoryService, // NEW
+        ConflictPluginService conflictPluginService, RunHistoryService runHistoryService, // NEW
         DeathTrackingService deathTrackingService,
-        AutoDutyIPC autoDutyIPC, YesAlreadyIPC yesAlreadyIPC, VNavIPC vnavIPC,
+        YesAlreadyIPC yesAlreadyIPC, VNavIPC vnavIPC,
         ICondition condition, IClientState clientState, ICommandManager commandManager, Action cancelQueuedStart)
     {
         this.log = log;
@@ -167,11 +164,9 @@ public class MogtomeEngine
         this.stuckDetection = stuckDetection;
         this.dialogHandler = dialogHandler;
         this.dutyAutomationService = dutyAutomationService;
-        this.autoDutyPath = autoDutyPath;
         this.conflictPluginService = conflictPluginService;
         this.runHistoryService = runHistoryService; // NEW
         this.deathTrackingService = deathTrackingService;
-        this.autoDutyIPC = autoDutyIPC;
         this.yesAlreadyIPC = yesAlreadyIPC;
         this.condition = condition;
         this.clientState = clientState;
@@ -183,8 +178,6 @@ public class MogtomeEngine
         rotationService.SetAdsDutyIpcService(adsDutyIpcService);
         dutyStartup = new DutyStartupService(
             adsDutyIpcService,
-            () => dutyAutomationService.UseAdsExperimental,
-            autoDutyIPC.StartDuty,
             () => rotationService.EnableRotationOncePerDuty("ready in-duty startup"),
             () => rotationService.Failure,
             commandManager.ProcessCommand,
@@ -252,7 +245,7 @@ public class MogtomeEngine
 
     private bool TryStartFirstRoomSkip()
     {
-        if (firstRoomSkipAttempted || !dutyAutomationService.UseAdsExperimental ||
+        if (firstRoomSkipAttempted ||
             !config.ExperimentalFirstRoomSkip ||
             clientState.TerritoryType != DutyState.PraetoriumTerritoryId)
             return false;
@@ -313,9 +306,12 @@ public class MogtomeEngine
         var missingPlugins = GameHelpers.MissingXaDependencies(requireDatabase: false);
         if (missingPlugins.Length == 0 && !rotationService.HasUsableAutomationHost(allowHostCleanup: true))
             missingPlugins = GameHelpers.AutomationDependency;
+        if (missingPlugins.Length == 0 && !DutyAutomationService.IsAdsLoaded())
+            missingPlugins = DutyAutomationService.AdsInternalName;
         if (missingPlugins.Length > 0)
         {
-            RecordStopReason(Ui.M("Plugin_RequiredXaPlugins", missingPlugins));
+            RecordStopReason(missingPlugins == DutyAutomationService.AdsInternalName
+                ? Ui.M("Startup_ADSIsNotLoaded") : Ui.M("Plugin_RequiredXaPlugins", missingPlugins));
             log.Warning("[MOGTOME][Engine] Start rejected: {Reason}", Status.English);
             return;
         }
@@ -433,9 +429,7 @@ public class MogtomeEngine
             }).ConfigureAwait(false);
             if (!IsCurrentStartup(operation)) return;
 
-            Status = dutyAutomationService.UseAdsExperimental
-                ? Ui.M("Engine_PreparingADS")
-                : Ui.M("Engine_PreparingAutoDuty");
+            Status = Ui.M("Engine_PreparingADS");
             var backendReady = await PrepareStartupBackendAsync(operation, startupSnapshot, startupHost).ConfigureAwait(false);
             if (!IsCurrentStartup(operation))
             {
@@ -466,7 +460,7 @@ public class MogtomeEngine
                 log.Information("[MOGTOME][Engine] Checking repair status before start");
                 if (repairService.NeedsRepair(forceRefresh: true))
                 {
-                    if (dutyAutomationService.UseAdsExperimental && !state.IsPartyLeader && !startupSnapshot.StartingInsideDuty)
+                    if (!state.IsPartyLeader && !startupSnapshot.StartingInsideDuty)
                     {
                         log.Information("[MOGTOME][ADS][Repair] Repair needed before follower outside-arm at startup; deferring /ads outside until repair completes");
                     }
@@ -480,9 +474,6 @@ public class MogtomeEngine
 
                 consumableInventoryService.Refresh(force: true);
                 state.CalculateTimeouts(LoopInterval);
-
-                dutyAutomationService.ApplyQueueConfiguration(testingModeUnsynced);
-                GameHelpers.SetDutyFinderLevelSync(!testingModeUnsynced);
 
                 if (testingModeUnsynced)
                     log.Information("[MOGTOME][Engine] Testing mode: Unsync=ON, LevelSync=OFF");
@@ -520,7 +511,7 @@ public class MogtomeEngine
                     return;
                 }
 
-                if (dutyAutomationService.UseAdsExperimental && !startupSnapshot.IsPartyLeader)
+                if (!startupSnapshot.IsPartyLeader)
                     dutyAutomationService.EnsureFollowerOutsideArmed("startup ready");
 
                 CurrentState = EngineState.WaitingOutsideDuty;
@@ -581,7 +572,7 @@ public class MogtomeEngine
             if (!rotationService.DisableRotationForDutyEnd("engine stop"))
                 throw new InvalidOperationException(rotationService.LastFailureReason);
         });
-        autoDutyStartedInDuty = false;
+        dutyStartupConfirmed = false;
         dutyCompleted = false;
         bailoutExitPending = false;
         confirmedDutyExitPending = false;
@@ -679,7 +670,7 @@ public class MogtomeEngine
         state.Reset();
         deathTrackingService.Clear("stale duty state");
         dutyCompleted = false;
-        autoDutyStartedInDuty = false;
+        dutyStartupConfirmed = false;
         dutyEnteredUtc = DateTime.MinValue;
         ResetRepairRecoveryWatchdog();
         dutyAutomationService.InvalidateAdsQueueOperations("duty entered");
@@ -690,7 +681,7 @@ public class MogtomeEngine
     {
         CurrentState = EngineState.InDuty;
         // Completion and already successful stages can arrive during initialization.
-        autoDutyStartedInDuty = dutyStartup.IsConfirmed;
+        dutyStartupConfirmed = dutyStartup.IsConfirmed;
         if (dutyEnteredUtc == DateTime.MinValue)
             dutyEnteredUtc = DateTime.UtcNow;
         ResetLeaveTracking();
@@ -728,6 +719,11 @@ public class MogtomeEngine
         string? expectedHost = null)
     {
         if (!IsCurrentStartup(operation)) return false;
+        if (!DutyAutomationService.IsAdsLoaded())
+        {
+            StopWithReason(Ui.M("Startup_ADSIsNotLoaded"));
+            return false;
+        }
         if (!rotationService.HasUsableAutomationHost(allowHostCleanup))
         {
             StopWithCombatFailureMessage(Ui.M("Plugin_RequiredXaPlugins", GameHelpers.AutomationDependency), providerLost: true);
@@ -812,7 +808,9 @@ public class MogtomeEngine
 
     private bool CheckRunningAutomationHost()
     {
-        if (!rotationService.HasUsableAutomationHost())
+        if (!DutyAutomationService.IsAdsLoaded())
+            StopWithReason(Ui.M("Startup_ADSIsNotLoaded"));
+        else if (!rotationService.HasUsableAutomationHost())
             StopWithReason(Ui.M("Plugin_RequiredXaPlugins", GameHelpers.AutomationDependency));
         else if (rotationService.OwnedCombatProviderDeparted || rotationService.RetainedCombatProviderDeparted)
             StopWithReason(Ui.M("Rotation_BossModSessionChanged"));
@@ -845,7 +843,7 @@ public class MogtomeEngine
         }
         confirmedDutyExitPending |= dutyStartup.ObserveReadiness(inDuty, identity, readiness, DateTime.UtcNow);
         if (!dutyStartup.CombatActivated)
-            autoDutyStartedInDuty = false;
+            dutyStartupConfirmed = false;
 
         if (!clientState.IsLoggedIn)
         {
@@ -1151,7 +1149,7 @@ public class MogtomeEngine
         state.Reset();
         deathTrackingService.Clear("pending duty entry cancelled");
         outsideDutyTicks = 0;
-        autoDutyStartedInDuty = false;
+        dutyStartupConfirmed = false;
         dutyCompleted = false;
         dutyCompletedTime = DateTime.MinValue;
         dutyEnteredUtc = DateTime.MinValue;
@@ -1296,7 +1294,7 @@ public class MogtomeEngine
         state.IsInDuty = false;
         CleanupStep("duty-exit death tracking", () => deathTrackingService.Clear(reason));
         outsideDutyTicks = 0;
-        autoDutyStartedInDuty = false;
+        dutyStartupConfirmed = false;
         dutyCompleted = false;
         bailoutExitPending = false;
         dutyCompletedTime = DateTime.MinValue;
@@ -1459,7 +1457,7 @@ public class MogtomeEngine
         // Repair check
         if (repairService.NeedsRepair(forceRefresh: true))
         {
-            if (dutyAutomationService.UseAdsExperimental && !state.IsPartyLeader)
+            if (!state.IsPartyLeader)
             {
                 log.Information("[MOGTOME][ADS][Repair] Repair needed while outside duty; deferring follower /ads outside until repair completes");
             }
@@ -1468,14 +1466,11 @@ public class MogtomeEngine
             return;
         }
 
-        if (dutyAutomationService.UseAdsExperimental && !state.IsPartyLeader)
+        if (!state.IsPartyLeader)
         {
             dutyAutomationService.EnsureFollowerOutsideArmed("outside-duty follower wait");
             dutyAutomationService.UpdateFollowerWaitingForEntry();
         }
-
-        // Auto-equip
-        repairService.AutoEquipIfEnabled();
 
         if (HandleQueueRecoveryPause())
         {
@@ -1502,9 +1497,7 @@ public class MogtomeEngine
         }
         else if (!state.IsPartyLeader)
         {
-            Status = dutyAutomationService.UseAdsExperimental
-                ? Ui.M("Engine_WaitingForLeader", state.DutyCounter + 1, dutyAutomationService.GetAdsRuntimeStatusText())
-                : Ui.M("Engine_WaitingForLeader2", state.DutyCounter + 1);
+            Status = Ui.M("Engine_WaitingForLeader", state.DutyCounter + 1, dutyAutomationService.GetAdsRuntimeStatusText());
         }
         else if (delayedRequeueInProgress)
         {
@@ -1636,9 +1629,7 @@ public class MogtomeEngine
 
             dutyAutomationService.ConfirmQueueRegistration(dutyTracker.ShouldRunPraetorium());
             dutyAutomationService.ClearAdsQueueFailure();
-            Status = dutyAutomationService.UseAdsExperimental
-                ? Ui.M("Engine_QueueingRegistered", dutyName, dutyAutomationService.GetAdsRuntimeStatusText())
-                : Ui.M("Engine_QueueingRegistered2", dutyName);
+            Status = Ui.M("Engine_QueueingRegistered", dutyName, dutyAutomationService.GetAdsRuntimeStatusText());
             return;
         }
 
@@ -1664,9 +1655,7 @@ public class MogtomeEngine
                 return;
             }
 
-            Status = dutyAutomationService.UseAdsExperimental
-                ? Ui.M("Engine_QueueingWaitingForQueueRegistrationS", dutyName, Math.Ceiling(elapsed), QueueRegistrationWatchdogSeconds, dutyAutomationService.GetAdsRuntimeStatusText())
-                : Ui.M("Engine_QueueingWaitingForQueueRegistrationS2", dutyName, Math.Ceiling(elapsed), QueueRegistrationWatchdogSeconds);
+            Status = Ui.M("Engine_QueueingWaitingForQueueRegistrationS", dutyName, Math.Ceiling(elapsed), QueueRegistrationWatchdogSeconds, dutyAutomationService.GetAdsRuntimeStatusText());
             return;
         }
 
@@ -1674,9 +1663,7 @@ public class MogtomeEngine
         // Otherwise keep waiting
         if (!condition[34])
         {
-            Status = dutyAutomationService.UseAdsExperimental
-                ? Ui.M("Engine_QueueingWaiting", dutyName, dutyAutomationService.GetAdsRuntimeStatusText())
-                : Ui.M("Engine_QueueingWaiting2", dutyName);
+            Status = Ui.M("Engine_QueueingWaiting", dutyName, dutyAutomationService.GetAdsRuntimeStatusText());
         }
     }
 
@@ -1720,10 +1707,10 @@ public class MogtomeEngine
             return;
         }
 
-        if (!autoDutyStartedInDuty)
+        if (!dutyStartupConfirmed)
         {
             StartDutyBackendInsideDuty("in-duty update");
-            if (!autoDutyStartedInDuty)
+            if (!dutyStartupConfirmed)
                 return;
         }
 
@@ -1734,7 +1721,7 @@ public class MogtomeEngine
             return;
         }
 
-        rotationService.UpdateDutyRotationHealth(GetKnownDutyTerritory(), autoDutyStartedInDuty,
+        rotationService.UpdateDutyRotationHealth(GetKnownDutyTerritory(), dutyStartupConfirmed,
             dutyCompleted, localPlayerDead: false, "in-duty update");
         bossHandler.Update();
         stuckDetection.Update();
@@ -1744,7 +1731,7 @@ public class MogtomeEngine
     private void StartDutyBackendInsideDuty(string reason)
     {
         if (!IsRunning || CurrentState != EngineState.InDuty || dutyCompleted ||
-            state.BailoutRequested || autoDutyStartedInDuty)
+            state.BailoutRequested || dutyStartupConfirmed)
             return;
         if (!CheckRunningAutomationHost()) return;
 
@@ -1755,11 +1742,11 @@ public class MogtomeEngine
                 DutyStartupService.ReadLiveDutyIdentity(), DutyStartupService.ReadReadinessConditions(),
                 DateTime.UtcNow, firstRoomSkip.IsActive, TryStartFirstRoomSkip);
             if (operation != sessionId || !IsRunning || dutyCompleted || bailoutExitPending) return;
-            if (dutyStartup.BackendConfirmed && dutyAutomationService.UseAdsExperimental)
+            if (dutyStartup.BackendConfirmed)
                 dutyAutomationService.ConfirmAdsDutyInside(state.IsPartyLeader);
             if (result == DutyStartupResult.Confirmed)
             {
-                autoDutyStartedInDuty = true;
+                dutyStartupConfirmed = true;
                 log.Information($"[MOGTOME][Engine] Combat and {dutyAutomationService.ActiveBackendDisplayName} startup confirmed ({reason})");
             }
             else
@@ -1829,7 +1816,6 @@ public class MogtomeEngine
 
     private void ResetLeaveTracking()
     {
-        ++leaveOperationId;
         leaveRequestedUtc = DateTime.MinValue;
         leaveConfirmationObserved = false;
         lastLeaveBlocker = string.Empty;
@@ -1897,9 +1883,6 @@ public class MogtomeEngine
 
     private bool ShouldUseNpcRepair()
     {
-        if (!dutyAutomationService.UseAdsExperimental)
-            return !state.IsPartyLeader;
-
         return config.AdsRepairMode != AdsRepairMode.Self;
     }
 
@@ -2139,17 +2122,13 @@ public class MogtomeEngine
         if (dutyAutomationService.IsAdsQueueRetryCooldownActive(out var cooldownRemainingSeconds, out var cooldownReason))
         {
             CurrentState = EngineState.WaitingOutsideDuty;
-            Status = dutyAutomationService.UseAdsExperimental
-                ? Ui.M("Engine_ContentsFinderQueueCooldownS", dutyName, Math.Ceiling(cooldownRemainingSeconds), dutyAutomationService.GetAdsRuntimeStatusText())
-                : Ui.M("Engine_ContentsFinderQueueCooldownS2", dutyName, Math.Ceiling(cooldownRemainingSeconds));
+            Status = Ui.M("Engine_ContentsFinderQueueCooldownS", dutyName, Math.Ceiling(cooldownRemainingSeconds), dutyAutomationService.GetAdsRuntimeStatusText());
             log.Debug($"[MOGTOME][Engine] Holding {statusPrefix} for {dutyName}; ContentsFinder queue cooldown active ({Math.Ceiling(cooldownRemainingSeconds):F0}s remaining; {cooldownReason})");
             return false;
         }
 
         CurrentState = EngineState.Queueing;
-        Status = dutyAutomationService.UseAdsExperimental
-            ? Ui.M("Engine_Value", statusPrefix, dutyName, dutyAutomationService.GetQueueStatusText(), dutyAutomationService.GetAdsRuntimeStatusText())
-            : Ui.M("Engine_Value2", statusPrefix, dutyName);
+        Status = Ui.M("Engine_Value", statusPrefix, dutyName, dutyAutomationService.GetQueueStatusText(), dutyAutomationService.GetAdsRuntimeStatusText());
 
         try
         {
@@ -2411,96 +2390,9 @@ public class MogtomeEngine
             ? $"Exit on first safe seam after duty complete ({elapsed:F1}s since completion)"
             : state.BailoutReason;
 
-        if (dutyAutomationService.UseAdsExperimental)
-        {
-            log.Information($"[MOGTOME][Engine] ADS leave attempt #{leaveAttemptCount} - REASON: {leaveReason}");
-            dutyAutomationService.RequestDutyLeave(leaveReason, dutyCompletedTime, leaveAttemptCount);
-            Status = Ui.M("Engine_LeaveRequestedViaADSAttemptWaitingFor", leaveAttemptCount);
-            return;
-        }
-
-        log.Information($"[MOGTOME][Engine] Leave duty attempt #{leaveAttemptCount} - REASON: {leaveReason}");
-        log.Information("[MOGTOME][Engine] Opening duty panel to leave");
-
-        // Open duty panel to access Leave Duty button
-        GameHelpers.OpenDutyFinder();
-
-        QueueLeaveAction("open leave duty button", TryClickLeaveDutyButton);
-        QueueLeaveAction("confirm leave duty", () =>
-        {
-            if (GameHelpers.ClickLeaveDutyYesIfVisible())
-                log.Information("[MOGTOME][Engine] Successfully clicked Yes on leave duty confirmation");
-        });
-
-        Status = Ui.M("Engine_LeaveRequestedAttemptWaitingForZoneOut", leaveAttemptCount);
-    }
-
-    private void QueueLeaveAction(string step, Action action)
-    {
-        var session = sessionId;
-        var operation = leaveOperationId;
-        GameHelpers.QueueFrameworkAction("Engine leave", step, TimeSpan.FromMilliseconds(500), () =>
-        {
-            if (session == sessionId && operation == leaveOperationId && IsRunning
-                && (dutyCompleted || bailoutExitPending) && !IsLeaveBlocked(out _))
-                action();
-        });
-    }
-
-    private unsafe void TryClickLeaveDutyButton()
-    {
-        try
-        {
-            // Use xa docs callback pattern: Open ContentsFinderMenu directly, then click Leave button (node 43)
-            log.Information("[MOGTOME][Engine] Opening ContentsFinderMenu with callback");
-            
-            // Try direct callback to open ContentsFinderMenu (pattern from Character true 12)
-            try
-            {
-                // Based on xa docs pattern - try different callback numbers to open ContentsFinderMenu
-                GameHelpers.FireAddonCallback("ContentsFinderMenu", true, 0);
-            }
-            catch (Exception ex)
-            {
-                log.Error($"[MOGTOME][Engine] ContentsFinderMenu callback failed: {ex.Message}");
-            }
-            
-            QueueLeaveAction("click leave button", TryClickLeaveButton);
-        }
-        catch (Exception ex)
-        {
-            log.Error($"[MOGTOME][Engine] Error trying to leave duty: {ex.Message}");
-        }
-    }
-
-    private unsafe void TryClickLeaveButton()
-    {
-        try
-        {
-            // Click Leave button using xa docs pattern: ClickAddonButton("ContentsFinderMenu", 43)
-            log.Information("[MOGTOME][Engine] Clicking Leave button on ContentsFinderMenu");
-            GameHelpers.FireAddonCallback("ContentsFinderMenu", true, 43);
-            
-            QueueLeaveAction("handle leave confirmation", HandleLeaveConfirmation);
-        }
-        catch (Exception ex)
-        {
-            log.Error($"[MOGTOME][Engine] Error clicking Leave button: {ex.Message}");
-        }
-    }
-
-    private void HandleLeaveConfirmation()
-    {
-        try
-        {
-            // Click Yes on SelectYesno confirmation dialog
-            log.Information("[MOGTOME][Engine] Clicking Yes on leave confirmation dialog");
-            GameHelpers.ClickLeaveDutyYesIfVisible();
-        }
-        catch (Exception ex)
-        {
-            log.Error($"[MOGTOME][Engine] Error handling leave confirmation: {ex.Message}");
-        }
+        log.Information($"[MOGTOME][Engine] ADS leave attempt #{leaveAttemptCount} - REASON: {leaveReason}");
+        dutyAutomationService.RequestDutyLeave(leaveReason, dutyCompletedTime, leaveAttemptCount);
+        Status = Ui.M("Engine_LeaveRequestedViaADSAttemptWaitingFor", leaveAttemptCount);
     }
 
     private string GetPartyComposition()

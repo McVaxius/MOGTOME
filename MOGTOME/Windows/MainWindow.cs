@@ -2,7 +2,6 @@ using MOGTOME.Localization;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Threading.Tasks;
 using System.Numerics;
 using System.IO;
 using Dalamud.Interface.Utility;
@@ -60,7 +59,7 @@ public class MainWindow : Window, IDisposable
                 ? "\n" + Ui.T("Main_StatusWaitingForAccountAndEngineInitialization")
                 : plugin.IsEngineStartQueued ? "\n" + Ui.T("Chat_MOGTOMEStartAlreadyQueued")
                 : plugin.Engine.IsRunning ? "\n" + Ui.T("Main_Running") + "\n" + plugin.Engine.Status.Render()
-                : AutomationHostStartBlocker is { } blocker ? "\n" + blocker : string.Empty)),
+                : DutyStartBlocker is { } blocker ? "\n" + blocker : string.Empty)),
         });
         TitleBarButtons.Add(new()
         {
@@ -130,10 +129,8 @@ public class MainWindow : Window, IDisposable
         materialBackdropStylePushed = false;
     }
 
-    private string? AutomationHostStartBlocker
-        => plugin.Engine is { IsRunning: false } && !plugin.ConfigWindow.IsAutomationHostReadyForDisplay()
-            ? Ui.T("Plugin_RequiredXaPlugins", GameHelpers.AutomationDependency)
-            : null;
+    private string? DutyStartBlocker
+        => plugin.Engine is { IsRunning: false } ? plugin.ConfigWindow.DutyStartBlocker() : null;
 
     private void StartFromMain()
     {
@@ -225,11 +222,8 @@ public class MainWindow : Window, IDisposable
         if (MaterialText.CollapsingHeader(Ui.L("Main_MainWindowSettings"), ImGuiTreeNodeFlags.NoTreePushOnOpen))
         {
             if (MaterialTheme.Current.IsLcars) plugin.Appearance.DrawLcarsMainPreferences();
-            var useAdsExperimental = config.UseAdsExperimental;
-            if (UiLayout.Checkbox(Ui.L("Main_AIDutySolverADS"), ref useAdsExperimental)) ToggleAdsExperimental(useAdsExperimental);
-            if (ImGui.IsItemHovered()) UiLayout.SetTooltip(Ui.T("Main_DutyBackendSelectorEnablingADSImmediatelySends"));
             plugin.ConfigWindow.DrawCombatRotationSelector("Main");
-            UiLayout.TextDisabled(config.UseAdsExperimental ? Ui.T("Main_ADSDutyBackendActiveADSAlsoHandles") : Ui.T("Main_AutoDutyDutyBackendActiveADSIsOptional"));
+            UiLayout.TextDisabled(plugin.DutyAutomationService.GetSubsystemStatusText().Render());
         }
         if (config.DebugModeEnabled && MaterialText.CollapsingHeader(Ui.L("Main_DebugTools"), ImGuiTreeNodeFlags.NoTreePushOnOpen)) DrawDebug();
         FinalizePendingWindowPlacement();
@@ -300,7 +294,7 @@ public class MainWindow : Window, IDisposable
         if (engine == null)
         {
             UiLayout.Wrapped(Ui.T("Main_StatusWaitingForAccountAndEngineInitialization"));
-            if (AutomationHostStartBlocker is { } waiting) UiLayout.Wrapped(waiting);
+            if (DutyStartBlocker is { } waiting) UiLayout.Wrapped(waiting);
             return;
         }
 
@@ -313,7 +307,7 @@ public class MainWindow : Window, IDisposable
         UiLayout.Wrapped(duty);
         var status = engine.Status.Render();
         UiLayout.Wrapped(status);
-        if (AutomationHostStartBlocker is { } blocker && !status.Contains(blocker, StringComparison.Ordinal))
+        if (DutyStartBlocker is { } blocker && !status.Contains(blocker, StringComparison.Ordinal))
             UiLayout.Wrapped(blocker);
         DrawActions();
     }
@@ -508,7 +502,7 @@ public class MainWindow : Window, IDisposable
             DrawStatusLine("YesAlready", plugin.YesAlreadyIPC.IsPaused, Ui.T("Main_PausedByMOGTOME"));
             DrawStatusLine(Ui.T("Main_DutyBackend"), plugin.DutyAutomationService.GetSubsystemHealthy(), plugin.DutyAutomationService.GetSubsystemStatusText().Render());
             DrawStatusLine(Ui.T("Main_QueueRole"), true, plugin.DutyAutomationService.GetQueueStatusText().Render());
-            if (config.UseAdsExperimental) DrawStatusLine(Ui.T("Main_ADSRuntime"), true, plugin.DutyAutomationService.GetAdsRuntimeStatusText().Render());
+            DrawStatusLine(Ui.T("Main_ADSRuntime"), true, plugin.DutyAutomationService.GetAdsRuntimeStatusText().Render());
             DrawStatusLine(Ui.T("Main_Bailout"), true, Ui.T("Main_S", config.BailoutTimeout));
         }
     }
@@ -603,218 +597,19 @@ public class MainWindow : Window, IDisposable
     {
         var config = plugin.Configuration;
         // Debug Section (only visible when debug mode is enabled via /mog debug)
-        if (config.DebugModeEnabled && !config.UseAdsExperimental)
+        if (config.DebugModeEnabled)
         {
+            var praeSelection = plugin.DutyAutomationService.GetPraetoriumSelectionInfo();
+
             AethertekUI.MaterialText.TextColored(new Vector4(1.0f, 0.5f, 0.0f, 1.0f), Ui.T("Main_DebugTools"));
             ImGui.Indent();
 
-            // Force Path Selection button
-            if (UiLayout.Button(Ui.L("Main_FORCEPATHSELECTION"), new Vector2(200, 25)))
-            {
-                plugin.AutoDutyPathService.ForcePathSelection(config.PraetoriumPathFileName);
-            }
-            if (ImGui.IsItemHovered())
-            {
-                var selectedPath = plugin.AutoDutyPathService.GetPraetoriumPathDisplayName(config.PraetoriumPathFileName);
-                UiLayout.SetTooltip(Ui.T("Main_ForceAutoDutyToSelectModeLoopingDuty", selectedPath));
-            }
-            UiLayout.TextDisabled(Ui.T("Main_Result", plugin.AutoDutyPathService.ForceResult));
-
-            // Test Path Index Discovery button
-            if (UiLayout.Button(Ui.L("Main_TESTPATHINDEX"), new Vector2(200, 25)))
-            {
-                var autoDutyPlugin = plugin.AutoDutyPathService.FindDalamudPluginInstance("AutoDuty");
-                if (autoDutyPlugin != null)
-                {
-                    var selectedPathFileName = plugin.AutoDutyPathService.ResolvePraetoriumPathFileName(config.PraetoriumPathFileName);
-                    var selectedPathName = Path.GetFileNameWithoutExtension(selectedPathFileName) ?? selectedPathFileName;
-
-                    // Test both methods and compare results
-                    var correctIndex = plugin.AutoDutyPathService.FindPathIndexFromDictionaryPaths(autoDutyPlugin, selectedPathName);
-                    var fallbackIndex = plugin.AutoDutyPathService.FindPathIndexByName(autoDutyPlugin, selectedPathName);
-                    
-                    Plugin.Log.Information($"[TEST] Selected path target: {selectedPathFileName}");
-                    Plugin.Log.Information($"[TEST] DictionaryPaths method result: {correctIndex}");
-                    Plugin.Log.Information($"[TEST] PathSelectionsByPath method result: {fallbackIndex}");
-                    
-                    if (correctIndex != fallbackIndex)
-                    {
-                        Plugin.Log.Information($"[TEST] *** MISMATCH DETECTED *** DictionaryPaths={correctIndex}, PathSelectionsByPath={fallbackIndex}");
-                    }
-                    else if (correctIndex >= 0)
-                    {
-                        Plugin.Log.Information($"[TEST] Both methods agree: Index {correctIndex}");
-                    }
-                    else
-                    {
-                        Plugin.Log.Information($"[TEST] Both methods failed to find path");
-                    }
-                }
-                else
-                {
-                    Plugin.Log.Error("[TEST] Could not find AutoDuty plugin");
-                }
-            }
-            if (ImGui.IsItemHovered())
-            {
-                UiLayout.SetTooltip(Ui.T("Main_TestPathIndexDiscoveryMethodsComparesDictionaryPaths"));
-            }
-
-            // First row: Core research buttons
-            if (UiLayout.SmallButton(Ui.L("Main_LogADStructure")))
-            {
-                plugin.AutoDutyPathService.LogAutoDutyStructure();
-            }
-            if (ImGui.IsItemHovered())
-            {
-                UiLayout.SetTooltip(Ui.T("Main_DumpAutoDutyPluginStructureToDalamudLog"));
-            }
-
-            UiLayout.SameLineIfFits(AethertekUI.MaterialText.Measure(Ui.T("Main_LogConfig")).X + ImGui.GetStyle().FramePadding.X * 2);
-            if (UiLayout.SmallButton(Ui.L("Main_LogConfig")))
-            {
-                var autoDutyPlugin = plugin.AutoDutyPathService.FindDalamudPluginInstance("AutoDuty");
-                if (autoDutyPlugin != null)
-                {
-                    var configObj = AutoDutyPathService.GetMemberValue(autoDutyPlugin.GetType(), autoDutyPlugin, "Configuration");
-                    plugin.AutoDutyPathService.LogAutoDutyStructure(autoDutyPlugin, configObj);
-                }
-            }
-            if (ImGui.IsItemHovered())
-            {
-                UiLayout.SetTooltip(Ui.T("Main_DumpAutoDutyConfigurationStructureToDalamudLog"));
-            }
-
-            UiLayout.SameLineIfFits(AethertekUI.MaterialText.Measure(Ui.T("Main_LogActions")).X + ImGui.GetStyle().FramePadding.X * 2);
-            if (UiLayout.SmallButton(Ui.L("Main_LogActions")))
-            {
-                var autoDutyPlugin = plugin.AutoDutyPathService.FindDalamudPluginInstance("AutoDuty");
-                if (autoDutyPlugin != null)
-                {
-                    var actions = AutoDutyPathService.GetMemberValue(autoDutyPlugin.GetType(), autoDutyPlugin, "Actions");
-                    plugin.AutoDutyPathService.LogAutoDutyStructure(autoDutyPlugin, actions);
-                }
-            }
-            if (ImGui.IsItemHovered())
-            {
-                UiLayout.SetTooltip(Ui.T("Main_DumpAutoDutyActionsListCurrentlyEmptyBut"));
-            }
-
-            // Second row: Manager and exploration buttons
-            if (UiLayout.SmallButton(Ui.L("Main_LogManager")))
-            {
-                var autoDutyPlugin = plugin.AutoDutyPathService.FindDalamudPluginInstance("AutoDuty");
-                if (autoDutyPlugin != null)
-                {
-                    var actionsManager = AutoDutyPathService.GetMemberValue(autoDutyPlugin.GetType(), autoDutyPlugin, "actions");
-                    plugin.AutoDutyPathService.LogAutoDutyStructure(autoDutyPlugin, actionsManager);
-                }
-            }
-            if (ImGui.IsItemHovered())
-            {
-                UiLayout.SetTooltip(Ui.T("Main_DumpAutoDutyActionsManagerContainsActionsListWithCommand"));
-            }
-
-            UiLayout.SameLineIfFits(AethertekUI.MaterialText.Measure(Ui.T("Main_ExplorePaths")).X + ImGui.GetStyle().FramePadding.X * 2);
-            if (UiLayout.SmallButton(Ui.L("Main_ExplorePaths")))
-            {
-                var autoDutyPlugin = plugin.AutoDutyPathService.FindDalamudPluginInstance("AutoDuty");
-                if (autoDutyPlugin != null)
-                {
-                    // Try different approaches to find path data
-                    plugin.AutoDutyPathService.ExplorePathData(autoDutyPlugin);
-                }
-            }
-            if (ImGui.IsItemHovered())
-            {
-                UiLayout.SetTooltip(Ui.T("Main_ExploreDifferentLocationsForPathDataConfiguration"));
-            }
-
-            UiLayout.SameLineIfFits(AethertekUI.MaterialText.Measure(Ui.T("Main_LogTuples")).X + ImGui.GetStyle().FramePadding.X * 2);
-            if (UiLayout.SmallButton(Ui.L("Main_LogTuples")))
-            {
-                var autoDutyPlugin = plugin.AutoDutyPathService.FindDalamudPluginInstance("AutoDuty");
-                if (autoDutyPlugin != null)
-                {
-                    var actionsManager = AutoDutyPathService.GetMemberValue(autoDutyPlugin.GetType(), autoDutyPlugin, "actions");
-                    var actionsList = actionsManager == null
-                        ? null
-                        : AutoDutyPathService.GetMemberValue(actionsManager.GetType(), actionsManager, "actionsList");
-                    plugin.AutoDutyPathService.LogActionsListTuples(actionsList);
-                }
-            }
-            if (ImGui.IsItemHovered())
-            {
-                UiLayout.SetTooltip(Ui.T("Main_IterateThroughActionsListAndLogEachTuple"));
-            }
-
-            // Third row: Path data exploration
-            if (UiLayout.SmallButton(Ui.L("Main_PathSelections")))
-            {
-                var autoDutyPlugin = plugin.AutoDutyPathService.FindDalamudPluginInstance("AutoDuty");
-                if (autoDutyPlugin != null)
-                {
-                    var configObj = AutoDutyPathService.GetMemberValue(autoDutyPlugin.GetType(), autoDutyPlugin, "Configuration");
-                    var pathSelections = configObj == null
-                        ? null
-                        : AutoDutyPathService.GetMemberValue(configObj.GetType(), configObj, "PathSelectionsByPath");
-                    plugin.AutoDutyPathService.LogPathSelections(pathSelections, plugin.Configuration.PraetoriumPathFileName);
-                }
-            }
-            if (ImGui.IsItemHovered())
-            {
-                UiLayout.SetTooltip(Ui.T("Main_ExplorePathSelectionsByPathDictionaryTerritoryPathMappings"));
-            }
-
-            UiLayout.SameLineIfFits(AethertekUI.MaterialText.Measure(Ui.T("Main_CheckCurrent")).X + ImGui.GetStyle().FramePadding.X * 2);
-            if (UiLayout.SmallButton(Ui.L("Main_CheckCurrent")))
-            {
-                var autoDutyPlugin = plugin.AutoDutyPathService.FindDalamudPluginInstance("AutoDuty");
-                if (autoDutyPlugin != null)
-                {
-                    plugin.AutoDutyPathService.LogCurrentSelection(autoDutyPlugin);
-                }
-            }
-            if (ImGui.IsItemHovered())
-            {
-                UiLayout.SetTooltip(Ui.T("Main_CheckWhatPathAutoDutyCurrentlyHasSelected"));
-            }
-
-            UiLayout.SameLineIfFits(AethertekUI.MaterialText.Measure(Ui.T("Main_FindMethods")).X + ImGui.GetStyle().FramePadding.X * 2);
-            if (UiLayout.SmallButton(Ui.L("Main_FindMethods")))
-            {
-                var autoDutyPlugin = plugin.AutoDutyPathService.FindDalamudPluginInstance("AutoDuty");
-                if (autoDutyPlugin != null)
-                {
-                    plugin.AutoDutyPathService.LogAutoDutyMethods(autoDutyPlugin);
-                }
-            }
-            if (ImGui.IsItemHovered())
-            {
-                UiLayout.SetTooltip(Ui.T("Main_FindSaveApplyLoadMethodsInAutoDuty"));
-            }
-
-            UiLayout.SameLineIfFits(AethertekUI.MaterialText.Measure(Ui.T("Main_ConfigFields")).X + ImGui.GetStyle().FramePadding.X * 2);
-            if (UiLayout.SmallButton(Ui.L("Main_ConfigFields")))
-            {
-                var autoDutyPlugin = plugin.AutoDutyPathService.FindDalamudPluginInstance("AutoDuty");
-                if (autoDutyPlugin != null)
-                {
-                    plugin.AutoDutyPathService.LogConfigFields(autoDutyPlugin, plugin.Configuration.PraetoriumPathFileName);
-                }
-            }
-            if (ImGui.IsItemHovered())
-            {
-                UiLayout.SetTooltip(Ui.T("Main_FindActualConfigFieldNamesForPath"));
-            }
-
-            UiLayout.SameLineIfFits(AethertekUI.MaterialText.Measure(Ui.T("Main_CheckRepair")).X + ImGui.GetStyle().FramePadding.X * 2);
             if (UiLayout.SmallButton(Ui.L("Main_CheckRepair")))
             {
                 var needsRepair = plugin.RepairService.NeedsRepair();
                 var threshold = plugin.ConfigManager.GetActiveConfig().RepairThreshold;
                 Plugin.Log.Information($"[DEBUG] Repair Check - Threshold: {threshold}%, Needs Repair: {needsRepair}");
-                
+
                 // Check actual equipment durability for detailed info
                 try
                 {
@@ -828,7 +623,7 @@ public class MainWindow : Window, IDisposable
                             {
                                 var allItems = new List<string>();
                                 var lowItems = new List<string>();
-                                
+
                                 for (var i = 0; i < equippedContainer->Size; i++)
                                 {
                                     var item = equippedContainer->GetInventorySlot(i);
@@ -837,16 +632,16 @@ public class MainWindow : Window, IDisposable
                                     var itemName = Ui.T("Main_Item", item->ItemId);
                                     var actualCondition = item->Condition / 300; // Convert from 0-30000 to 0-100%
                                     allItems.Add(string.Create(Ui.Culture, $"{itemName}: {actualCondition}%"));
-                                    
+
                                     if (actualCondition < threshold)
                                     {
                                         lowItems.Add(string.Create(Ui.Culture, $"{itemName}: {actualCondition}%"));
                                     }
                                 }
-                                
+
                                 Plugin.Log.Information($"[DEBUG] Equipment durability check - Total items: {allItems.Count}");
                                 Plugin.Log.Information($"[DEBUG] All items: {string.Join(", ", allItems)}");
-                                
+
                                 if (lowItems.Count > 0)
                                 {
                                     Plugin.Log.Information($"[DEBUG] Items below {threshold}%: {string.Join(", ", lowItems)}");
@@ -891,16 +686,6 @@ public class MainWindow : Window, IDisposable
                 AethertekUI.MaterialText.TextColored(new Vector4(1, 1, 0, 1), Ui.T("Main_WARNINGRunningUnsyncedWithoutLevelSync"));
             }
 
-            ImGui.Unindent();
-            ImGui.Separator();
-        }
-        else if (config.DebugModeEnabled && config.UseAdsExperimental)
-        {
-            var praeSelection = plugin.DutyAutomationService.GetPraetoriumSelectionInfo();
-
-            AethertekUI.MaterialText.TextColored(new Vector4(1.0f, 0.5f, 0.0f, 1.0f), Ui.T("Main_DebugTools"));
-            ImGui.Indent();
-
             if (UiLayout.Button(Ui.L("Main_TESTPRAEINDEX"), new Vector2(200, 25)))
             {
                 plugin.DutyAutomationService.LogPraetoriumSelectionInfo();
@@ -926,7 +711,6 @@ public class MainWindow : Window, IDisposable
                 }
             }
 
-            UiLayout.TextDisabled(Ui.T("Main_ADSModeActiveAutoDutyReflectionPathDebug"));
             ImGui.Unindent();
             ImGui.Separator();
         }
@@ -952,18 +736,6 @@ public class MainWindow : Window, IDisposable
             ImGui.Unindent();
             ImGui.Separator();
         }
-    }
-
-    private void ToggleAdsExperimental(bool enable)
-    {
-        plugin.Configuration.UseAdsExperimental = enable;
-        plugin.ConfigManager.SaveCurrentAccount();
-        plugin.ConfigManager.NotifyConfigurationChanged(force: true);
-
-        if (!enable)
-            return;
-
-        _ = Task.Run(async () => await plugin.DutyAutomationService.EnsureAutoDutyDisabledForAdsAsync("ADS toggle"));
     }
 
     private void QueueWindowPosition(Vector2 position)

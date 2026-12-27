@@ -81,9 +81,7 @@ public class DutyQueueService
         if (condition[34]) return false;
 
         var dutyName = isPraetorium ? "The Praetorium" : "The Porta Decumana";
-        var queuePath = dutyAutomationService.UseAdsExperimental
-            ? "MOGTOME ContentsFinder flow"
-            : dutyAutomationService.ActiveBackendDisplayName;
+        const string queuePath = "MOGTOME ContentsFinder flow";
         log.Information(ignoreCooldown
             ? $"[MOGTOME][DutyQueue] Force-queueing via {queuePath}: {dutyName}"
             : $"[MOGTOME][DutyQueue] Queueing via {queuePath}: {dutyName}");

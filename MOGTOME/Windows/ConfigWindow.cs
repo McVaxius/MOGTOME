@@ -3,7 +3,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
-using System.Threading.Tasks;
 using Dalamud.Interface.Windowing;
 using Dalamud.Interface.Utility;
 using Dalamud.Bindings.ImGui;
@@ -37,8 +36,8 @@ public class ConfigWindow : Window, IDisposable
 
     // Dependency check cache
     private DateTime lastDepCheck = DateTime.MinValue;
-    private bool depRsr, depBmr, depWrath, depVnav, depYesAlready, depTextAdv, depXaSlave, depXaDatabase, depAutoDuty, depAds, depLifestream;
-    private bool depCustomRes, depChillframes, depKrangler, depDps, depTtsl, depGmc, depGodMod, depAutomationHost;
+    private bool depRsr, depWrath, depVnav, depYesAlready, depTextAdv, depXaSlave, depXaDatabase, depAds, depLifestream;
+    private bool depCustomRes, depChillframes, depKrangler, depDps, depTtsl, depGmc, depAutomationHost;
     private bool depTwistOfFayteInstalled, depTwistOfFayteEnabled;
     private bool allDepsGreen = false;
     private const int SetupWizardVersion = 1;
@@ -56,7 +55,6 @@ public class ConfigWindow : Window, IDisposable
         { "TextAdvance", "https://raw.githubusercontent.com/NightmareXIV/MyDalamudPlugins/main/pluginmaster.json" },
         { "XASlave", "https://aethertek.io/x.json" },
         { "XADatabase", "https://aethertek.io/x.json" },
-        { "AutoDuty", "https://puni.sh/api/repository/erdelf" },
         { "ADS", "https://aethertek.io/x.json" },
         { "CustomResolution", "https://raw.githubusercontent.com/0x0ade/CustomResolution/main/pluginmaster.json" },
     };
@@ -276,22 +274,18 @@ public class ConfigWindow : Window, IDisposable
         {
             var installed = Plugin.PluginInterface.InstalledPlugins;
             depRsr = false;
-            depBmr = false;
-            depGodMod = false;
             depWrath = false;
             depVnav = false;
             depYesAlready = false;
             depTextAdv = false;
             (depXaDatabase, depXaSlave) = GameHelpers.LoadedXaDependencies();
-            depAutoDuty = false;
-            depAds = false;
+            depAds = depGmc = depAutomationHost = allDepsGreen = false;
             depLifestream = false;
             depCustomRes = false;
             depChillframes = false;
             depKrangler = false;
             depDps = false;
             depTtsl = false;
-            depGmc = false;
             depTwistOfFayteInstalled = false;
             depTwistOfFayteEnabled = false;
 
@@ -306,20 +300,14 @@ public class ConfigWindow : Window, IDisposable
                 {
                     case "RotationSolver":
                     case "RotationSolverReborn": depRsr = true; break;
-                    case "BossModReborn":
-                    case "GmcBossMod": depBmr = true; break;
-                    case "GodMod": depGodMod = true; break;
                     case "vnavmesh": depVnav = true; break;
                     case "YesAlready": depYesAlready = true; break;
                     case "TextAdvance": depTextAdv = true; break;
-                    case "AutoDuty": depAutoDuty = true; break;
-                    case "ADS": depAds = true; break;
                     case "Lifestream": depLifestream = true; break;
                     case "ChillFrames": depChillframes = true; break;
                     case "Krangler": depKrangler = true; break;
                     case "DPS": depDps = true; break;
                     case "TTSL": depTtsl = true; break;
-                    case "BMRVariantLoader": depGmc = true; break;
                 }
 
                 if (!depWrath &&
@@ -341,16 +329,11 @@ public class ConfigWindow : Window, IDisposable
                 if (p.InternalName.StartsWith("CustomResolution")) depCustomRes = true;
             }
 
-            depBmr |= plugin.BossModIPC.IsPluginLoaded("BossModReborn");
+            depAds = DutyAutomationService.IsAdsLoaded();
             depAutomationHost = plugin.BossModIPC.HasUsableAutomationHost(allowHostCleanup: true);
-            depGmc = depGmc && depBmr && !depGodMod;
-            var pathOk = plugin.AutoDutyPathService.PathExists(plugin.Configuration.PraetoriumPathFileName);
-            var useAdsExperimental = plugin.Configuration.UseAdsExperimental;
-            var backendReady = useAdsExperimental
-                ? depAds
-                : depAutoDuty && pathOk;
+            depGmc = BossModIPC.IsRebornHost(plugin.BossModIPC.GetAutomationHost());
             var providerReady = IsCombatProviderReady(plugin.Configuration);
-            allDepsGreen = providerReady && depVnav && depYesAlready && depXaSlave && depXaDatabase && backendReady;
+            allDepsGreen = providerReady && depVnav && depYesAlready && depXaSlave && depXaDatabase && depAds;
         }
         catch (Exception ex)
         {
@@ -369,20 +352,11 @@ public class ConfigWindow : Window, IDisposable
         }
     }
 
+    private string MissingCombatDetail => Ui.T(plugin.BossModIPC.IsGmcLoaded || plugin.BossModIPC.IsPluginLoaded("GodMod")
+        ? "Config_Incomplete" : "Config_NOTFOUND");
+
     private void DrawDependencyCheckTab(Configuration config)
     {
-        AethertekUI.MaterialText.TextColored(AethertekUI.MaterialTheme.Current.Colors.Primary, Ui.T("Config_BackendMode"));
-        var useAdsExperimental = config.UseAdsExperimental;
-        if (UiLayout.Checkbox(Ui.L("Config_UseADSPrimaryBackend"), ref useAdsExperimental))
-        {
-            ToggleAdsExperimental(useAdsExperimental);
-            config = plugin.Configuration;
-        }
-        UiLayout.TextDisabled(config.UseAdsExperimental
-            ? Ui.T("Config_ADSHandlesDutyAutomationAndInnReturn")
-            : Ui.T("Config_AutoDutyIsTheAlternativeDutyBackendADS"));
-        ImGui.Spacing();
-
         DrawCombatRotationSelector("Dependencies");
         ImGui.Spacing();
 
@@ -394,7 +368,7 @@ public class ConfigWindow : Window, IDisposable
         ImGui.Separator();
 
         DrawDepLine(GameHelpers.AutomationDependency, depAutomationHost,
-            depAutomationHost ? Ui.T("Config_Ready") : Ui.T("Config_NOTFOUND"), "GMC");
+            depAutomationHost ? Ui.T("Config_Ready") : MissingCombatDetail, "GMC");
         if (!depGmc && config.CombatProvider == CombatProvider.Rsr)
             DrawDepLine(Ui.T("Config_RSRRotationSolverReborn"), depRsr, depRsr ? Ui.T("Config_Installed") : Ui.T("Config_NOTFOUND"), null);
         if (!depGmc && config.CombatProvider == CombatProvider.Wrath)
@@ -403,10 +377,11 @@ public class ConfigWindow : Window, IDisposable
         DrawRemainingDependencies(config);
     }
 
-    internal bool IsAutomationHostReadyForDisplay()
+    internal string? DutyStartBlocker()
     {
         RefreshDependencies();
-        return depAutomationHost;
+        if (!depAds) return Ui.T("Startup_ADSIsNotLoaded");
+        return depAutomationHost ? null : Ui.T("Plugin_RequiredXaPlugins", GameHelpers.AutomationDependency);
     }
 
     private void RefreshDependencies()
@@ -556,15 +531,7 @@ public class ConfigWindow : Window, IDisposable
 
         DrawDepLine("YesAlready", depYesAlready, depYesAlready ? Ui.T("Config_Installed") : Ui.T("Config_NOTFOUND"), null);
 
-        if (config.UseAdsExperimental)
-        {
-            DrawDepLine("ADS", depAds, depAds ? Ui.T("Config_Installed") : Ui.T("Config_NOTFOUND"), "ADS");
-        }
-        else
-        {
-            DrawDepLine("AutoDuty", depAutoDuty, depAutoDuty ? Ui.T("Config_Installed") : Ui.T("Config_NOTFOUND"), "AutoDuty");
-            DrawDepLineOptional("ADS", depAds, Ui.T("Config_OptionalEnablesMogInnDelegation"));
-        }
+        DrawDepLine("ADS", depAds, depAds ? Ui.T("Config_Installed") : Ui.T("Config_NOTFOUND"), "ADS");
 
         ImGui.Spacing();
         DrawSectionHeading("Config_OptionalPlugins");
@@ -591,32 +558,9 @@ public class ConfigWindow : Window, IDisposable
             });
 
         ImGui.Spacing();
-        if (!config.UseAdsExperimental)
-        {
-            DrawSectionHeading("Config_AutoDutyPath");
-
-            var pathDisplayName = plugin.AutoDutyPathService.GetPraetoriumPathDisplayName(config.PraetoriumPathFileName);
-            var pathExists = plugin.AutoDutyPathService.PathExists(config.PraetoriumPathFileName);
-            AethertekUI.MaterialText.TextColored(
-                pathExists ? new Vector4(0, 1, 0, 1) : new Vector4(1, 0, 0, 1),
-                pathExists ? Ui.T("Config_PraetoriumPathINSTALLED", pathDisplayName) : Ui.T("Config_PraetoriumPathNOTFOUND", pathDisplayName));
-
-            if (UiLayout.Button(Ui.L("Config_InstallBundledPraetoriumPaths")))
-            {
-                _ = Task.Run(async () => await plugin.AutoDutyPathService.EnsurePathExists());
-            }
-            UiLayout.TextDisabled(Ui.T("Config_ThisCopiesTheBundledW2WPraetoriumPath"));
-            UiLayout.TextDisabled(Ui.T("Config_ADSIsOptionalInAutoDutyModeMog"));
-            ImGui.Spacing();
-        }
-        else
-        {
-            DrawSectionHeading("Config_ADSModeNotes");
-            AethertekUI.MaterialText.TextWrapped(Ui.T("Config_ADSModeDisablesAutoDutyImmediatelyAndAgain"));
-            AethertekUI.MaterialText.TextWrapped(Ui.T("Config_RepairInnLeaveSwitchToAdsNpcrepair"));
-            AethertekUI.MaterialText.TextWrapped(Ui.T("Config_TheCheckboxChangesTheDutyBackendADS"));
-            ImGui.Spacing();
-        }
+        DrawSectionHeading("Config_ADSModeNotes");
+        AethertekUI.MaterialText.TextWrapped(Ui.T("Config_RepairInnLeaveSwitchToAdsNpcrepair"));
+        ImGui.Spacing();
     }
 
     private static void DrawDepLine(string name, bool ok, string detail, string? repoKey)
@@ -684,19 +628,6 @@ public class ConfigWindow : Window, IDisposable
         UiLayout.TextDisabled(Ui.T("Config_MOGTOMETriesXldisablepluginTwistOfFayteWhenYouStart"));
     }
 
-    private void ToggleAdsExperimental(bool enable)
-    {
-        plugin.Configuration.UseAdsExperimental = enable;
-        plugin.ConfigManager.SaveCurrentAccount();
-        plugin.ConfigManager.NotifyConfigurationChanged(force: true);
-        lastDepCheck = DateTime.MinValue;
-
-        if (!enable)
-            return;
-
-        _ = Task.Run(async () => await plugin.DutyAutomationService.EnsureAutoDutyDisabledForAdsAsync("ADS config toggle"));
-    }
-
     private bool DrawSetupWizardTab(Configuration config)
     {
         var changed = false;
@@ -734,25 +665,8 @@ public class ConfigWindow : Window, IDisposable
         switch (setupWizardStep)
         {
             case 0:
-                AethertekUI.MaterialText.TextWrapped(Ui.T("Config_ADSIsThePrimaryMOGTOMEBackendAutoDuty"));
-                var useAds = config.UseAdsExperimental;
-                if (UiLayout.RadioButton(Ui.T("Config_ADSPrimaryBackend") + "###Config_ADSPrimaryBackend_Wizard", useAds))
-                {
-                    config.UseAdsExperimental = true;
-                    lastDepCheck = DateTime.MinValue;
-                    changed = true;
-                }
-
-                if (UiLayout.RadioButton(Ui.T("Config_AutoDutyAlternativeBackend") + "###Config_AutoDutyAlternativeBackend_Wizard", !useAds))
-                {
-                    config.UseAdsExperimental = false;
-                    lastDepCheck = DateTime.MinValue;
-                    changed = true;
-                }
-
-                UiLayout.TextDisabled(config.UseAdsExperimental
-                    ? Ui.T("Config_ADSMustBeLoadedForThisSelection")
-                    : Ui.T("Config_AutoDutyAndTheSelectedPraetoriumPathMust"));
+                if (depAds) AethertekUI.MaterialText.TextWrapped(Ui.T("Main_ADSDutyBackendActiveADSAlsoHandles"));
+                DrawWizardRequirement("ADS", depAds, Ui.T("Config_LoadADS"), "ADS");
                 break;
             case 1:
                 AethertekUI.MaterialText.TextWrapped(Ui.T("Config_ChooseTheCombatProviderMOGTOMEShouldRequest"));
@@ -814,16 +728,8 @@ public class ConfigWindow : Window, IDisposable
 
     private void DrawWizardRequiredPluginChecks(Configuration config)
     {
-        var backendReady = config.UseAdsExperimental
-            ? depAds
-            : depAutoDuty && plugin.AutoDutyPathService.PathExists(config.PraetoriumPathFileName);
-
-        DrawWizardRequirement(
-            config.UseAdsExperimental ? Ui.T("Config_ADSSelectedBackend") : Ui.T("Config_AutoDutyPlusSelectedPraetoriumPath"),
-            backendReady,
-            config.UseAdsExperimental ? Ui.T("Config_LoadADS") : Ui.T("Config_LoadAutoDutyAndInstallTheSelectedPraetorium"),
-            config.UseAdsExperimental ? "ADS" : "AutoDuty");
-        DrawWizardRequirement(GameHelpers.AutomationDependency, depAutomationHost, Ui.T("Config_NOTFOUND"), "GMC");
+        DrawWizardRequirement("ADS", depAds, Ui.T("Config_LoadADS"), "ADS");
+        DrawWizardRequirement(GameHelpers.AutomationDependency, depAutomationHost, MissingCombatDetail, "GMC");
         if (!depGmc && config.CombatProvider is (CombatProvider.Rsr or CombatProvider.Wrath))
             DrawWizardRequirement(Ui.T("Config_SelectedCombatProvider"), IsCombatProviderReady(config), Ui.T("Config_LoadTheProviderSelectedInStepRSR"), null);
         DrawWizardRequirement("vnavmesh", depVnav, Ui.T("Config_LoadVnavmesh"), "vnavmesh");
@@ -831,25 +737,14 @@ public class ConfigWindow : Window, IDisposable
         if (!depXaDatabase) UiLayout.TextDisabled(Ui.T("Plugin_XaDatabaseFarmingWarning"));
         DrawWizardRequirement("YesAlready", depYesAlready, Ui.T("Config_LoadYesAlreadyForDialogs"), null);
 
-        if (!config.UseAdsExperimental)
-        {
-            if (UiLayout.Button(Ui.T("Config_InstallBundledPraetoriumPaths") + "###Config_InstallBundledPraetoriumPaths_Wizard"))
-                _ = Task.Run(async () => await plugin.AutoDutyPathService.EnsurePathExists());
-            UiLayout.TextDisabled(Ui.T("Config_OperatorClickedOnlyCopiesMOGTOMESBundled"));
-        }
-
         UiLayout.TextDisabled(Ui.T("Config_LifestreamAndTextAdvanceAreOptionalAndDo"));
     }
 
     private void DrawSetupWizardReview(Configuration config)
     {
-        var backendReady = config.UseAdsExperimental
-            ? depAds
-            : depAutoDuty && plugin.AutoDutyPathService.PathExists(config.PraetoriumPathFileName);
-
-        AethertekUI.MaterialText.Text(Ui.T("Config_Backend2", (config.UseAdsExperimental ? Ui.T("Config_ADSPrimary") : Ui.T("Config_AutoDutyAlternative"))));
+        AethertekUI.MaterialText.Text(Ui.T("Config_Backend2", "ADS"));
         AethertekUI.MaterialText.Text(Ui.T("Config_CombatProvider2", Ui.EnumLabel(depGmc ? CombatProvider.Bmr : config.CombatProvider)));
-        AethertekUI.MaterialText.Text(Ui.T("Config_RequiredChecks", (backendReady && IsCombatProviderReady(config) && depVnav && depXaSlave && depYesAlready ? Ui.T("Config_Ready") : Ui.T("Config_Incomplete"))));
+        AethertekUI.MaterialText.Text(Ui.T("Config_RequiredChecks", (depAds && IsCombatProviderReady(config) && depVnav && depXaSlave && depYesAlready ? Ui.T("Config_Ready") : Ui.T("Config_Incomplete"))));
         AethertekUI.MaterialText.Text(Ui.T("Config_PartyRole", (config.IsPartyLeader ? Ui.T("Config_Leader") : Ui.T("Config_Participant"))));
         AethertekUI.MaterialText.Text(Ui.T("Config_OptionalFood", (config.FoodItemId > 0 ? Ui.Item((uint)config.FoodItemId).Render() : Ui.T("Config_NotConfigured"))));
         AethertekUI.MaterialText.Text(Ui.T("Config_OptionalRepairThreshold", config.RepairThreshold));
@@ -1001,44 +896,6 @@ public class ConfigWindow : Window, IDisposable
             changed = true;
         }
         UiLayout.TextDisabled(Ui.T("Config_ReturnToEntranceDelayHelp"));
-
-        if (!config.UseAdsExperimental)
-        {
-            var selectedPraetoriumPath = plugin.AutoDutyPathService.ResolvePraetoriumPathFileName(config.PraetoriumPathFileName);
-            if (!string.Equals(selectedPraetoriumPath, config.PraetoriumPathFileName, StringComparison.OrdinalIgnoreCase))
-            {
-                config.PraetoriumPathFileName = selectedPraetoriumPath;
-                changed = true;
-            }
-
-            var selectedPraetoriumPathLabel = plugin.AutoDutyPathService.GetPraetoriumPathDisplayName(selectedPraetoriumPath);
-            UiLayout.SingleLine(Ui.T("Config_PraetoriumAutoDutyPath"));
-            ImGui.SetNextItemWidth(UiLayout.AvailableWidth);
-            if (UiLayout.BeginCombo("###Config_PraetoriumAutoDutyPath", selectedPraetoriumPathLabel))
-            {
-                foreach (var option in plugin.AutoDutyPathService.GetPraetoriumPathOptions())
-                {
-                    var isSelected = string.Equals(option.FileName, selectedPraetoriumPath, StringComparison.OrdinalIgnoreCase);
-                    if (AethertekUI.MaterialText.Selectable(option.DisplayName, isSelected))
-                    {
-                        config.PraetoriumPathFileName = option.FileName;
-                        selectedPraetoriumPath = option.FileName;
-                        selectedPraetoriumPathLabel = option.DisplayName;
-                        changed = true;
-                    }
-
-                    if (isSelected)
-                        ImGui.SetItemDefaultFocus();
-                }
-
-                ImGui.EndCombo();
-            }
-            UiLayout.TextDisabled(Ui.T("Config_BundledWithMOGTOMEAndCopiedIntoAutoDuty"));
-        }
-        else
-        {
-            UiLayout.TextDisabled(Ui.T("Config_ADSModeIgnoresAutoDutyPathSelection"));
-        }
 
         var praeThreshold = config.PraetoriumThreshold;
         if (UiLayout.InputInt("Config_PraetoriumThreshold", ref praeThreshold))
@@ -1302,30 +1159,25 @@ public class ConfigWindow : Window, IDisposable
 
         ImGui.Spacing();
 
-        if (config.UseAdsExperimental)
+        var repairMode = (int)config.AdsRepairMode;
+        var repairModes = Enum.GetValues<AdsRepairMode>().Select(Services.RepairService.GetAdsRepairLabel).ToArray();
+        UiLayout.SingleLine(Ui.T("Config_RepairMode"));
+        ImGui.SetNextItemWidth(UiLayout.AvailableWidth);
+        if (UiLayout.Combo("###Config_RepairMode", ref repairMode, repairModes, repairModes.Length))
         {
-            var repairMode = (int)config.AdsRepairMode;
-            var repairModes = Enum.GetValues<AdsRepairMode>().Select(Services.RepairService.GetAdsRepairLabel).ToArray();
-            UiLayout.SingleLine(Ui.T("Config_RepairMode"));
-            ImGui.SetNextItemWidth(UiLayout.AvailableWidth);
-            if (UiLayout.Combo("###Config_RepairMode", ref repairMode, repairModes, repairModes.Length))
-            {
-                config.AdsRepairMode = (AdsRepairMode)repairMode;
-                changed = true;
-            }
-
-            UiLayout.TextDisabled(Ui.T("Config_RepairModeHelp"));
-            ImGui.Spacing();
+            config.AdsRepairMode = (AdsRepairMode)repairMode;
+            changed = true;
         }
+
+        UiLayout.TextDisabled(Ui.T("Config_RepairModeHelp"));
+        ImGui.Spacing();
 
         // Repair method info
         AethertekUI.MaterialText.TextColored(AethertekUI.MaterialTheme.Current.Colors.OnSurfaceVariant, Ui.T("Config_RepairBehavior"));
         AethertekUI.MaterialText.TextWrapped(Ui.T("Config_LeaderRepairsAutomaticallyBetweenDutiesWhenThreshold"));
         AethertekUI.MaterialText.TextWrapped(Ui.T("Config_NonLeaderRepairsIndependentlyAfterSecondOutside"));
         AethertekUI.MaterialText.TextWrapped(Ui.T("Config_SoloTreatedAsLeaderAutomatically"));
-        AethertekUI.MaterialText.TextWrapped(config.UseAdsExperimental
-            ? Ui.T("Config_ADSRepairCommand", Services.RepairService.GetAdsRepairCommand(config.AdsRepairMode))
-            : Ui.T("Config_AutoDutyModeRepairMETHODSelfNPCIs"));
+        AethertekUI.MaterialText.TextWrapped(Ui.T("Config_ADSRepairCommand", Services.RepairService.GetAdsRepairCommand(config.AdsRepairMode)));
         
         ImGui.Spacing();
         
@@ -1333,8 +1185,7 @@ public class ConfigWindow : Window, IDisposable
         AethertekUI.MaterialText.TextColored(AethertekUI.MaterialTheme.Current.Colors.OnSurfaceVariant, Ui.T("Config_Status"));
         AethertekUI.MaterialText.Text(Ui.T("Config_CurrentThreshold", config.RepairThreshold));
         AethertekUI.MaterialText.Text(Ui.T("Config_AutoRepair", (config.RepairThreshold > 0 ? Ui.T("Config_Enabled") : Ui.T("Config_Disabled"))));
-        if (config.UseAdsExperimental)
-            AethertekUI.MaterialText.Text(Ui.T("Config_ADSRepairMethod", Services.RepairService.GetAdsRepairLabel(config.AdsRepairMode)));
+        AethertekUI.MaterialText.Text(Ui.T("Config_ADSRepairMethod", Services.RepairService.GetAdsRepairLabel(config.AdsRepairMode)));
 
         return changed;
     }
@@ -1359,16 +1210,12 @@ public class ConfigWindow : Window, IDisposable
 
         DrawSectionHeading("Config_ExperimentalADS");
         var firstRoomSkip = config.ExperimentalFirstRoomSkip;
-        ImGui.BeginDisabled(!config.UseAdsExperimental);
         if (UiLayout.Checkbox(Ui.T("Config_ExperimentalFirstRoomSkipPraetorium") + "###Config_ExperimentalFirstRoomSkipPraetorium_FirstRoomSkip", ref firstRoomSkip))
         {
             config.ExperimentalFirstRoomSkip = firstRoomSkip;
             changed = true;
         }
-        ImGui.EndDisabled();
-        UiLayout.TextDisabled(config.UseAdsExperimental
-            ? Ui.T("Config_ADSPraetoriumOnlyEveryParticipatingClientMust")
-            : Ui.T("Config_AvailableOnlyWhenADSIsTheSelected"));
+        UiLayout.TextDisabled(Ui.T("Config_ADSPraetoriumOnlyEveryParticipatingClientMust"));
         ImGui.Spacing();
 
         DrawSectionHeading("Config_Debug");

@@ -230,7 +230,7 @@ public sealed class LocalizationTests : IDisposable
         SetService("ClientState", Fake<IClientState>((method, _) =>
             method.Name == "get_ClientLanguage" ? client : Default(method.ReturnType)));
         SetService("SeStringEvaluator", evaluator);
-        var service = new DutyAutomationService(Fake<IPluginLog>(), null!, null!, null!, null!, null!, null!, null!);
+        var service = new DutyAutomationService(Fake<IPluginLog>(), null!, null!, null!, null!);
         service.HandleAdsQueueChatMessage(evaluator.Text(877));
         Assert.Equal(0, evaluator.Evaluations);
         Assert.False(service.TryGetAdsQueueFailure(out _, out _));
@@ -473,8 +473,9 @@ public sealed class LocalizationTests : IDisposable
                         Assert.Equal(3, reloaded.Version);
                         Assert.Equal(selection, reloaded.AdsRepairMode);
                         Assert.Equal(threshold, reloaded.RepairThreshold);
-                        Assert.False(reloaded.UseAdsExperimental);
-                        Assert.True(reloaded.AutoDutyPathInstalled);
+                        // Preserve old account fields as unknown data, outside the active settings.
+                        Assert.False(reloaded.AdditionalSettings["UseAdsExperimental"].GetBoolean());
+                        Assert.True(reloaded.AdditionalSettings["AutoDutyPathInstalled"].GetBoolean());
                         Assert.Equal(91, reloaded.ReturnToEntranceDelaySeconds);
                         Assert.Equal(123, reloaded.MaxRuns);
                         Assert.Equal(456, reloaded.FoodItemId);
