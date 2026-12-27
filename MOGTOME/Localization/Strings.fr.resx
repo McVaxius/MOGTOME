@@ -2435,4 +2435,5 @@ Ouvrir les stockages pour actualiser les quantités enregistrées.</value></data
   <data name="FirstRunGuide_KeyboundText" xml:space="preserve">
     <value>Débloquez l'événement et ouvrez /kbb. Choisissez Chef / Solo sur le personnage qui inscrit le groupe, et Membre sur les autres. Fixez une limite de parties ou un objectif MGC et vérifiez la vitesse de frappe pour les phases 1–2 et 3. Appuyez sur Démarrer sur chaque participant.</value>
   </data>
+  <data name="Main_More" xml:space="preserve"><value>Plus</value></data>
 </root>

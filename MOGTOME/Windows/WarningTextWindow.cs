@@ -145,15 +145,21 @@ public sealed class WarningTextWindow : Window, IDisposable
         UiLayout.TextDisabled(Ui.T("WarningText_WarningV", CurrentWarningVersion));
         ImGui.Spacing();
 
-        foreach (var line in WarningLines)
+        var scale = MaterialTheme.Metrics.Scale;
+        var buttonHeight = Math.Max(42f * scale, ImGui.GetFrameHeight());
+        var footer = buttonHeight + 2 * ImGui.GetStyle().ItemSpacing.Y;
+        var bodyHeight = Math.Max(ImGui.GetTextLineHeightWithSpacing(), ImGui.GetContentRegionAvail().Y - footer);
+        if (ImGui.BeginChild("##MogtomeWarningBody", new Vector2(0, bodyHeight), true))
         {
-            AethertekUI.MaterialText.TextWrapped(line.Render());
-            ImGui.Spacing();
+            foreach (var line in WarningLines)
+            {
+                AethertekUI.MaterialText.TextWrapped(line.Render());
+                ImGui.Spacing();
+            }
         }
+        ImGui.EndChild();
 
-        var scale = AethertekUI.MaterialTheme.Metrics.Scale;
-        var buttonWidth = MathF.Max(260f * scale, ImGui.GetContentRegionAvail().X);
-        if (UiLayout.Button(Ui.L("WarningText_OKIREADIT"), new Vector2(buttonWidth, 42f * scale)))
+        if (UiLayout.Button(Ui.L("WarningText_OKIREADIT"), new Vector2(ImGui.GetContentRegionAvail().X, buttonHeight)))
         {
             plugin.Configuration.WarningPopupAcknowledgedVersion = CurrentWarningVersion;
             plugin.ConfigManager.SaveCurrentAccount();

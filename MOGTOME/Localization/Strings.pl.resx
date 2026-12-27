@@ -2591,4 +2591,5 @@ Otwórz magazyny, aby odświeżyć zapisane ilości.</value></data>
   <data name="FirstRunGuide_KeyboundText" xml:space="preserve">
     <value>Odblokuj wydarzenie i otwórz /kbb. Ustaw Lider / Solo na postaci zapisującej drużynę, a na pozostałych Członek. Ustaw limit rozgrywek lub cel MGC i sprawdź szybkość pisania w etapach 1–2 i 3. Naciśnij Start na każdym uczestniku.</value>
   </data>
+  <data name="Main_More" xml:space="preserve"><value>Więcej</value></data>
 </root>

@@ -263,7 +263,10 @@ internal sealed class MogtomeAppearance : IDisposable
     internal void DrawTomestoneBalances()
     {
         var balances = plugin.MoogleShop.TomestoneBalances;
+        ImGui.AlignTextToFramePadding();
         UiLayout.SingleLine(Ui.T("Tomes_Heading"));
+        UiLayout.SameLineIfFits(UiLayout.IconButtonWidth(Ui.T("Shop_Button")));
+        if (UiLayout.IconButton(Ui.L("Shop_Button"), MaterialIcon.Cart, Vector2.Zero)) plugin.OpenMoogleShop();
         if (balances.Count == 0) { UiLayout.TextDisabled(Ui.T("Tomes_NoData")); return; }
         using var controls = MaterialTable.PushControls();
         using var rows = MaterialTable.PushTightRows();

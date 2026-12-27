@@ -2441,4 +2441,5 @@ DictionaryPaths와 PathSelectionsByPath를 비교합니다.
   <data name="FirstRunGuide_KeyboundText" xml:space="preserve">
     <value>이벤트를 해금하고 /kbb를 엽니다. 등록 캐릭터는 파티장 / 솔로, 나머지는 멤버로 설정합니다. 반복 횟수 제한이나 MGC 목표를 지정하고 1–2단계와 3단계의 타이핑 속도를 확인합니다. 참여 캐릭터마다 시작을 누릅니다.</value>
   </data>
+  <data name="Main_More" xml:space="preserve"><value>더 보기</value></data>
 </root>

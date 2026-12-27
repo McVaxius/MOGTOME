@@ -2441,4 +2441,5 @@ Apri i depositi per aggiornare le quantità registrate.</value></data>
   <data name="FirstRunGuide_KeyboundText" xml:space="preserve">
     <value>Sblocca l'evento e apri /kbb. Scegli Capogruppo / Solo sul personaggio che registra il gruppo e Membro sugli altri. Imposta un limite di partite o un obiettivo MGC e controlla la velocità di digitazione nelle fasi 1–2 e 3. Premi Avvia su ogni partecipante.</value>
   </data>
+  <data name="Main_More" xml:space="preserve"><value>Altro</value></data>
 </root>

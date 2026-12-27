@@ -2607,4 +2607,5 @@ Retainer और अन्य भंडारण: {3}
   <data name="FirstRunGuide_KeyboundText" xml:space="preserve">
     <value>इवेंट खोलें और /kbb चलाएँ। पंजीकरण करने वाले पात्र पर Party leader / Solo और बाकी पर Member चुनें। रन सीमा या MGC लक्ष्य तय करें और चरण 1–2 तथा चरण 3 की टाइपिंग गति देखें। हर सहभागी पर Start दबाएँ।</value>
   </data>
+  <data name="Main_More" xml:space="preserve"><value>अधिक</value></data>
 </root>

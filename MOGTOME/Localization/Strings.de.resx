@@ -2435,4 +2435,5 @@ Lager öffnen, um erfasste Mengen zu aktualisieren.</value></data>
   <data name="FirstRunGuide_KeyboundText" xml:space="preserve">
     <value>Schalte das Event frei und öffne /kbb. Wähle Gruppenleiter / Solo auf dem anmeldenden Charakter und Mitglied auf den anderen. Lege ein Durchlauflimit oder MGC-Ziel fest und prüfe das Tipptempo für Phasen 1–2 und 3. Drücke auf jedem Teilnehmer Start.</value>
   </data>
+  <data name="Main_More" xml:space="preserve"><value>Mehr</value></data>
 </root>

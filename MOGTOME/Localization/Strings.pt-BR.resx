@@ -2591,4 +2591,5 @@ Abra os depósitos para atualizar as quantidades registradas.</value></data>
   <data name="FirstRunGuide_KeyboundText" xml:space="preserve">
     <value>Desbloqueie o evento e abra /kbb. Selecione Líder / Solo no personagem que faz a inscrição e Membro nos outros. Defina um limite de partidas ou meta de MGC e confira a velocidade de digitação das fases 1–2 e 3. Pressione Iniciar em cada participante.</value>
   </data>
+  <data name="Main_More" xml:space="preserve"><value>Mais</value></data>
 </root>

@@ -2591,4 +2591,5 @@ Kayıtlı miktarları yenilemek için depoları açın.</value></data>
   <data name="FirstRunGuide_KeyboundText" xml:space="preserve">
     <value>Etkinliğin kilidini açın ve /kbb komutunu kullanın. Kayıt olan karakterde Grup lideri / Tek, diğerlerinde Üye seçin. Tur sınırı veya MGC hedefi belirleyin ve 1–2 ile 3. aşamaların yazma hızını kontrol edin. Her katılımcıda Başlat'a basın.</value>
   </data>
+  <data name="Main_More" xml:space="preserve"><value>Diğer</value></data>
 </root>

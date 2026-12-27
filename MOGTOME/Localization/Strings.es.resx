@@ -2441,4 +2441,5 @@ Abre los almacenes para actualizar las cantidades registradas.</value></data>
   <data name="FirstRunGuide_KeyboundText" xml:space="preserve">
     <value>Desbloquea el evento y abre /kbb. Elige Líder / En solitario en el personaje que inscribe y Miembro en los demás. Fija un límite de partidas o un objetivo de MGC y revisa la velocidad de escritura de las fases 1–2 y 3. Pulsa Iniciar en cada participante.</value>
   </data>
+  <data name="Main_More" xml:space="preserve"><value>Más</value></data>
 </root>

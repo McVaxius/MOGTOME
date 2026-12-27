@@ -2441,4 +2441,5 @@ Path: {0}
   <data name="FirstRunGuide_KeyboundText" xml:space="preserve">
     <value>解锁活动并打开 /kbb。负责报名的角色选队长／单人，其他角色选队员。设置次数上限或 MGC 目标，检查第 1–2 阶段和第 3 阶段的打字速度。在所有参与角色上点击开始。</value>
   </data>
+  <data name="Main_More" xml:space="preserve"><value>更多</value></data>
 </root>

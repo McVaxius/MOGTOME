@@ -1,3 +1,8 @@
+## 2026-12-26 - Compact status and warning dialogs (4.5.0.0)
+
+- **Updated Status.** Run controls follow the live state. Duty and party details sit above tomestone balances, with Shop beside the balances and secondary actions under More.
+- **Updated warnings.** The shared-config warning keeps choices in one row when they fit. The first-use warning scrolls its text above the acknowledgement button.
+
 2026-12-26 - 4.4.0.0 - Combat setup guidance
 
 - **Updated combat setup.** Dependencies and Setup link to God Mod Companion for its bundled combat backend.

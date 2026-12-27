@@ -2591,4 +2591,5 @@ Mở kho để cập nhật số lượng đã ghi.</value></data>
   <data name="FirstRunGuide_KeyboundText" xml:space="preserve">
     <value>Mở khóa sự kiện và mở /kbb. Chọn Trưởng nhóm / Chơi một mình trên nhân vật đăng ký và Thành viên trên các nhân vật còn lại. Đặt giới hạn lượt hoặc mục tiêu MGC và xem tốc độ gõ ở giai đoạn 1–2 và 3. Bấm Bắt đầu trên từng nhân vật tham gia.</value>
   </data>
+  <data name="Main_More" xml:space="preserve"><value>Thêm</value></data>
 </root>

@@ -2441,4 +2441,5 @@ Path: {0}
   <data name="FirstRunGuide_KeyboundText" xml:space="preserve">
     <value>Откройте событие и введите /kbb. Выберите «Лидер / Соло» на регистрирующем персонаже и «Участник» на остальных. Задайте лимит забегов или цель MGC и проверьте скорость набора на этапах 1–2 и 3. Нажмите «Старт» на каждом участнике.</value>
   </data>
+  <data name="Main_More" xml:space="preserve"><value>Ещё</value></data>
 </root>

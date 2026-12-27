@@ -2591,4 +2591,5 @@ Buka penyimpanan untuk memperbarui jumlah tercatat.</value></data>
   <data name="FirstRunGuide_KeyboundText" xml:space="preserve">
     <value>Buka akses acara dan ketik /kbb. Pilih Ketua party / Solo pada karakter yang mendaftar, dan Anggota pada karakter lain. Atur batas putaran atau sasaran MGC serta tinjau kecepatan mengetik tahap 1–2 dan tahap 3. Tekan Mulai pada setiap peserta.</value>
   </data>
+  <data name="Main_More" xml:space="preserve"><value>Lainnya</value></data>
 </root>

@@ -194,74 +194,15 @@ public class MainWindow : Window, IDisposable
         if (AethertekUI.MaterialTheme.Current.IsLcars) AethertekUI.MaterialLcars.Header(string.Empty);
         var config = plugin.Configuration;
         var engine = plugin.Engine;
-        var startBlocker = AutomationHostStartBlocker;
         var scale = ImGuiHelpers.GlobalScale;
         plugin.ConsumableInventoryService.Refresh();
         DrawHeader();
         DrawFirstRunGuide();
-        DrawTeamLeader();
-        if (!MaterialTheme.Current.IsLcars) DrawActivities();
-        UiLayout.Panel(() =>
-        {
-            var origin = ImGui.GetCursorScreenPos();
-            var width = UiLayout.AvailableWidth;
-            var leftWidth = Math.Min(280 * scale, width * .29f);
-            var color = engine?.CurrentState switch
-            {
-                EngineState.InDuty => new Vector4(.35f, .90f, .50f, 1),
-                EngineState.Queueing => new Vector4(1, .85f, .35f, 1),
-                EngineState.RepairingOutside => new Vector4(1, .60f, .30f, 1),
-                EngineState.Stopping => new Vector4(1, .40f, .40f, 1),
-                _ => MaterialTheme.Current.Colors.OnSurfaceVariant,
-            };
-            ImGui.BeginGroup();
-            ImGui.PushTextWrapPos(ImGui.GetCursorPosX() + (width >= 480 * scale ? leftWidth : width));
-            UiLayout.Wrapped(Ui.T("Main_StateHeading"));
-            using (plugin.Appearance.Font(MogtomePresentation.Compact ? MogtomeFontRole.CompactTitle : MogtomeFontRole.Title))
-            {
-                var marker = ImGui.GetCursorScreenPos();
-                var height = ImGui.GetTextLineHeight();
-                ImGui.GetWindowDrawList().AddCircleFilled(marker + new Vector2(14 * scale, height * .5f), 13 * scale, MaterialCanvas.Color(color), 24);
-                ImGui.Dummy(new Vector2(28 * scale, height));
-                ImGui.SameLine();
-                AethertekUI.MaterialText.TextColored(MaterialTheme.Current.Colors.OnSurface, engine == null ? Ui.T("Main_StateInitializing") : Ui.EnumLabel(engine.CurrentState));
-            }
-            ImGui.PopTextWrapPos();
-            ImGui.EndGroup();
-            var stateHeight = ImGui.GetItemRectSize().Y;
-            if (width >= 480 * scale) ImGui.SetCursorScreenPos(origin + new Vector2(leftWidth + 24 * scale, 0));
-            ImGui.BeginGroup();
-            UiLayout.Wrapped(Ui.T("Main_StatusHeading"));
-            var statusOrigin = ImGui.GetCursorScreenPos();
-            var statusHeight = MogtomePresentation.Compact ? 28 : 34;
-            var statusColor = engine?.IsRunning == true ? new Vector4(.35f, .90f, .50f, 1) : MaterialTheme.Current.Colors.OnSurfaceVariant;
-            ImGui.GetWindowDrawList().AddCircleFilled(statusOrigin + new Vector2(14 * scale, statusHeight * .5f * scale), 13 * scale, MaterialCanvas.Color(statusColor), 24);
-            ImGui.Dummy(new Vector2(28 * scale, statusHeight * scale));
-            ImGui.SameLine();
-            ImGui.BeginGroup();
-            using (plugin.Appearance.Font(MogtomePresentation.Compact ? MogtomeFontRole.CompactTitle : MogtomeFontRole.Title))
-                UiLayout.Wrapped(Ui.T(engine == null ? "Main_StateInitializing" : engine.IsRunning ? "Main_Running" : "Main_Stopped"));
-            var status = engine == null ? Ui.T("Main_StatusWaitingForAccountAndEngineInitialization") : engine.Status.Render();
-            if (MogtomePresentation.Compact) UiLayout.SameLineIfFits(AethertekUI.MaterialText.Measure(status).X);
-            UiLayout.Wrapped(status);
-            if (startBlocker is not null && !status.Contains(startBlocker, StringComparison.Ordinal))
-                UiLayout.Wrapped(startBlocker);
-            ImGui.EndGroup();
-            ImGui.EndGroup();
-            if (width >= 480 * scale)
-            {
-                var height = Math.Max(stateHeight, ImGui.GetItemRectSize().Y);
-                ImGui.GetWindowDrawList().AddLine(origin + new Vector2(leftWidth + 12 * scale, 0),
-                    origin + new Vector2(leftWidth + 12 * scale, height), MaterialCanvas.Color(MaterialTheme.Current.Colors.OutlineVariant));
-                ImGui.SetCursorScreenPos(origin);
-                ImGui.Dummy(new Vector2(width, height));
-            }
-        }, minimumHeight: (MogtomePresentation.Compact ? 75 : 112) * scale);
-        DrawActions();
-        plugin.Appearance.DrawTomestoneBalances();
+        UiLayout.Panel(DrawRunSummary);
         if (engine == null)
         {
-            if (MaterialTheme.Current.IsLcars) DrawActivities();
+            plugin.Appearance.DrawTomestoneBalances();
+            DrawActivities();
             FinalizePendingWindowPlacement();
             return;
         }
@@ -271,26 +212,25 @@ public class MainWindow : Window, IDisposable
         var dutyWidth = paired ? (width - gap) * (MogtomePresentation.Compact ? 480f / 1045 : 552f / 1164) : width;
         var partyWidth = paired ? width - gap - dutyWidth : width;
         var origin = ImGui.GetCursorScreenPos();
-        var dutySize = UiLayout.Panel(() => DrawCard(DrawDuty), dutyWidth, (MogtomePresentation.Compact ? 216 : 260) * scale);
+        var dutySize = UiLayout.Panel(() => DrawCard(DrawDuty), dutyWidth);
         if (paired) ImGui.SetCursorScreenPos(origin + new Vector2(dutyWidth + gap, 0));
-        var partySize = UiLayout.Panel(() => DrawCard(DrawParty), partyWidth, (MogtomePresentation.Compact ? 216 : 260) * scale);
+        var partySize = UiLayout.Panel(() => DrawCard(DrawParty), partyWidth);
         if (paired)
         {
             ImGui.SetCursorScreenPos(origin);
             ImGui.Dummy(new Vector2(width, Math.Max(dutySize.Y, partySize.Y)));
         }
-        UiLayout.Panel(() =>
+        plugin.Appearance.DrawTomestoneBalances();
+        DrawActivities();
+        if (MaterialText.CollapsingHeader(Ui.L("Main_MainWindowSettings"), ImGuiTreeNodeFlags.NoTreePushOnOpen))
         {
-            Heading("Main_MainWindowSettings");
-            if (!MogtomePresentation.HasMaterial) CardSeparator();
             if (MaterialTheme.Current.IsLcars) plugin.Appearance.DrawLcarsMainPreferences();
             var useAdsExperimental = config.UseAdsExperimental;
             if (UiLayout.Checkbox(Ui.L("Main_AIDutySolverADS"), ref useAdsExperimental)) ToggleAdsExperimental(useAdsExperimental);
             if (ImGui.IsItemHovered()) UiLayout.SetTooltip(Ui.T("Main_DutyBackendSelectorEnablingADSImmediatelySends"));
             plugin.ConfigWindow.DrawCombatRotationSelector("Main");
             UiLayout.TextDisabled(config.UseAdsExperimental ? Ui.T("Main_ADSDutyBackendActiveADSAlsoHandles") : Ui.T("Main_AutoDutyDutyBackendActiveADSIsOptional"));
-        }, minimumHeight: (MogtomePresentation.Compact ? 100 : 122) * scale);
-        if (MaterialTheme.Current.IsLcars) DrawActivities();
+        }
         if (config.DebugModeEnabled && MaterialText.CollapsingHeader(Ui.L("Main_DebugTools"), ImGuiTreeNodeFlags.NoTreePushOnOpen)) DrawDebug();
         FinalizePendingWindowPlacement();
     }
@@ -301,44 +241,25 @@ public class MainWindow : Window, IDisposable
         var origin = ImGui.GetCursorScreenPos();
         var width = UiLayout.AvailableWidth;
         var spacing = ImGui.GetStyle().ItemSpacing.X;
-        var imageSize = new Vector2(MogtomePresentation.Compact ? 72 : 78) * scale;
+        var imageSize = new Vector2(38) * scale;
         var koFi = Ui.T("Main_KoFi").Trim('♡', ' ');
-        var linkWidth = UiLayout.IconButtonWidth(koFi) + UiLayout.IconButtonWidth("Discord") + spacing;
-        var controlsWidth = linkWidth;
+        var config = Ui.T("Main_Config");
+        var stats = Ui.T("Main_Stats");
+        var more = Ui.T("Main_More");
+        var controlsWidth = MaterialText.Measure(Ui.T("Main_TeamLeader")).X + ImGui.GetFrameHeight()
+            + UiLayout.IconButtonWidth(config) + UiLayout.IconButtonWidth(stats) + UiLayout.IconButtonWidth(more) + 4 * spacing;
+        ImGui.BeginGroup();
         MogtomeAppearance.DrawHeaderArt(origin, imageSize);
         ImGui.Dummy(imageSize);
-        ImGui.SameLine(0, 24 * scale);
+        ImGui.SameLine();
         ImGui.BeginGroup();
-        using (plugin.Appearance.Font(MogtomePresentation.Compact ? MogtomeFontRole.CompactBrand : MogtomeFontRole.Brand))
+        using (plugin.Appearance.Font(MogtomeFontRole.CompactBrand))
         {
             var titleSize = AethertekUI.MaterialText.Measure("M.O.G.T.O.M.E.");
             AethertekUI.MaterialText.AddText(ImGui.GetWindowDrawList(), ImGui.GetFont(), ImGui.GetFontSize(),
                 ImGui.GetCursorScreenPos(), MaterialCanvas.Color(MaterialTheme.Current.Colors.Primary), "M.O.G.T.O.M.E.");
             ImGui.Dummy(titleSize);
         }
-        ImGui.EndGroup();
-        var brandSize = ImGui.GetItemRectSize();
-        var inline = imageSize.X + 24 * scale + brandSize.X + spacing + controlsWidth <= width;
-        ImGui.SetCursorScreenPos(origin + (inline
-            ? new Vector2(width - controlsWidth, (MogtomePresentation.Compact ? 14 : 16) * scale)
-            : new Vector2(0, Math.Max(imageSize.Y, brandSize.Y) + ImGui.GetStyle().ItemSpacing.Y)));
-        ImGui.BeginGroup();
-        if (UiLayout.IconButton(Ui.L("Main_KoFi"), MaterialIcon.Heart, new Vector2(0, (MogtomePresentation.Compact ? 36 : 42) * scale), koFi)) Process.Start(new ProcessStartInfo { FileName = "https://ko-fi.com/mcvaxius", UseShellExecute = true });
-        if (ImGui.IsItemHovered()) UiLayout.SetTooltip(Ui.T("Main_SupportDevelopmentOnKoFi"));
-        UiLayout.SameLineIfFits(UiLayout.IconButtonWidth("Discord"));
-        if (UiLayout.IconButton("Discord", MaterialIcon.Chat, new Vector2(0, (MogtomePresentation.Compact ? 36 : 42) * scale))) Process.Start(new ProcessStartInfo { FileName = Plugin.DiscordUrl, UseShellExecute = true });
-        if (ImGui.IsItemHovered()) UiLayout.SetTooltip(Plugin.DiscordChannelHint);
-        ImGui.EndGroup();
-        var controlsBottom = ImGui.GetItemRectMax().Y - origin.Y;
-        var subtitle = Ui.T("Main_Subtitle");
-        var subtitleY = brandSize.Y + ImGui.GetStyle().ItemSpacing.Y;
-        if (!inline || imageSize.X + 24 * scale + AethertekUI.MaterialText.Measure(subtitle).X + spacing + controlsWidth > width)
-            subtitleY = Math.Max(subtitleY, controlsBottom + ImGui.GetStyle().ItemSpacing.Y);
-        ImGui.SetCursorScreenPos(origin + new Vector2(imageSize.X + 24 * scale, subtitleY));
-        UiLayout.SingleLine(subtitle);
-        var headerHeight = Math.Max(imageSize.Y, Math.Max(controlsBottom, ImGui.GetItemRectMax().Y - origin.Y));
-        ImGui.SetCursorScreenPos(origin);
-        ImGui.Dummy(new Vector2(width, headerHeight));
         if (plugin.CanSelectUiLanguage)
         {
             var character = plugin.ConfigManager.GetCurrentCharacterConfig();
@@ -346,40 +267,67 @@ public class MainWindow : Window, IDisposable
             UiLayout.TextDisabled(Ui.T("Main_CurrentProfile", string.IsNullOrEmpty(character.WorldName) ? name : name + " @ " + character.WorldName));
         }
         else UiLayout.TextDisabled(Ui.T("Language_WaitForProfile"));
-        ImGui.Spacing();
+        ImGui.EndGroup();
+        ImGui.EndGroup();
+        if (ImGui.GetItemRectMax().X + spacing + controlsWidth <= origin.X + width)
+            ImGui.SameLine(0, Math.Max(spacing, origin.X + width - ImGui.GetItemRectMax().X - controlsWidth));
+        DrawTeamLeader();
+        UiLayout.SameLineIfFits(UiLayout.IconButtonWidth(config));
+        if (UiLayout.IconButton(Ui.L("Main_Config"), MaterialIcon.Settings, Vector2.Zero)) plugin.ConfigWindow.Toggle();
+        UiLayout.SameLineIfFits(UiLayout.IconButtonWidth(stats));
+        if (UiLayout.IconButton(Ui.L("Main_Stats"), MaterialIcon.Chart, Vector2.Zero)) plugin.StatsWindow.Toggle();
+        UiLayout.SameLineIfFits(UiLayout.IconButtonWidth(more));
+        if (UiLayout.IconButton(Ui.L("Main_More"), MaterialIcon.List, Vector2.Zero)) ImGui.OpenPopup("##MogtomeMore");
+        ImGui.SetNextWindowSize(new Vector2(Math.Min(360 * scale, Math.Max(120, ImGui.GetIO().DisplaySize.X - 36 * scale)), 0));
+        using var backdrop = MaterialSkin.BackdropStyle(popup: true);
+        if (!ImGui.BeginPopup("##MogtomeMore")) return;
+        try
+        {
+            MaterialSkin.Backdrop();
+            DrawMoreActions();
+            ImGui.Separator();
+            if (UiLayout.IconButton(Ui.L("Main_KoFi"), MaterialIcon.Heart, Vector2.Zero, koFi)) Process.Start(new ProcessStartInfo { FileName = "https://ko-fi.com/mcvaxius", UseShellExecute = true });
+            if (ImGui.IsItemHovered()) UiLayout.SetTooltip(Ui.T("Main_SupportDevelopmentOnKoFi"));
+            if (UiLayout.IconButton("Discord", MaterialIcon.Chat, Vector2.Zero)) Process.Start(new ProcessStartInfo { FileName = Plugin.DiscordUrl, UseShellExecute = true });
+            if (ImGui.IsItemHovered()) UiLayout.SetTooltip(Plugin.DiscordChannelHint);
+        }
+        finally { ImGui.EndPopup(); }
+    }
+
+    private void DrawRunSummary()
+    {
+        var engine = plugin.Engine;
+        if (engine == null)
+        {
+            UiLayout.Wrapped(Ui.T("Main_StatusWaitingForAccountAndEngineInitialization"));
+            if (AutomationHostStartBlocker is { } waiting) UiLayout.Wrapped(waiting);
+            return;
+        }
+
+        var color = engine.IsRunning ? new Vector4(.35f, .90f, .50f, 1) : MaterialTheme.Current.Colors.OnSurfaceVariant;
+        MaterialText.TextColored(color, Ui.T(engine.IsRunning ? "Main_Running" : "Main_Stopped"));
+        var duty = Ui.EnumLabel(engine.CurrentState);
+        if (plugin.State.IsInDuty && Plugin.ClientState.TerritoryType != 0)
+            duty += " · " + Ui.Duty(Plugin.ClientState.TerritoryType).Render();
+        UiLayout.SameLineIfFits(MaterialText.Measure(duty).X);
+        UiLayout.Wrapped(duty);
+        var status = engine.Status.Render();
+        UiLayout.Wrapped(status);
+        if (AutomationHostStartBlocker is { } blocker && !status.Contains(blocker, StringComparison.Ordinal))
+            UiLayout.Wrapped(blocker);
+        DrawActions();
     }
 
     private void DrawActions()
     {
         using var font = plugin.Appearance.Font(MogtomeFontRole.Strong);
         var engine = plugin.Engine;
-        var scale = ImGuiHelpers.GlobalScale;
-        var totalWidth = ImGui.GetContentRegionAvail().X;
-        var rowWidth = Math.Max(1, totalWidth - ImGui.GetStyle().ItemSpacing.X * (MogtomePresentation.Compact ? 5 : 8));
-        var secondRow = false;
-        float ActionWidth(float weight, bool lowerRow)
-        {
-            var width = MogtomePresentation.Compact ? rowWidth / 6 : rowWidth * weight / 1076;
-            if (MogtomePresentation.Compact && lowerRow && weight != 98) width = width * 2 + ImGui.GetStyle().ItemSpacing.X;
-            if (totalWidth < 900 * scale) width = Math.Min(totalWidth, Math.Max(width, 140 * scale));
-            return width;
-        }
         var stopNextLabel = engine?.StopAfterNextSuccessfulRunArmed == true ? Ui.T("Main_CancelStopAfterNext") : Ui.T("Main_StopAfterNextSuccess");
-        var actionHeight = MaterialControlMetrics.Measure(MaterialTheme.Metrics, ImGui.GetTextLineHeight(), MaterialControlContext.Toolbar).Height;
-        foreach (var (label, weight, lowerRow) in new[]
+        bool Action(string raw, MaterialIcon icon, bool first = false)
         {
-            (Ui.T("Main_Start"), 132f, false), (Ui.T("Main_Stop"), 123f, false),
-            (Ui.T("Main_Config"), 100f, false), (Ui.T("Main_Reset"), 97f, false),
-            (Ui.T("Shop_Button"), 100f, false),
-            (Ui.T("Main_Stats"), 92f, false), (Ui.T("Main_UnKrangle"), 103f, false),
-            (Ui.T("Main_Krangle"), 103f, false), (stopNextLabel, 205f, true),
-            (Ui.T("Main_HelpTitle"), 98f, true), (Ui.T("Config_RefreshPartyState"), 126f, true),
-        }) actionHeight = UiLayout.IconButtonHeight(label, ActionWidth(weight, lowerRow), actionHeight);
-        bool Action(string raw, MaterialIcon icon, float weight, bool first = false, string? display = null)
-        {
-            var width = Math.Max(ActionWidth(weight, secondRow), UiLayout.IconButtonWidth(display ?? raw));
+            var width = UiLayout.IconButtonWidth(raw.Split("##", 2)[0]);
             if (!first) UiLayout.SameLineIfFits(width);
-            return UiLayout.IconButton(raw, icon, new Vector2(width, actionHeight), display);
+            return UiLayout.IconButton(raw, icon, Vector2.Zero);
         }
         if (engine != null)
         {
@@ -391,31 +339,37 @@ public class MainWindow : Window, IDisposable
                 startStyle.Color(ImGuiCol.ButtonHovered, MaterialColor.Layer(colors.Primary, colors.OnPrimary, .08f));
                 startStyle.Color(ImGuiCol.ButtonActive, MaterialColor.Layer(colors.Primary, colors.OnPrimary, .14f));
                 startStyle.Color(ImGuiCol.Text, colors.OnPrimary);
-                if (Action(Ui.L("Main_Start"), MaterialIcon.Play, 132, true)) StartFromMain();
+                if (Action(Ui.L("Main_Start"), MaterialIcon.Play, first: true)) StartFromMain();
             }
             ImGui.EndDisabled();
             ImGui.BeginDisabled(!engine.IsRunning && !plugin.IsEngineStartQueued && !plugin.MoogleShop.IsRunning && !plugin.IsMoogleShopActionQueued && !plugin.Blunderville.IsRunning && !plugin.IsBlundervilleActionQueued);
-            if (Action(Ui.L("Main_Stop"), MaterialIcon.Stop, 123)) StopFromMain();
+            if (Action(Ui.L("Main_Stop"), MaterialIcon.Stop)) StopFromMain();
             ImGui.EndDisabled();
         }
-        if (Action(Ui.L("Main_Config"), MaterialIcon.Settings, 100, engine == null)) plugin.ConfigWindow.Toggle();
-        if (Action(Ui.L("Shop_Button"), MaterialIcon.Cart, 100)) plugin.OpenMoogleShop();
-        if (Action(Ui.L("Main_Reset"), MaterialIcon.Refresh, 97))
+        if (engine == null) return;
+        if (Action(stopNextLabel + "###StopNext", MaterialIcon.Clock)) engine.ToggleStopAfterNextSuccessfulRun();
+        if (ImGui.IsItemHovered()) UiLayout.SetTooltip(engine.StopAfterNextSuccessfulRunArmed ? Ui.T("Main_ArmedStopsAfterASuccessfulRunIs") : Ui.T("Main_RuntimeOnlyAbortedRunsDoNotConsume"));
+    }
+
+    private void DrawMoreActions()
+    {
+        var engine = plugin.Engine;
+        if (UiLayout.IconButton(Ui.L("Main_Reset"), MaterialIcon.Refresh, Vector2.Zero))
         {
             plugin.State.DutyCounter = 0; plugin.State.DecumanaCounter = 0; plugin.Configuration.DutyCounter = 0;
             plugin.ConfigManager.SaveCurrentAccount();
         }
-        if (Action(Ui.L("Main_Stats"), MaterialIcon.Chart, 92)) plugin.StatsWindow.Toggle();
         if (engine == null) return;
         var krangleEnabled = plugin.Configuration.KrangleNames;
-        if (Action((krangleEnabled ? Ui.T("Main_UnKrangle") : Ui.T("Main_Krangle")) + "###Krangle", MaterialIcon.Person, 103))
+        if (UiLayout.IconButton((krangleEnabled ? Ui.T("Main_UnKrangle") : Ui.T("Main_Krangle")) + "###Krangle", MaterialIcon.Person, Vector2.Zero))
         { plugin.Configuration.KrangleNames = !krangleEnabled; plugin.ConfigManager.SaveCurrentAccount(); KrangleService.ClearCache(); }
         if (ImGui.IsItemHovered()) UiLayout.SetTooltip(Ui.T("Main_ObfuscateNamesWithMilitaryExerciseWordsUseful"));
-        if (MogtomePresentation.Compact) secondRow = true;
-        if (Action(stopNextLabel + "###StopNext", MaterialIcon.Clock, 205, MogtomePresentation.Compact)) engine.ToggleStopAfterNextSuccessfulRun();
-        if (ImGui.IsItemHovered()) UiLayout.SetTooltip(engine.StopAfterNextSuccessfulRunArmed ? Ui.T("Main_ArmedStopsAfterASuccessfulRunIs") : Ui.T("Main_RuntimeOnlyAbortedRunsDoNotConsume"));
-        if (Action(Ui.L("Main_HELP"), MaterialIcon.Info, 98, display: Ui.T("Main_HelpTitle"))) plugin.WarningTextWindow.Show(force: true);
-        if (Action(Ui.L("Config_RefreshPartyState"), MaterialIcon.Refresh, 126)) engine.RefreshPartyLeaderState();
+        if (UiLayout.IconButton(Ui.L("Main_HELP"), MaterialIcon.Info, Vector2.Zero, Ui.T("Main_HelpTitle")))
+        {
+            ImGui.CloseCurrentPopup();
+            plugin.WarningTextWindow.Show(force: true);
+        }
+        if (UiLayout.IconButton(Ui.L("Config_RefreshPartyState"), MaterialIcon.Refresh, Vector2.Zero)) engine.RefreshPartyLeaderState();
         if (ImGui.IsItemHovered()) UiLayout.SetTooltip(Ui.T("Config_OneTimeSameWorldLeaderDetectionUse"));
     }
 
@@ -448,40 +402,14 @@ public class MainWindow : Window, IDisposable
         AethertekUI.MaterialText.Text(Ui.T(key));
     }
 
-    private void DrawActivityNavigation(string titleKey, string description, Action open)
-    {
-        var scale = ImGuiHelpers.GlobalScale;
-        UiLayout.Panel(() =>
-        {
-            var origin = ImGui.GetCursorScreenPos();
-            var width = UiLayout.AvailableWidth;
-            if (titleKey is "KB_Title" or "Window_BlundervilleFailer")
-            {
-                var icon = titleKey == "KB_Title" ? plugin.Appearance.KeyboundIcon : plugin.Appearance.BlundervilleIcon;
-                MaterialCanvas.DrawImage(ImGui.GetWindowDrawList(), icon.Handle, icon.Size,
-                    origin, origin + new Vector2(36 * scale));
-            }
-            else MaterialIcons.Draw(MaterialIcon.Location, origin + new Vector2(0, 4 * scale), 30 * scale, MaterialTheme.Current.Colors.Primary);
-            ImGui.SetCursorScreenPos(origin + new Vector2(44 * scale, 0));
-            ImGui.BeginGroup();
-            Heading(titleKey);
-            UiLayout.Wrapped(description);
-            ImGui.EndGroup();
-            var buttonWidth = UiLayout.IconButtonWidth(Ui.T("Main_Open"));
-            if (width >= ImGui.GetItemRectSize().X + 44 * scale + buttonWidth + 16 * scale)
-                ImGui.SetCursorScreenPos(origin + new Vector2(width - buttonWidth, 0));
-            if (UiLayout.IconButton(Ui.L(titleKey), MaterialIcon.ArrowRight,
-                new Vector2(Math.Min(buttonWidth, UiLayout.AvailableWidth), (MogtomePresentation.Compact ? 36 : 42) * scale), Ui.T("Main_Open")))
-                open();
-        }, minimumHeight: (MogtomePresentation.Compact ? 60 : 74) * scale);
-    }
-
     private void DrawActivities()
     {
-        DrawActivityNavigation("Window_BlundervilleFailer", Ui.T("Main_OpenBlunderville"),
-            () => plugin.BlundervilleWindow.IsOpen = true);
-        DrawActivityNavigation("KB_Title", Ui.T("Main_Open") + ": " + Ui.T("KB_Title"),
-            () => plugin.KeyboundBrawlerWindow.IsOpen = true);
+        if (UiLayout.IconButton(Ui.L("Window_BlundervilleFailer"), MaterialIcon.Location, Vector2.Zero))
+            plugin.BlundervilleWindow.IsOpen = true;
+        if (ImGui.IsItemHovered()) UiLayout.SetTooltip(Ui.T("Main_OpenBlunderville"));
+        UiLayout.SameLineIfFits(UiLayout.IconButtonWidth(Ui.T("KB_Title")));
+        if (UiLayout.IconButton(Ui.L("KB_Title"), MaterialIcon.ArrowRight, Vector2.Zero))
+            plugin.KeyboundBrawlerWindow.IsOpen = true;
     }
 
     private static void DrawCard(Action draw)

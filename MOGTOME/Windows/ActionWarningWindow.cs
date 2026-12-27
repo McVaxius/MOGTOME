@@ -33,7 +33,7 @@ public sealed class ActionWarningWindow : Window, IDisposable
         RespectCloseHotkey = false;
         SizeConstraints = new WindowSizeConstraints
         {
-            MinimumSize = new Vector2(420f, 180f),
+            MinimumSize = new Vector2(420f, 150f),
             MaximumSize = new Vector2(760f, 500f),
         };
     }
@@ -111,7 +111,7 @@ public sealed class ActionWarningWindow : Window, IDisposable
         if (ImGui.IsWindowAppearing())
         {
             var viewport = ImGui.GetMainViewport();
-            var posX = (viewport.WorkSize.X - 460f) / 2f;
+            var posX = (viewport.WorkSize.X - ImGui.GetWindowSize().X) / 2f;
             var posY = (viewport.WorkSize.Y - 220f) / 2f;
             ImGui.SetWindowPos(new Vector2(MathF.Max(1f, posX), MathF.Max(1f, posY)));
         }
@@ -130,22 +130,31 @@ public sealed class ActionWarningWindow : Window, IDisposable
             ImGui.Spacing();
         }
 
-        if (acknowledgeLabel != null && acknowledgementAction != null)
-        {
-            if (UiLayout.Button(acknowledgeLabel.Render() + "###acknowledgeLabel", new Vector2(170f * scale, 0)))
-            {
-                choiceMade = true;
-                IsOpen = false;
-                acknowledgementAction();
-            }
-            ImGui.Spacing();
-        }
-
-        if (UiLayout.Button(dismissLabel.Render() + "###dismissLabel", new Vector2(150f * scale, 0)))
+        var cancel = dismissLabel.Render();
+        var accept = acknowledgementAction == null ? null : acknowledgeLabel?.Render();
+        var padding = 2 * ImGui.GetStyle().FramePadding.X;
+        var gap = ImGui.GetStyle().ItemSpacing.X;
+        var cancelWidth = Math.Max(150 * scale, MaterialText.Measure(cancel).X + padding);
+        var acceptWidth = accept == null ? 0 : Math.Max(170 * scale, MaterialText.Measure(accept).X + padding);
+        var available = ImGui.GetContentRegionAvail().X;
+        var pair = accept != null && cancelWidth + gap + acceptWidth <= available;
+        var footerWidth = pair ? cancelWidth + gap + acceptWidth : Math.Min(available, Math.Max(cancelWidth, acceptWidth));
+        ImGui.SetCursorPosX(ImGui.GetCursorPosX() + Math.Max(0, available - footerWidth));
+        if (UiLayout.Button(cancel + "###dismissLabel", new Vector2(pair ? cancelWidth : footerWidth, 0)))
         {
             choiceMade = true;
             IsOpen = false;
             dismissAction?.Invoke();
+            return;
+        }
+        if (accept == null) return;
+        if (pair) ImGui.SameLine();
+        else ImGui.SetCursorPosX(ImGui.GetCursorPosX() + Math.Max(0, available - footerWidth));
+        if (UiLayout.Button(accept + "###acknowledgeLabel", new Vector2(pair ? acceptWidth : footerWidth, 0)))
+        {
+            choiceMade = true;
+            IsOpen = false;
+            acknowledgementAction?.Invoke();
         }
     }
 

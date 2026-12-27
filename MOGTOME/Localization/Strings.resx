@@ -2441,4 +2441,5 @@ Open storage to refresh recorded quantities.</value></data>
   <data name="FirstRunGuide_KeyboundText" xml:space="preserve">
     <value>Unlock the event and open /kbb. Choose Party leader / Solo on the character that registers, or Member on the other characters. Set a run limit or MGC target and review typing speed for stages 1–2 and stage 3. Press Start on each participating character.</value>
   </data>
+  <data name="Main_More" xml:space="preserve"><value>More</value></data>
 </root>
