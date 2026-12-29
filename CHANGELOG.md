@@ -1,3 +1,7 @@
+2026-12-29 - 4.5.0.2 - Rotation cleanup
+
+- **Fixed missing `/rotation cancel` messages when a duty stops or ends.** MogTome skips the optional command when Rotation Solver Reborn is unavailable.
+
 2026-12-27 - 4.5.0.1 - ADS duty runs and GMC detection
 
 - **Removed AutoDuty support.** Load AI Duty Solver (ADS) before starting a duty. MogTome now uses ADS even if your saved setup selected AutoDuty. You no longer need a Praetorium path file.

@@ -451,6 +451,11 @@ public class RotationService : IDisposable
         {
             try
             {
+                if (component == CombatProvider.Rsr && !bossModIPC.HasRsrCommand())
+                {
+                    enabledComponents.Remove(component);
+                    continue;
+                }
                 if (component is CombatProvider.Bmr or CombatProvider.Vbm && !bossModIPC.IsOwnedProviderCurrent)
                 {
                     log.Warning("[MOGTOME][Rotation] The old BossMod provider is unavailable; its replacement is not stopped or restored.");

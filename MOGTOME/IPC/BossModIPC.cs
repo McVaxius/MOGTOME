@@ -1327,6 +1327,10 @@ public partial class BossModIPC : IDisposable
         }
     }
 
+    internal bool HasRsrCommand()
+        => pluginInterface.InstalledPlugins.Any(plugin => plugin.IsLoaded && plugin.InternalName is "RotationSolver" or "RotationSolverReborn")
+           && commandManager.Commands.ContainsKey("/rotation");
+
     public bool SendCommand(string command, string purpose)
         => SendBossModAiCommand(command, text => SendNativeCommand(text, purpose));
 

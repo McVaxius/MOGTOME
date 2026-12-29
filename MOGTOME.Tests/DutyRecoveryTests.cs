@@ -6,6 +6,7 @@ using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
 using System.Runtime.CompilerServices;
 using Dalamud.Game;
+using Dalamud.Game.Command;
 using Dalamud.Game.Text.Evaluator;
 using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Game.ClientState.Objects.SubKinds;
@@ -1627,15 +1628,19 @@ public sealed class DutyRecoveryTests
         Assert.Null(plugin.Engine);
     }
 
-    [Fact]
-    public void CombatCleanupAttemptsEveryComponentAndKeepsActivationTerminalOnFailure()
+    [Theory]
+    [InlineData(true, true)]
+    [InlineData(true, false)]
+    [InlineData(false, true)]
+    public void CombatCleanupAttemptsAvailableComponentsAndKeepsActivationTerminalOnFailure(bool loaded, bool registered)
     {
-        using var run = new Run();
+        using var run = new Run { RsrLoaded = loaded, RsrCommandRegistered = registered };
+        Assert.Equal(loaded && registered, run.BossMod.HasRsrCommand());
         var components = (HashSet<CombatProvider>)Get(run.Rotation, "enabledComponents")!;
         components.UnionWith([CombatProvider.Bmr, CombatProvider.Rsr, CombatProvider.Wrath]);
         run.ThrowOnCommand = "/bmrai off";
         Assert.False(run.Rotation.DisableRotationForDutyEnd("test failure"));
-        Assert.Contains("/rotation cancel", run.Commands);
+        Assert.Equal(loaded && registered, run.Commands.Contains("/rotation cancel"));
         Assert.Contains("/wrath auto off", run.Commands);
         Assert.Equal(CombatProvider.Bmr, Assert.Single(components));
         run.Rotation.InvalidateCombatActivation();
@@ -3615,6 +3620,7 @@ public sealed class DutyRecoveryTests
         internal NativeBossModProvider? ReplacementAutomationHost;
         internal uint Territory;
         internal int RsrSettingsRequests;
+        internal bool RsrLoaded, RsrCommandRegistered;
         internal Action<string, object?[]>? RsrIpcAction;
         internal IPlayerCharacter? LocalPlayer;
         internal uint[] PartyTerritories = [];
@@ -3701,7 +3707,15 @@ public sealed class DutyRecoveryTests
                     }
                     var hosts = automationHost.Interface.InstalledPlugins;
                     if (ReplacementAutomationHost is not null) hosts = hosts.Concat(ReplacementAutomationHost.Interface.InstalledPlugins);
-                    return hosts.Concat(dependencies).ToArray();
+                    var installed = hosts.Concat(dependencies);
+                    if (RsrLoaded)
+                        installed = installed.Append(Fake<IExposedPlugin>((prop, _) => prop.Name switch
+                        {
+                            "get_InternalName" => "RotationSolver",
+                            "get_IsLoaded" => true,
+                            _ => Default(prop.ReturnType)
+                        }));
+                    return installed.ToArray();
                 }
                 if (method.Name == "GetIpcSubscriber" && Equals(args![0], "BMRVariantLoader.Suite.GetBundledBackend.v1"))
                     return NativeBossModProvider.Proxy(method.ReturnType, (call, _) => call.Name switch
@@ -3742,6 +3756,12 @@ public sealed class DutyRecoveryTests
             });
             var command = Fake<ICommandManager>((method, args) =>
             {
+                if (method.Name == "get_Commands")
+                {
+                    var commands = new Dictionary<string, IReadOnlyCommandInfo>();
+                    if (RsrCommandRegistered) commands["/rotation"] = new CommandInfo((_, _) => { });
+                    return new System.Collections.ObjectModel.ReadOnlyDictionary<string, IReadOnlyCommandInfo>(commands);
+                }
                 if (method.Name != "ProcessCommand") return Default(method.ReturnType);
                 var text = (string)args![0]!;
                 Commands.Add(text);
